@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TerraMine — Deep Crust Mining &amp; Mineral Exploration Services</title>
+  <meta name="description" content="TerraMine is a global deep-crust mining and mineral exploration enterprise uniting scientific tomography, precision extraction, and closed-loop planetary restoration." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/core.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="tm-scroll-rail" aria-hidden="true"><div class="tm-scroll-fill"></div></div>
+  <div class="tm-page-curtain" aria-hidden="true">
+    <div class="tm-curtain-sigil">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="12 2 21 8.5 17.5 21 6.5 21 3 8.5"/></svg>
+      <span>Shifting Geological Horizon</span>
+    </div>
+  </div>
+
+  <!-- HEADER & NAVIGATION -->
+  <header class="tm-header">
+    <div class="tm-nav-inner">
+      <a class="tm-brand" href="index.html" aria-label="TerraMine Home">
+        <span class="tm-brand-prism" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 21 8.5 17.5 21 6.5 21 3 8.5"/><line x1="12" y1="2" x2="12" y2="21"/></svg>
+        </span>
+        <span class="tm-brand-text">
+          <span class="tm-brand-name">TerraMine</span>
+          <span class="tm-brand-sub">Deep Crust Science</span>
+        </span>
+      </a>
+
+      <nav class="tm-nav-links" aria-label="Primary Navigation">
+        <a class="tm-nav-link is-active" href="index.html">Home</a>
+        <a class="tm-nav-link" href="about.html">About</a>
+        <a class="tm-nav-link" href="minerals.html">Minerals</a>
+        <a class="tm-nav-link" href="exploration.html">Exploration</a>
+        <a class="tm-nav-link" href="operations.html">Operations</a>
+        <a class="tm-nav-link" href="equipment.html">Equipment</a>
+        <a class="tm-nav-link" href="safety.html">Safety</a>
+        <a class="tm-nav-link" href="contact.html">Contact</a>
+      </nav>
+
+      <div class="tm-nav-actions">
+        <div class="tm-depth-badge" aria-label="Active Scroll Stratum Depth">
+          <span class="tm-depth-dot"></span>
+          <span>DEPTH</span>
+          <strong data-depth-readout>-0m</strong>
+        </div>
+        <button type="button" class="tm-theme-btn" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false">
+          <span data-theme-icon></span>
+        </button>
+        <button type="button" class="tm-mobile-toggle" data-mobile-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU DRAWER -->
+  <div id="mobile-drawer" class="tm-mobile-drawer" data-mobile-drawer>
+    <div class="tm-mobile-list">
+      <a class="tm-mobile-link is-active" href="index.html">Home <span>01 // CRUST</span></a>
+      <a class="tm-mobile-link" href="about.html">About Us <span>02 // ORIGIN</span></a>
+      <a class="tm-mobile-link" href="minerals.html">Minerals Vault <span>03 // SPECIMENS</span></a>
+      <a class="tm-mobile-link" href="exploration.html">Exploration <span>04 // SURVEY</span></a>
+      <a class="tm-mobile-link" href="operations.html">Operations <span>05 // EXTRACTION</span></a>
+      <a class="tm-mobile-link" href="equipment.html">Equipment Fleet <span>06 // MACHINES</span></a>
+      <a class="tm-mobile-link" href="safety.html">Safety &amp; ESG <span>07 // ZERO HARM</span></a>
+      <a class="tm-mobile-link" href="contact.html">Contact Dispatch <span>08 // ENQUIRY</span></a>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:10px; padding-top:16px; border-top:1px solid var(--border-subtle);">
+      <a class="tm-tag tm-tag--gold" href="maintenance.html">System Status</a>
+      <a class="tm-tag" href="404.html">Uncharted Stratum (404)</a>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT: EXACTLY 6 UNIQUE SECTIONS -->
+  <main id="main-content">
+
+    <!-- SECTION 1: CINEMATIC 3D GEOLOGICAL EXPLORATION HERO -->
+    <section class="tm-section tm-section--hero" id="hero">
+      <div class="tm-hero-backdrop" aria-hidden="true">
+        <img src="assets/images/hero-subterranean-cavern.jpg" alt="" />
+        <div class="tm-hero-scrim"></div>
+      </div>
+      <canvas id="home-hero-canvas" class="tm-hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="tm-container">
+        <div class="tm-home-hero-grid">
+          <div>
+            <div class="tm-eyebrow">STRATUM PROTOCOL // -2,450M DEEP EARTH</div>
+            <h1 class="tm-h1">
+              Architects of the <span class="tm-text-molten">Hidden Crust</span>
+            </h1>
+            <p class="tm-lead" style="margin-top:22px;">
+              TerraMine unites muon tomography, electric autonomous extraction, and closed-loop metallurgy to unlock critical minerals from Earth&rsquo;s deepest volcanic basins with measurable planetary stewardship.
+            </p>
+            <div class="tm-btn-row" style="margin-top:32px;">
+              <a class="tm-btn tm-btn--primary" href="minerals.html" data-magnetic>
+                Explore Mineral Vault &rarr;
+              </a>
+              <a class="tm-btn tm-btn--outline" href="exploration.html" data-magnetic>
+                Survey Global Atlas
+              </a>
+            </div>
+
+            <div class="tm-strata-scrubber">
+              <span class="tm-mono" style="font-size:0.74rem; color:var(--text-muted); text-transform:uppercase;">3D Terrain Horizon:</span>
+              <div class="tm-strata-pills">
+                <button type="button" class="tm-btn tm-btn--ghost" data-hero-depth data-bias="0.55" data-depth-text="-180 m" data-temp-text="18.6 °C" data-rock-text="Alluvial Quartz">-180m</button>
+                <button type="button" class="tm-btn tm-btn--ghost" data-hero-depth data-bias="0.85" data-depth-text="-820 m" data-temp-text="31.4 °C" data-rock-text="Columnar Basalt">-820m</button>
+                <button type="button" class="tm-btn tm-btn--ghost is-active" data-hero-depth data-bias="1.15" data-depth-text="-1,640 m" data-temp-text="44.2 °C" data-rock-text="Auric Sulfide">-1,640m</button>
+                <button type="button" class="tm-btn tm-btn--ghost" data-hero-depth data-bias="1.55" data-depth-text="-2,380 m" data-temp-text="58.9 °C" data-rock-text="Mantle Peridotite">-2,380m</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tm-perspective">
+            <div class="tm-telemetry-card tm-tilt-3d" data-tilt-card>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+                <span class="tm-tag tm-tag--gold">LIVE CRUST TELEMETRY</span>
+                <div class="tm-crystal-stage" style="width:76px; height:76px;">
+                  <div class="tm-crystal-prism" style="width:42px; height:42px;">
+                    <div class="tm-crystal-face tm-crystal-face--1" style="transform:translateZ(21px);"></div>
+                    <div class="tm-crystal-face tm-crystal-face--2" style="transform:rotateY(180deg) translateZ(21px);"></div>
+                    <div class="tm-crystal-face tm-crystal-face--3" style="transform:rotateY(90deg) translateZ(21px);"></div>
+                    <div class="tm-crystal-face tm-crystal-face--4" style="transform:rotateY(-90deg) translateZ(21px);"></div>
+                    <div class="tm-crystal-face tm-crystal-face--5" style="transform:rotateX(90deg) translateZ(21px);"></div>
+                    <div class="tm-crystal-face tm-crystal-face--6" style="transform:rotateX(-90deg) translateZ(21px);"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tm-telemetry-row">
+                <span class="tm-telemetry-label">Active Horizon</span>
+                <span class="tm-telemetry-val" data-hero-depth-val>-1,640 m</span>
+              </div>
+              <div class="tm-telemetry-row">
+                <span class="tm-telemetry-label">Host Lithology</span>
+                <span class="tm-telemetry-val" data-hero-rock-val>Auric Sulfide</span>
+              </div>
+              <div class="tm-telemetry-row">
+                <span class="tm-telemetry-label">Rock Mass Temp</span>
+                <span class="tm-telemetry-val" data-hero-temp-val>44.2 °C</span>
+              </div>
+              <div class="tm-telemetry-row">
+                <span class="tm-telemetry-label">Seismic Array</span>
+                <span class="tm-telemetry-val tm-text-quartz">6,420 m/s Nominal</span>
+              </div>
+              <div class="tm-telemetry-row">
+                <span class="tm-telemetry-label">Active Concessions</span>
+                <span class="tm-telemetry-val" style="color:var(--accent-gold);">5 Global Basins</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MINING ORGANIZATION INTRODUCTION -->
+    <section class="tm-section tm-section--alt" id="organization">
+      <div class="tm-container">
+        <div class="tm-split-ruler">
+          <div class="tm-depth-ruler" aria-hidden="true">
+            <div class="tm-depth-tick"><span>0m</span></div>
+            <div class="tm-depth-tick"><span>-450m</span></div>
+            <div class="tm-depth-tick"><span>-900m</span></div>
+            <div class="tm-depth-tick"><span>-1,350m</span></div>
+            <div class="tm-depth-tick"><span>-1,800m</span></div>
+          </div>
+
+          <div class="tm-media-frame tm-reveal" style="aspect-ratio: 4 / 3;">
+            <img src="assets/images/home-core-vault.jpg" alt="Cylindrical mineral rock core drill archive trays inside TerraMine basalt laboratory" loading="lazy" />
+            <div class="tm-media-overlay"></div>
+            <button type="button" class="tm-zoom-trigger" data-zoom-src="assets/images/home-core-vault.jpg" data-zoom-caption="TerraMine Deep Borehole Core Archive (-1,840m Intercepts)" aria-label="Zoom core archive image">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </button>
+          </div>
+
+          <div class="tm-reveal tm-reveal-delay-1">
+            <div class="tm-eyebrow">02 // GEOLOGICAL HERITAGE</div>
+            <h2 class="tm-h2">Subsurface Intelligence Before a Single Drift Is Cut</h2>
+            <p class="tm-body" style="margin-top:18px;">
+              Established in 1998 across Zurich and Western Australia, TerraMine approaches resource extraction as applied Earth science. Every concession undergoes full cosmic-ray muon imaging, hyperspectral core assay, and hydrogeological modeling prior to infrastructure deployment.
+            </p>
+            <div class="tm-stat-strip">
+              <div>
+                <div class="tm-stat-num" data-count="28" data-suffix="+">0</div>
+                <div class="tm-stat-label">Years Deep Exploration</div>
+              </div>
+              <div>
+                <div class="tm-stat-num" data-count="94.6" data-decimals="1" data-suffix="%">0</div>
+                <div class="tm-stat-label">Process Water Recycled</div>
+              </div>
+              <div>
+                <div class="tm-stat-num" data-count="1.9" data-decimals="1" data-suffix="M t">0</div>
+                <div class="tm-stat-label">Verified Core Logged</div>
+              </div>
+            </div>
+            <div class="tm-btn-row" style="margin-top:28px;">
+              <a class="tm-btn tm-btn--outline" href="about.html">Read Our Philosophy &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FEATURED MINERAL RESOURCES SHOWCASE -->
+    <section class="tm-section" id="featured-minerals">
+      <div class="tm-container">
+        <div class="tm-section-head">
+          <div>
+            <div class="tm-eyebrow">03 // CRITICAL SPECIMEN COLLECTION</div>
+            <h2 class="tm-h2">Minerals Forged Under Tectonic Pressure</h2>
+          </div>
+          <p class="tm-body">
+            From high-conductivity copper sulfides to solid-state battery lithium pegmatites and ultra-pure alpha quartz, explore the atomic foundation of modern clean energy infrastructure.
+          </p>
+        </div>
+
+        <div class="tm-mineral-mosaic">
+          <article class="tm-card tm-mineral-card tm-mineral-card--lead tm-reveal" data-tilt-card>
+            <div class="tm-mineral-thumb">
+              <img src="assets/images/specimen-chalcopyrite-gold.jpg" alt="Chalcopyrite copper and golden pyrite crystal cluster on basalt" loading="lazy" />
+              <div class="tm-media-overlay"></div>
+              <button type="button" class="tm-zoom-trigger" data-zoom-src="assets/images/specimen-chalcopyrite-gold.jpg" data-zoom-caption="Chalcopyrite &amp; Pyrite Intergrowth (CuFeS2 / FeS2)" aria-label="Zoom chalcopyrite specimen">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              </button>
+            </div>
+            <div class="tm-mineral-body">
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <span class="tm-tag tm-tag--gold">CuFeS₂ // SULFIDE</span>
+                <span class="tm-tag tm-tag--copper">Mohs 3.5 — 4.0</span>
+              </div>
+              <h3 class="tm-h3">Hydrothermal Chalcopyrite &amp; Pyrite</h3>
+              <p class="tm-body">Primary deep-vein copper mineralization driving high-efficiency HVDC transmission cables and offshore turbine generators.</p>
+              <a class="tm-btn tm-btn--ghost" href="minerals.html" style="align-self:flex-start; margin-top:6px;">Open 3D Lattice Inspector &rarr;</a>
+            </div>
+          </article>
+
+          <article class="tm-card tm-mineral-card tm-reveal tm-reveal-delay-1" data-tilt-card>
+            <div class="tm-mineral-thumb">
+              <img src="assets/images/specimen-glacial-quartz.jpg" alt="Glacial transparent hexagonal quartz crystal cluster on dark basalt" loading="lazy" />
+              <div class="tm-media-overlay"></div>
+              <button type="button" class="tm-zoom-trigger" data-zoom-src="assets/images/specimen-glacial-quartz.jpg" data-zoom-caption="High-Purity Glacial Alpha Quartz (SiO2)" aria-label="Zoom glacial quartz">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              </button>
+            </div>
+            <div class="tm-mineral-body">
+              <span class="tm-tag tm-tag--quartz">SiO₂ // PHOTONICS</span>
+              <h3 class="tm-h3">Glacial Alpha Quartz</h3>
+              <p class="tm-body">99.998% silica purity refined for semiconductor crucibles and fiber optics.</p>
+            </div>
+          </article>
+
+          <article class="tm-card tm-mineral-card tm-reveal tm-reveal-delay-2" data-tilt-card>
+            <div class="tm-mineral-thumb">
+              <img src="assets/images/specimen-molten-gold-ore.jpg" alt="Native gold ore filaments inside dark volcanic quartz rock" loading="lazy" />
+              <div class="tm-media-overlay"></div>
+              <button type="button" class="tm-zoom-trigger" data-zoom-src="assets/images/specimen-molten-gold-ore.jpg" data-zoom-caption="Primary Native Gold Ore Matrix (Au)" aria-label="Zoom native gold ore">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              </button>
+            </div>
+            <div class="tm-mineral-body">
+              <span class="tm-tag tm-tag--gold">Au // PRECIOUS</span>
+              <h3 class="tm-h3">Auric Quartz Veins</h3>
+              <p class="tm-body">Cyanide-free bio-leached bullion grade gold for aerospace electronics.</p>
+            </div>
+          </article>
+
+          <article class="tm-card tm-mineral-card tm-reveal tm-reveal-delay-1" data-tilt-card>
+            <div class="tm-mineral-thumb">
+              <img src="assets/images/specimen-spodumene-crystal.jpg" alt="Spodumene lithium pegmatite crystal blades on obsidian stone" loading="lazy" />
+              <div class="tm-media-overlay"></div>
+              <button type="button" class="tm-zoom-trigger" data-zoom-src="assets/images/specimen-spodumene-crystal.jpg" data-zoom-caption="Spodumene Lithium Pegmatite (LiAlSi2O6)" aria-label="Zoom spodumene crystal">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              </button>
+            </div>
+            <div class="tm-mineral-body">
+              <span class="tm-tag tm-tag--copper">LiAl(SiO₃)₂ // BATTERY</span>
+              <h3 class="tm-h3">Spodumene Lithium</h3>
+              <p class="tm-body">Hard-rock pegmatite lithium powering high-density grid &amp; EV cathodes.</p>
+            </div>
+          </article>
+
+          <div class="tm-card tm-reveal tm-reveal-delay-2" style="padding:26px; display:flex; flex-direction:column; justify-content:space-between; background:var(--gradient-quartz);">
+            <div>
+              <span class="tm-mono" style="font-size:0.75rem; color:var(--accent-gold);">FULL MINERAL INVENTORY</span>
+              <h3 class="tm-h3" style="margin-top:10px;">Inspect 8 Verified Mineral Formations</h3>
+              <p class="tm-body" style="margin-top:10px;">Filter by category, rotate interactive 3D wireframe lattices, and examine industrial applications.</p>
+            </div>
+            <a class="tm-btn tm-btn--primary" href="minerals.html" style="margin-top:18px; align-self:flex-start;">Launch Minerals Lab &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: EXPLORATION & MINING CAPABILITIES (INTERACTIVE STRATA CROSS-SECTION) -->
+    <section class="tm-section tm-section--strata" id="capabilities">
+      <div class="tm-container">
+        <div class="tm-section-head">
+          <div>
+            <div class="tm-eyebrow">04 // INTERACTIVE GEOLOGICAL CROSS-SECTION</div>
+            <h2 class="tm-h2">Stratified Exploration From Surface to Mantle Intrusion</h2>
+          </div>
+          <p class="tm-body">
+            Select any crustal stratum below to inspect seismic wave velocities, host rock lithology, and TerraMine&rsquo;s engineered extraction protocol for that depth zone.
+          </p>
+        </div>
+
+        <div class="tm-strata-explorer">
+          <div class="tm-strata-stack" data-strata-list role="listbox" aria-label="Geological Strata Horizons"></div>
+
+          <div class="tm-strata-detail-panel tm-reveal">
+            <div class="tm-media-frame" style="border:none; border-radius:0;">
+              <img src="assets/images/home-strata-cliff.jpg" alt="Exposed stratified basalt canyon fault layers in twilight sun" loading="lazy" />
+              <div class="tm-media-overlay"></div>
+              <span class="tm-tag tm-tag--gold" style="position:absolute; left:18px; bottom:16px;" data-stratum-depth>-1,120m — -1,840m</span>
+            </div>
+            <div style="padding:26px 28px;">
+              <h3 class="tm-h3" data-stratum-title>Primary Hydrothermal Sulfide Horizon</h3>
+              <p class="tm-body" style="margin-top:10px;" data-stratum-summary></p>
+              <div class="tm-spec-pair" style="margin-top:20px; padding-top:18px; border-top:1px solid var(--border-subtle);">
+                <div>
+                  <span class="tm-mono" style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase;">Host Lithology</span>
+                  <div style="font-size:0.9rem; margin-top:4px;" data-stratum-lith></div>
+                </div>
+                <div>
+                  <span class="tm-mono" style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase;">Seismic P-Wave</span>
+                  <div class="tm-mono" style="font-size:0.9rem; color:var(--accent-quartz); margin-top:4px;" data-stratum-vel></div>
+                </div>
+                <div>
+                  <span class="tm-mono" style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase;">Extraction System</span>
+                  <div style="font-size:0.9rem; margin-top:4px;" data-stratum-method></div>
+                </div>
+                <div>
+                  <span class="tm-mono" style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase;">Target Commodities</span>
+                  <div style="font-size:0.9rem; color:var(--accent-gold); margin-top:4px;" data-stratum-mineral></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: OPERATIONS, SAFETY & SUSTAINABILITY HIGHLIGHTS -->
+    <section class="tm-section tm-section--alt" id="highlights">
+      <div class="tm-container">
+        <div class="tm-section-head">
+          <div>
+            <div class="tm-eyebrow">05 // ZERO-HARM STEWARDSHIP</div>
+            <h2 class="tm-h2">Autonomous Precision Meets Land Restoration</h2>
+          </div>
+          <p class="tm-body">
+            Every ton recovered beneath the surface is matched by closed-loop water recycling, diesel-free electric haulage, and progressive alpine reforestation.
+          </p>
+        </div>
+
+        <div class="tm-bento-wall">
+          <div class="tm-bento-cell tm-bento-span-7 tm-reveal" style="padding:0; display:grid; grid-template-rows:270px 1fr;">
+            <div class="tm-media-frame" style="border:none; border-radius:0;">
+              <img src="assets/images/home-reclamation-valley.jpg" alt="Rehabilitated mining valley transformed into clear turquoise alpine lake and pine slopes" loading="lazy" />
+              <div class="tm-media-overlay"></div>
+              <button type="button" class="tm-zoom-trigger" data-zoom-src="assets/images/home-reclamation-valley.jpg" data-zoom-caption="Post-Extraction Watershed &amp; Native Conifer Rehabilitation" aria-label="Zoom reclamation aerial photograph">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              </button>
+            </div>
+            <div style="padding:26px;">
+              <span class="tm-tag tm-tag--quartz">BIODIVERSITY &amp; RECLAMATION</span>
+              <h3 class="tm-h3" style="margin-top:12px;">100% Progressive Land Rehabilitation</h3>
+              <p class="tm-body" style="margin-top:8px;">Soil horizons are cataloged before excavation and re-seeded with indigenous conifer microbiomes immediately following stope backfill.</p>
+              <a class="tm-btn tm-btn--outline" href="safety.html" style="margin-top:16px;">Inspect Safety &amp; ESG Metrics &rarr;</a>
+            </div>
+          </div>
+
+          <div class="tm-bento-cell tm-bento-span-5 tm-reveal tm-reveal-delay-1" style="display:flex; flex-direction:column; justify-content:space-between; gap:20px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:16px;">
+              <div>
+                <span class="tm-tag tm-tag--gold">CLOSED-LOOP CIRCUIT</span>
+                <h3 class="tm-h3" style="margin-top:10px;">Dry-Stack Water Recovery</h3>
+              </div>
+              <div class="tm-gauge-ring" aria-label="94.6% water recovery">
+                <svg width="112" height="112" viewBox="0 0 112 112">
+                  <circle cx="56" cy="56" r="46" stroke="var(--border-strong)" stroke-width="8" fill="none" />
+                  <circle cx="56" cy="56" r="46" stroke="var(--accent-gold)" stroke-width="8" stroke-dasharray="289" stroke-dashoffset="16" stroke-linecap="round" fill="none" />
+                </svg>
+                <span class="tm-gauge-value">94.6%</span>
+              </div>
+            </div>
+            <p class="tm-body">High-pressure membrane filtration presses return process water cleanly back into metallurgical circuits, eliminating wet tailings impoundments.</p>
+            <div class="tm-spec-pair" style="padding-top:16px; border-top:1px solid var(--border-subtle);">
+              <div>
+                <div class="tm-stat-num" data-count="0.00" data-decimals="2">0.00</div>
+                <div class="tm-stat-label">Target LTIFR Index</div>
+              </div>
+              <div>
+                <div class="tm-stat-num" data-count="82" data-suffix="%">0</div>
+                <div class="tm-stat-label">Renewable Microgrid</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tm-bento-cell tm-bento-span-4 tm-reveal">
+            <span class="tm-mono" style="font-size:0.74rem; color:var(--accent-copper-bright);">AUTONOMOUS SUBSURFACE</span>
+            <h3 class="tm-h3" style="margin-top:8px;">Tele-Remote Drift Fleet</h3>
+            <p class="tm-body" style="margin-top:8px;">Operators guide battery-electric drills and 18-ton loaders from surface stations far outside active seismic headings.</p>
+            <a href="equipment.html" class="tm-mono" style="display:inline-block; margin-top:14px; font-size:0.8rem; color:var(--accent-gold);">View Fleet Specs &rarr;</a>
+          </div>
+
+          <div class="tm-bento-cell tm-bento-span-8 tm-reveal tm-reveal-delay-1" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px;">
+            <div style="max-width:460px;">
+              <span class="tm-mono" style="font-size:0.74rem; color:var(--accent-quartz);">END-TO-END REFINEMENT</span>
+              <h3 class="tm-h3" style="margin-top:8px;">Integrated Blast-to-Cathode Processing</h3>
+              <p class="tm-body" style="margin-top:8px;">Gearless SAG grinding, froth flotation, and closed electrowinning achieve 99.99% battery-ready metal purity on site.</p>
+            </div>
+            <a class="tm-btn tm-btn--outline" href="operations.html">Explore Operations Flow &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: INDUSTRIAL PARTNERSHIP CTA -->
+    <section class="tm-section" id="partnership">
+      <div class="tm-container">
+        <div class="tm-portal-cta tm-reveal">
+          <div class="tm-portal-cta-bg">
+            <img src="assets/images/home-portal-tunnel.jpg" alt="Illuminated subterranean haulage drift tunnel carved through basalt" loading="lazy" />
+          </div>
+          <div class="tm-portal-cta-inner">
+            <div class="tm-eyebrow">06 // INDUSTRIAL ALLIANCES</div>
+            <h2 class="tm-h2">Commission Deep Crust Surveys or Offtake Supply</h2>
+            <p class="tm-lead" style="margin-top:16px;">
+              Partner with TerraMine for sovereign mineral concessions, multi-year battery-metal offtake contracts, and autonomous subterranean engineering.
+            </p>
+            <div class="tm-btn-row" style="margin-top:28px;">
+              <a class="tm-btn tm-btn--primary" href="contact.html" data-magnetic>Initiate Partnership Dossier &rarr;</a>
+              <a class="tm-btn tm-btn--outline" href="exploration.html">View Active Concessions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="tm-footer">
+    <div class="tm-container">
+      <div class="tm-footer-grid">
+        <div>
+          <a class="tm-brand" href="index.html">
+            <span class="tm-brand-prism" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 21 8.5 17.5 21 6.5 21 3 8.5"/><line x1="12" y1="2" x2="12" y2="21"/></svg>
+            </span>
+            <span class="tm-brand-text">
+              <span class="tm-brand-name">TerraMine</span>
+              <span class="tm-brand-sub">Mining &amp; Mineral Exploration</span>
+            </span>
+          </a>
+          <p class="tm-body" style="margin-top:16px; max-width:34ch;">
+            Subsurface scientific precision, autonomous electric extraction, and verified planetary reclamation across five geological basins.
+          </p>
+        </div>
+
+        <div>
+          <div class="tm-footer-col-title">Exploration &amp; Assets</div>
+          <div class="tm-footer-links">
+            <a href="minerals.html">Minerals Vault</a>
+            <a href="exploration.html">Global Survey Atlas</a>
+            <a href="operations.html">Mining Operations</a>
+            <a href="equipment.html">Machinery &amp; Automation</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="tm-footer-col-title">Organization &amp; ESG</div>
+          <div class="tm-footer-links">
+            <a href="about.html">About TerraMine</a>
+            <a href="safety.html">Safety &amp; Sustainability</a>
+            <a href="contact.html">Partnership Dispatch</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="tm-footer-col-title">Telemetry &amp; Systems</div>
+          <div class="tm-footer-links">
+            <a href="maintenance.html">System Status &amp; Maintenance</a>
+            <a href="404.html">Uncharted Stratum (404)</a>
+            <a href="contact.html#contact-form">Offtake &amp; Assay Request</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tm-footer-bottom">
+        <span>&copy; 2026 TerraMine Deep Crust Resources AG. All geological coordinates verified.</span>
+        <span>ZURICH · PERTH · SANTIAGO · SUDBURY</span>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="tm-back-top" data-back-top aria-label="Return to surface">
+    &uarr; Surface
+  </button>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/three-d.js"></script>
+  <script defer src="js/core.js"></script>
+  <script defer src="js/pages.js"></script>
+</body>
+</html>

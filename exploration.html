@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geological Exploration — Topographic Atlas &amp; Muon Tomography | TerraMine</title>
+  <meta name="description" content="Explore TerraMine's global geological exploration concessions, interactive basin survey map, drone LiDAR mapping, and deep core assessment technologies." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/core.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+</head>
+<body data-page="exploration">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="tm-scroll-rail" aria-hidden="true"><div class="tm-scroll-fill"></div></div>
+  <div class="tm-page-curtain" aria-hidden="true">
+    <div class="tm-curtain-sigil">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="12 2 21 8.5 17.5 21 6.5 21 3 8.5"/></svg>
+      <span>Calibrating Survey Grid</span>
+    </div>
+  </div>
+
+  <header class="tm-header">
+    <div class="tm-nav-inner">
+      <a class="tm-brand" href="index.html" aria-label="TerraMine Home">
+        <span class="tm-brand-prism" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 21 8.5 17.5 21 6.5 21 3 8.5"/><line x1="12" y1="2" x2="12" y2="21"/></svg>
+        </span>
+        <span class="tm-brand-text">
+          <span class="tm-brand-name">TerraMine</span>
+          <span class="tm-brand-sub">Deep Crust Science</span>
+        </span>
+      </a>
+
+      <nav class="tm-nav-links" aria-label="Primary Navigation">
+        <a class="tm-nav-link" href="index.html">Home</a>
+        <a class="tm-nav-link" href="about.html">About</a>
+        <a class="tm-nav-link" href="minerals.html">Minerals</a>
+        <a class="tm-nav-link is-active" href="exploration.html">Exploration</a>
+        <a class="tm-nav-link" href="operations.html">Operations</a>
+        <a class="tm-nav-link" href="equipment.html">Equipment</a>
+        <a class="tm-nav-link" href="safety.html">Safety</a>
+        <a class="tm-nav-link" href="contact.html">Contact</a>
+      </nav>
+
+      <div class="tm-nav-actions">
+        <div class="tm-depth-badge">
+          <span class="tm-depth-dot"></span>
+          <span>DEPTH</span>
+          <strong data-depth-readout>-0m</strong>
+        </div>
+        <button type="button" class="tm-theme-btn" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false">
+          <span data-theme-icon></span>
+        </button>
+        <button type="button" class="tm-mobile-toggle" data-mobile-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="tm-mobile-drawer" data-mobile-drawer>
+    <div class="tm-mobile-list">
+      <a class="tm-mobile-link" href="index.html">Home <span>01 // CRUST</span></a>
+      <a class="tm-mobile-link" href="about.html">About Us <span>02 // ORIGIN</span></a>
+      <a class="tm-mobile-link" href="minerals.html">Minerals Vault <span>03 // SPECIMENS</span></a>
+      <a class="tm-mobile-link is-active" href="exploration.html">Exploration <span>04 // SURVEY</span></a>
+      <a class="tm-mobile-link" href="operations.html">Operations <span>05 // EXTRACTION</span></a>
+      <a class="tm-mobile-link" href="equipment.html">Equipment Fleet <span>06 // MACHINES</span></a>
+      <a class="tm-mobile-link" href="safety.html">Safety &amp; ESG <span>07 // ZERO HARM</span></a>
+      <a class="tm-mobile-link" href="contact.html">Contact Dispatch <span>08 // ENQUIRY</span></a>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:10px; padding-top:16px; border-top:1px solid var(--border-subtle);">
+      <a class="tm-tag tm-tag--gold" href="maintenance.html">System Status</a>
+      <a class="tm-tag" href="404.html">Uncharted Stratum (404)</a>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT: EXACTLY 6 UNIQUE SECTIONS -->
+  <main id="main-content">
+
+    <!-- SECTION 1: IMMERSIVE GEOLOGICAL EXPLORATION INTRODUCTION -->
+    <section class="tm-section tm-section--hero" id="explore-hero">
+      <div class="tm-hero-backdrop" aria-hidden="true">
+        <img src="https://images.pexels.com/photos/15303614/pexels-photo-15303614/free-photo-of-drone-shot-of-cliff.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="" />
+        <div class="tm-hero-scrim"></div>
+      </div>
+      <canvas id="explore-topo-canvas" class="tm-hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="tm-container">
+        <div style="max-width:780px;">
+          <div class="tm-eyebrow">01 // TOPOGRAPHIC &amp; SUBSURFACE TOMOGRAPHY</div>
+          <h1 class="tm-h1">
+            Seeing Two Kilometers <span class="tm-text-molten">Beneath the Bedrock</span>
+          </h1>
+          <p class="tm-lead" style="margin-top:20px;">
+            Before breaking ground, TerraMine deploys orbital spectroscopy, cosmic-ray muon receivers, and passive seismic meshes to map orebody geometry in high-resolution 3D voxels.
+          </p>
+          <div class="tm-btn-row" style="margin-top:28px;">
+            <a class="tm-btn tm-btn--primary" href="#project-map" data-magnetic>Launch Concession Atlas &rarr;</a>
+            <a class="tm-btn tm-btn--outline" href="#tech-methods">Survey Technologies</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: GEOLOGICAL SURVEY CAPABILITIES -->
+    <section class="tm-section tm-section--alt" id="survey-capabilities">
+      <div class="tm-container">
+        <div class="tm-home-hero-grid">
+          <div class="tm-media-frame tm-reveal" style="aspect-ratio:16 / 10;">
+            <img src="https://images.pexels.com/photos/11155582/pexels-photo-11155582.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Aerial geological canyon survey terrain revealing fault strata" loading="lazy" />
+            <div class="tm-media-overlay"></div>
+            <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.pexels.com/photos/11155582/pexels-photo-11155582.jpeg?auto=compress&cs=tinysrgb&w=1200" data-zoom-caption="Multi-Azimuth Hyperspectral Basin Mapping" aria-label="Zoom aerial canyon survey">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </button>
+          </div>
+
+          <div class="tm-reveal tm-reveal-delay-1">
+            <div class="tm-eyebrow">02 // NON-INVASIVE RECONNAISSANCE</div>
+            <h2 class="tm-h2">Four-Stage Multi-Physics Exploration Pipeline</h2>
+            <p class="tm-body" style="margin-top:14px;">Our integrated workflow eliminates blind exploratory trenching by stacking four independent geophysical datasets before diamond drilling begins.</p>
+            <div class="tm-spec-pair" style="margin-top:24px;">
+              <div class="tm-spec-cell">
+                <span class="tm-mono" style="font-size:0.72rem; color:var(--accent-gold);">01 · SWIR SATELLITE</span>
+                <p style="margin-top:6px; font-size:0.88rem;">Alteration mineral halos mapped across 10,000 km² corridors.</p>
+              </div>
+              <div class="tm-spec-cell">
+                <span class="tm-mono" style="font-size:0.72rem; color:var(--accent-quartz);">02 · HELI-MAGNETICS</span>
+                <p style="margin-top:6px; font-size:0.88rem;">SQUID tensor magnetometry resolving buried porphyry faults.</p>
+              </div>
+              <div class="tm-spec-cell">
+                <span class="tm-mono" style="font-size:0.72rem; color:var(--accent-copper-bright);">03 · MUON IMAGING</span>
+                <p style="margin-top:6px; font-size:0.88rem;">Passive cosmic particle tomography measuring rock density to -2km.</p>
+              </div>
+              <div class="tm-spec-cell">
+                <span class="tm-mono" style="font-size:0.72rem; color:var(--accent-gold);">04 · DIRECTIONAL CORE</span>
+                <p style="margin-top:6px; font-size:0.88rem;">Steerable wireline rigs intersecting targets with &lt;1.2m drift.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE EXPLORATION PROJECT MAP -->
+    <section class="tm-section" id="project-map">
+      <div class="tm-container">
+        <div class="tm-section-head">
+          <div>
+            <div class="tm-eyebrow">03 // GLOBAL BASIN ATLAS</div>
+            <h2 class="tm-h2">Interactive Exploration Concessions</h2>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="tm-btn tm-btn--ghost is-active" data-proj-filter="all">All Regions</button>
+            <button type="button" class="tm-btn tm-btn--ghost" data-proj-filter="drilling">Active Drilling</button>
+            <button type="button" class="tm-btn tm-btn--ghost" data-proj-filter="lidar">LiDAR Mapping</button>
+            <button type="button" class="tm-btn tm-btn--ghost" data-proj-filter="assay">Core Assay</button>
+          </div>
+        </div>
+
+        <div class="tm-map-shell">
+          <div class="tm-svg-map-wrap">
+            <svg viewBox="0 0 860 360" width="100%" height="100%" role="img" aria-label="Interactive TerraMine Global Geological Concessions Map">
+              <!-- Stylized Tectonic Plate & Graticule Grid -->
+              <g stroke="var(--border-subtle)" stroke-width="0.8" fill="none">
+                <line x1="0" y1="90" x2="860" y2="90" />
+                <line x1="0" y1="180" x2="860" y2="180" stroke-dasharray="4 4" />
+                <line x1="0" y1="270" x2="860" y2="270" />
+                <line x1="215" y1="0" x2="215" y2="360" />
+                <line x1="430" y1="0" x2="430" y2="360" />
+                <line x1="645" y1="0" x2="645" y2="360" />
+              </g>
+              <!-- Stylized Continental Landmasses -->
+              <g fill="var(--bg-basalt-elevated)" stroke="var(--border-strong)" stroke-width="1">
+                <!-- Americas -->
+                <path d="M120,65 L290,55 L315,130 L260,180 L235,205 L285,220 L335,255 L295,330 L260,325 L245,245 L195,180 L145,140 Z" />
+                <!-- Europe & Africa -->
+                <path d="M405,60 L535,50 L565,115 L525,145 L550,210 L510,295 L460,290 L440,215 L405,175 L415,115 Z" />
+                <!-- Asia & Australia -->
+                <path d="M555,55 L765,65 L780,145 L685,185 L625,175 L575,135 Z" />
+                <path d="M645,230 L745,235 L750,300 L660,295 Z" />
+              </g>
+              <!-- Dynamic Interactive Project Pins -->
+              <g id="explore-map-pins"></g>
+            </svg>
+            <div id="explore-project-list" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;"></div>
+          </div>
+
+          <aside class="tm-card" style="padding:28px; display:flex; flex-direction:column; justify-content:space-between; border-color:var(--border-gold);">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="tm-tag tm-tag--gold" data-proj-status>Active Drilling</span>
+                <span class="tm-mono" style="font-size:0.74rem; color:var(--accent-quartz);" data-proj-coords>23.86° S, 68.18° W</span>
+              </div>
+              <h3 class="tm-h3" style="margin-top:16px;" data-proj-name>Atacama Basalt &amp; Lithium Basin</h3>
+              <p class="tm-mono" style="font-size:0.8rem; color:var(--accent-copper-bright); margin-top:4px;" data-proj-region>Northern Chile</p>
+              <p class="tm-body" style="margin-top:14px;" data-proj-summary></p>
+            </div>
+            <div style="margin-top:22px; padding-top:18px; border-top:1px solid var(--border-subtle); display:grid; gap:10px;">
+              <div>
+                <span class="tm-mono" style="font-size:0.7rem; color:var(--text-muted);">TARGET COMMODITIES</span>
+                <div style="font-weight:600;" data-proj-target></div>
+              </div>
+              <div>
+                <span class="tm-mono" style="font-size:0.7rem; color:var(--text-muted);">PROGRAM DEPTH</span>
+                <div class="tm-mono" data-proj-depth></div>
+              </div>
+              <div>
+                <span class="tm-mono" style="font-size:0.7rem; color:var(--text-muted);">HEADLINE ASSAY INTERCEPT</span>
+                <div class="tm-mono" style="color:var(--accent-gold); font-weight:600;" data-proj-grade></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: MINERAL IDENTIFICATION & ASSESSMENT + FAQ -->
+    <section class="tm-section tm-section--strata" id="assessment">
+      <div class="tm-container">
+        <div class="tm-home-hero-grid">
+          <div>
+            <div class="tm-eyebrow">04 // CORE LOGGING &amp; VERIFICATION</div>
+            <h2 class="tm-h2">Analytical Assessment &amp; Methodology FAQ</h2>
+            <p class="tm-body" style="margin-top:12px;">Every meter of extracted core undergoes continuous hyperspectral imaging, X-ray fluorescence, and geotechnical RQD rock-mass scoring.</p>
+
+            <div class="tm-faq-list" data-faq-group style="margin-top:26px;">
+              <div class="tm-faq-item" data-open="true">
+                <button type="button" class="tm-faq-trigger" aria-expanded="true">
+                  How does muon tomography reduce surface drilling impact?
+                  <span class="tm-faq-icon">+</span>
+                </button>
+                <div class="tm-faq-panel" style="max-height:200px;">
+                  <div class="tm-faq-content">By deploying passive borehole muon sensors, geologists detect dense sulfide pockets up to 1.8km deep before drilling wide grid patterns—cutting exploratory pad clearing by more than 60%.</div>
+                </div>
+              </div>
+              <div class="tm-faq-item" data-open="false">
+                <button type="button" class="tm-faq-trigger" aria-expanded="false">
+                  Are exploration assays audited to NI 43-101 &amp; JORC standards?
+                  <span class="tm-faq-icon">+</span>
+                </button>
+                <div class="tm-faq-panel">
+                  <div class="tm-faq-content">Yes. All mineral resource estimates undergo dual accredited QA/QC blank-duplicate checks and independent Competent Person verification under JORC and NI 43-101 codes.</div>
+                </div>
+              </div>
+              <div class="tm-faq-item" data-open="false">
+                <button type="button" class="tm-faq-trigger" aria-expanded="false">
+                  How are seasonal alpine watersheds protected during field surveys?
+                  <span class="tm-faq-icon">+</span>
+                </button>
+                <div class="tm-faq-panel">
+                  <div class="tm-faq-content">Portable rigs utilize zero-discharge closed mud-recirculation tanks and helicopter-lifted modular pads so stream beds and root zones remain undisturbed.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tm-media-frame tm-reveal" style="aspect-ratio:4 / 3;">
+            <img src="https://images.pexels.com/photos/8443078/pexels-photo-8443078.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Geological researcher analyzing mineral core extracts with laboratory instruments" loading="lazy" />
+            <div class="tm-media-overlay"></div>
+            <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.pexels.com/photos/8443078/pexels-photo-8443078.jpeg?auto=compress&cs=tinysrgb&w=1200" data-zoom-caption="Mineral Core Sample Fluorescence &amp; Trace Element Assay" aria-label="Zoom core assay analysis">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: EXPLORATION TECHNOLOGY & RESEARCH METHODS -->
+    <section class="tm-section tm-section--alt" id="tech-methods">
+      <div class="tm-container">
+        <div class="tm-section-head">
+          <div>
+            <div class="tm-eyebrow">05 // RESEARCH INSTRUMENTATION</div>
+            <h2 class="tm-h2">Deep Survey Technologies</h2>
+          </div>
+          <p class="tm-body">Select an instrumentation pillar to inspect operational resolution, deployment range, and environmental advantages.</p>
+        </div>
+
+        <div class="tm-tabs-layout">
+          <div class="tm-tab-buttons" role="tablist" aria-label="Exploration Technologies">
+            <button type="button" class="tm-tab-btn is-active" data-tech-tab="lidar">01 · Drone Hyperspectral LiDAR</button>
+            <button type="button" class="tm-tab-btn" data-tech-tab="muon">02 · Subsurface Muon Tomography</button>
+            <button type="button" class="tm-tab-btn" data-tech-tab="coring">03 · Directional Diamond Coring</button>
+            <button type="button" class="tm-tab-btn" data-tech-tab="ai">04 · AI Voxel Ore Inversion</button>
+          </div>
+
+          <div class="tm-card" style="padding:clamp(24px, 3vw, 36px);">
+            <div data-tech-panel="lidar">
+              <div class="tm-grid-2">
+                <div>
+                  <span class="tm-tag tm-tag--quartz">AERIAL TOPOGRAPHY</span>
+                  <h3 class="tm-h3" style="margin-top:12px;">Sub-Centimeter LiDAR &amp; SWIR Mapping</h3>
+                  <p class="tm-body" style="margin-top:12px;">Autonomous VTOL drones sweep high-altitude basalt ridges under canopy cover, capturing 420 spectral bands to pinpoint surface iron-copper alteration halos.</p>
+                </div>
+                <div class="tm-media-frame" style="aspect-ratio:16 / 10;">
+                  <img src="https://images.pexels.com/photos/29928188/pexels-photo-29928188/free-photo-of-majestic-volcanic-landscape-with-lava-rocks.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Volcanic basalt survey terrain mapped via aerial drone spectroscopy" loading="lazy" />
+                </div>
+              </div>
+            </div>
+
+            <div data-tech-panel="muon" hidden>
+              <span class="tm-tag tm-tag--gold">PASSIVE GEOPHYSICS</span>
+              <h3 class="tm-h3" style="margin-top:12px;">Cosmic-Ray Muon Density Imaging</h3>
+              <p class="tm-body" style="margin-top:12px;">Naturally occurring high-energy muons pass through rock strata and attenuate proportionally to material density, giving geologists clear 3D X-ray profiles of massive sulfide bodies up to 2km below ground without active explosives.</p>
+            </div>
+
+            <div data-tech-panel="coring" hidden>
+              <span class="tm-tag tm-tag--copper">ZERO-SPILL DRILLING</span>
+              <h3 class="tm-h3" style="margin-top:12px;">Steerable Wireline Core Assemblies</h3>
+              <p class="tm-body" style="margin-top:12px;">Wedged directional wedges branch multiple deep daughter holes from a single mother borehole, intersecting multiple vein horizons while slashing surface water draw by 71%.</p>
+            </div>
+
+            <div data-tech-panel="ai" hidden>
+              <span class="tm-tag tm-tag--quartz">QUANTITATIVE MODELING</span>
+              <h3 class="tm-h3" style="margin-top:12px;">Joint Multi-Physics 3D Inversion</h3>
+              <p class="tm-body" style="margin-top:12px;">Magnetic, gravimetric, seismic, and core-assay datasets fuse into a unified voxel twin with probabilistic grade shells and rock mechanics stress vectors.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: PROJECT COLLABORATION CTA -->
+    <section class="tm-section" id="explore-cta">
+      <div class="tm-container">
+        <div class="tm-portal-cta tm-reveal">
+          <div class="tm-portal-cta-bg">
+            <img src="https://images.unsplash.com/photo-1487740274884-da5689ed791b?auto=format&fit=crop&w=1400&q=80" alt="Alpine exploration ridge under atmospheric mountain mist" loading="lazy" />
+          </div>
+          <div class="tm-portal-cta-inner">
+            <div class="tm-eyebrow">06 // JOINT EXPLORATION</div>
+            <h2 class="tm-h2">Commission a Subsurface Geological Survey</h2>
+            <p class="tm-lead" style="margin-top:14px;">
+              Partner with TerraMine&rsquo;s geophysics divisions for regional greenfield evaluation, muon density tomography, or concession co-development.
+            </p>
+            <div class="tm-btn-row" style="margin-top:26px;">
+              <a class="tm-btn tm-btn--primary" href="contact.html" data-magnetic>Propose Survey Collaboration &rarr;</a>
+              <a class="tm-btn tm-btn--outline" href="operations.html">Inspect Extraction Methods</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="tm-footer">
+    <div class="tm-container">
+      <div class="tm-footer-grid">
+        <div>
+          <a class="tm-brand" href="index.html">
+            <span class="tm-brand-prism" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 21 8.5 17.5 21 6.5 21 3 8.5"/><line x1="12" y1="2" x2="12" y2="21"/></svg>
+            </span>
+            <span class="tm-brand-text">
+              <span class="tm-brand-name">TerraMine</span>
+              <span class="tm-brand-sub">Mining &amp; Mineral Exploration</span>
+            </span>
+          </a>
+          <p class="tm-body" style="margin-top:16px; max-width:34ch;">
+            Subsurface scientific precision, autonomous electric extraction, and verified planetary reclamation across five geological basins.
+          </p>
+        </div>
+
+        <div>
+          <div class="tm-footer-col-title">Exploration &amp; Assets</div>
+          <div class="tm-footer-links">
+            <a href="minerals.html">Minerals Vault</a>
+            <a href="exploration.html">Global Survey Atlas</a>
+            <a href="operations.html">Mining Operations</a>
+            <a href="equipment.html">Machinery &amp; Automation</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="tm-footer-col-title">Organization &amp; ESG</div>
+          <div class="tm-footer-links">
+            <a href="about.html">About TerraMine</a>
+            <a href="safety.html">Safety &amp; Sustainability</a>
+            <a href="contact.html">Partnership Dispatch</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="tm-footer-col-title">Telemetry &amp; Systems</div>
+          <div class="tm-footer-links">
+            <a href="maintenance.html">System Status &amp; Maintenance</a>
+            <a href="404.html">Uncharted Stratum (404)</a>
+            <a href="contact.html#contact-form">Offtake &amp; Assay Request</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tm-footer-bottom">
+        <span>&copy; 2026 TerraMine Deep Crust Resources AG. All geological coordinates verified.</span>
+        <span>ZURICH · PERTH · SANTIAGO · SUDBURY</span>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="tm-back-top" data-back-top aria-label="Return to surface">&uarr; Surface</button>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/three-d.js"></script>
+  <script defer src="js/core.js"></script>
+  <script defer src="js/pages.js"></script>
+</body>
+</html>
