@@ -278,8 +278,8 @@
         const mohsNum = Math.min(10, Math.max(1, parseFloat(m.mohs) || 4));
         const mohsPct = Math.round((mohsNum / 10) * 100);
         return `
-        <article class="tm-card tm-mineral-card tm-reticle" data-tilt-card>
-          <span class="tm-reticle-marks" aria-hidden="true"></span>
+        <article class="tm-card tm-mineral-card tm-strata-plate" data-tilt-card>
+          <span class="tm-strata-seam" aria-hidden="true"></span>
           <div class="tm-mineral-thumb">
             <img src="${m.image}" alt="${m.name} mineral specimen" loading="lazy" />
             <div class="tm-media-overlay"></div>

@@ -424,6 +424,31 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     9. FOOTER FIELD DISPATCH NEWSLETTER FORM
+     ------------------------------------------------------------------------ */
+  function initFooterNewsletter() {
+    document.querySelectorAll('[data-newsletter-form]').forEach((form) => {
+      const input = form.querySelector('input[type="email"]');
+      const status = form.parentElement ? form.parentElement.querySelector('[data-newsletter-msg]') : null;
+      if (!input || !status) return;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = input.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          status.className = 'tm-nl-status is-err';
+          status.textContent = 'Enter a valid corporate or technical email address.';
+          input.focus();
+          return;
+        }
+        status.className = 'tm-nl-status is-ok';
+        status.textContent = `Confirmed: ${email} registered for quarterly TerraMine Assay & Exploration Briefings.`;
+        form.reset();
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initNavigation();
@@ -433,6 +458,7 @@
     initGlobalCanvases();
     initAccordions();
     initLightbox();
+    initFooterNewsletter();
   });
 
   global.TerraMineCore = { applyTheme };

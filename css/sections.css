@@ -1617,25 +1617,37 @@ body[data-page="home"] .tm-header:not(.is-scrolled) {
   transition: transform 0.6s var(--ease-expo);
 }
 
-.tm-console-reticle {
+.tm-console-depth-gauge {
   position: absolute;
-  inset: 16px;
+  top: 16px;
+  right: 16px;
+  bottom: 16px;
+  width: 24px;
   pointer-events: none;
-  border: 1px dashed rgba(154, 215, 234, 0.25);
   z-index: 3;
+  border-right: 2px solid var(--border-gold);
+  background-image: repeating-linear-gradient(
+    180deg,
+    var(--accent-quartz) 0px,
+    var(--accent-quartz) 1.5px,
+    transparent 1.5px,
+    transparent 14px
+  );
+  background-size: 10px 100%;
+  background-position: right top;
+  background-repeat: no-repeat;
+  opacity: 0.72;
 }
-
-.tm-console-reticle::before {
+.tm-console-depth-gauge::after {
   content: "";
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 34px;
-  height: 34px;
-  transform: translate(-50%, -50%);
-  border: 1px solid var(--accent-gold);
-  border-radius: 50%;
-  box-shadow: 0 0 18px rgba(232, 172, 63, 0.35);
+  right: -5px;
+  top: 38%;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: var(--accent-gold);
+  box-shadow: 0 0 12px var(--accent-gold);
 }
 
 .tm-console-hud {
