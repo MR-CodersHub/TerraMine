@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TERRAMINE — CORE INTERACTIONS, THEME PERSISTENCE, ACCESSIBILITY & FX
+   TERRAMINE — CORE INTERACTIONS, THEME PERSISTENCE, DEPTH HUD & KINETIC FX
    ========================================================================== */
 
 (function (global) {
@@ -46,20 +46,25 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. STICKY HEADER, MOBILE DRAWER & ACTIVE NAV LINK
+     2. STICKY HEADER, BOREHOLE DEPTH SHAFT HUD & HERO PARALLAX
      ------------------------------------------------------------------------ */
   function initNavigation() {
     const header = document.querySelector('.tm-header');
     const toggle = document.querySelector('[data-mobile-toggle]');
     const drawer = document.querySelector('[data-mobile-drawer]');
+    const heroImg = document.querySelector('.tm-section--hero .tm-hero-backdrop img');
+    const reduced = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const onScroll = () => {
+    let ticking = false;
+
+    const updateScrollMetrics = () => {
+      ticking = false;
       const y = global.scrollY || document.documentElement.scrollTop;
       if (header) header.classList.toggle('is-scrolled', y > 24);
 
-      // Update scroll rail & live depth telemetry
       const docH = Math.max(document.documentElement.scrollHeight - global.innerHeight, 1);
       const pct = Math.min(100, Math.max(0, (y / docH) * 100));
+
       const fill = document.querySelector('.tm-scroll-fill');
       if (fill) fill.style.width = pct.toFixed(1) + '%';
 
@@ -69,12 +74,24 @@
         depthMeter.textContent = `-${meters.toLocaleString('en-US')}m`;
       }
 
+      if (heroImg && !reduced && y < global.innerHeight * 1.15) {
+        const offset = Math.min(y * 0.14, 96);
+        heroImg.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.06)`;
+      }
+
       const backTop = document.querySelector('[data-back-top]');
       if (backTop) backTop.classList.toggle('is-visible', y > 420);
     };
 
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateScrollMetrics);
+      }
+    };
+
     global.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    updateScrollMetrics();
 
     if (toggle && drawer) {
       const closeDrawer = () => {
@@ -106,7 +123,6 @@
       });
     }
 
-    // Back-to-top button
     const backTopBtn = document.querySelector('[data-back-top]');
     if (backTopBtn) {
       backTopBtn.addEventListener('click', () => {
@@ -133,7 +149,7 @@
         curtain.classList.add('is-active');
         setTimeout(() => {
           global.location.href = href;
-        }, 230);
+        }, 240);
       });
     });
 
@@ -143,7 +159,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. SCROLL REVEALS & ANIMATED COUNTERS
+     4. SCROLL REVEALS, SVG RING GAUGES & ANIMATED COUNTERS
      ------------------------------------------------------------------------ */
   function animateCounter(el) {
     if (el.dataset.counted === 'true') return;
@@ -152,7 +168,7 @@
     const decimals = parseInt(el.dataset.decimals || '0', 10);
     const suffix = el.dataset.suffix || '';
     const prefix = el.dataset.prefix || '';
-    const duration = 1250;
+    const duration = 1280;
     const start = performance.now();
 
     function step(now) {
@@ -172,10 +188,18 @@
   function initScrollObservers() {
     const reveals = document.querySelectorAll('.tm-reveal');
     const counters = document.querySelectorAll('[data-count]');
+    const gauges = document.querySelectorAll('.tm-gauge-progress');
+
+    gauges.forEach((circle) => {
+      const targetOffset = circle.getAttribute('stroke-dashoffset') || '16';
+      circle.dataset.targetOffset = targetOffset;
+      circle.setAttribute('stroke-dashoffset', '289');
+    });
 
     if (!('IntersectionObserver' in global)) {
       reveals.forEach((el) => el.classList.add('is-visible'));
       counters.forEach(animateCounter);
+      gauges.forEach((c) => c.setAttribute('stroke-dashoffset', c.dataset.targetOffset || '16'));
       return;
     }
 
@@ -186,7 +210,7 @@
           obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
 
     reveals.forEach((el) => revealObserver.observe(el));
 
@@ -197,18 +221,44 @@
           obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.3 });
+    }, { threshold: 0.25 });
 
     counters.forEach((el) => counterObserver.observe(el));
+
+    const gaugeObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const target = entry.target.dataset.targetOffset || '16';
+          requestAnimationFrame(() => {
+            entry.target.setAttribute('stroke-dashoffset', target);
+          });
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    gauges.forEach((g) => gaugeObserver.observe(g));
   }
 
   /* ------------------------------------------------------------------------
-     5. MAGNETIC BUTTONS & 3D PERSPECTIVE TILT CARDS
+     5. CURSOR SPOTLIGHT SHEEN, MAGNETIC BUTTONS & 3D PERSPECTIVE TILT CARDS
      ------------------------------------------------------------------------ */
   function initMagneticAnd3DTilt() {
     const finePointer = global.matchMedia && global.matchMedia('(pointer: fine)').matches;
     const reduced = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!finePointer || reduced) return;
+
+    // Cursor-tracking metallic spotlight across cards, bento cells & pillar plates
+    document.addEventListener('pointermove', (e) => {
+      const surface = e.target.closest('.tm-card, .tm-bento-cell, .tm-pillar-card');
+      if (surface) {
+        const rect = surface.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        surface.style.setProperty('--spot-x', `${x.toFixed(1)}px`);
+        surface.style.setProperty('--spot-y', `${y.toFixed(1)}px`);
+      }
+    }, { passive: true });
 
     document.querySelectorAll('[data-magnetic]').forEach((btn) => {
       btn.addEventListener('pointermove', (e) => {
@@ -233,7 +283,7 @@
       const rect = card.getBoundingClientRect();
       const px = (e.clientX - rect.left) / rect.width - 0.5;
       const py = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(1100px) rotateY(${(px * 9).toFixed(2)}deg) rotateX(${(-py * 9).toFixed(2)}deg) translateZ(6px)`;
+      card.style.transform = `perspective(1100px) rotateY(${(px * 8).toFixed(2)}deg) rotateX(${(-py * 8).toFixed(2)}deg) translateZ(6px)`;
     });
     document.addEventListener('pointerout', (e) => {
       if (activeTiltCard && !activeTiltCard.contains(e.relatedTarget)) {
@@ -244,7 +294,20 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. FAQ ACCORDIONS
+     6. GLOBAL TELEMETRY SCOPES & SUBPAGE AMBIENT HERO CANVASES
+     ------------------------------------------------------------------------ */
+  function initGlobalCanvases() {
+    if (!global.TerraMine3D) return;
+    document.querySelectorAll('.tm-seismic-canvas').forEach((c) => {
+      global.TerraMine3D.initSeismicScope(c);
+    });
+    document.querySelectorAll('.tm-ambient-canvas').forEach((c) => {
+      global.TerraMine3D.initAmbientStrataCanvas(c);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     7. FAQ ACCORDIONS
      ------------------------------------------------------------------------ */
   function initAccordions() {
     document.querySelectorAll('[data-faq-group]').forEach((group) => {
@@ -274,7 +337,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. IMAGE LIGHTBOX WITH ZOOM LENS
+     8. IMAGE LIGHTBOX WITH ZOOM LENS
      ------------------------------------------------------------------------ */
   function initLightbox() {
     let modal = document.getElementById('tm-lightbox');
@@ -367,6 +430,7 @@
     initPageTransitions();
     initScrollObservers();
     initMagneticAnd3DTilt();
+    initGlobalCanvases();
     initAccordions();
     initLightbox();
   });

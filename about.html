@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About TerraMine — Deep Crust Philosophy &amp; Global Leadership</title>
   <meta name="description" content="Founded in 1998, TerraMine combines geological research, autonomous subterranean engineering, and closed-loop land restoration." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/core.css" />
   <link rel="stylesheet" href="css/sections.css" />
 </head>
@@ -25,10 +27,18 @@
     <div class="tm-nav-inner">
       <a class="tm-brand" href="index.html" aria-label="TerraMine Home">
         <span class="tm-brand-prism" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 21 8.5 17.5 21 6.5 21 3 8.5"/><line x1="12" y1="2" x2="12" y2="21"/></svg>
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="8,2 32,2 38,8 38,32 32,38 8,38 2,32 2,8" fill="#0B0E14" stroke="#E8AC3F" stroke-width="1.8"/>
+            <polygon points="20,6 10,16 20,21" fill="#FFD470"/>
+            <polygon points="20,6 30,16 20,21" fill="#CF7248"/>
+            <polygon points="8,19 20,25 20,33 10,27" fill="#E8AC3F"/>
+            <polygon points="32,19 20,25 20,33 30,27" fill="#A96A09"/>
+            <polygon points="20,10 24.5,18.5 20,27 15.5,18.5" fill="#9AD7EA"/>
+            <polygon points="20,10 24.5,18.5 20,22" fill="#E5F7FC" fill-opacity="0.75"/>
+          </svg>
         </span>
         <span class="tm-brand-text">
-          <span class="tm-brand-name">TerraMine</span>
+          <span class="tm-brand-name">Terra<span class="tm-brand-accent">Mine</span></span>
           <span class="tm-brand-sub">Deep Crust Science</span>
         </span>
       </a>
@@ -41,18 +51,13 @@
         <a class="tm-nav-link" href="operations.html">Operations</a>
         <a class="tm-nav-link" href="equipment.html">Equipment</a>
         <a class="tm-nav-link" href="safety.html">Safety</a>
-        <a class="tm-nav-link" href="contact.html">Contact</a>
       </nav>
 
       <div class="tm-nav-actions">
-        <div class="tm-depth-badge">
-          <span class="tm-depth-dot"></span>
-          <span>DEPTH</span>
-          <strong data-depth-readout>-0m</strong>
-        </div>
         <button type="button" class="tm-theme-btn" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false">
           <span data-theme-icon></span>
         </button>
+        <a class="tm-nav-contact-cta" href="contact.html">Contact Us</a>
         <button type="button" class="tm-mobile-toggle" data-mobile-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
           <span></span><span></span><span></span>
         </button>
@@ -63,13 +68,13 @@
   <div id="mobile-drawer" class="tm-mobile-drawer" data-mobile-drawer>
     <div class="tm-mobile-list">
       <a class="tm-mobile-link" href="index.html">Home <span>01 // CRUST</span></a>
-      <a class="tm-mobile-link is-active" href="about.html">About Us <span>02 // ORIGIN</span></a>
-      <a class="tm-mobile-link" href="minerals.html">Minerals Vault <span>03 // SPECIMENS</span></a>
+      <a class="tm-mobile-link is-active" href="about.html">About <span>02 // ORIGIN</span></a>
+      <a class="tm-mobile-link" href="minerals.html">Minerals <span>03 // SPECIMENS</span></a>
       <a class="tm-mobile-link" href="exploration.html">Exploration <span>04 // SURVEY</span></a>
       <a class="tm-mobile-link" href="operations.html">Operations <span>05 // EXTRACTION</span></a>
-      <a class="tm-mobile-link" href="equipment.html">Equipment Fleet <span>06 // MACHINES</span></a>
-      <a class="tm-mobile-link" href="safety.html">Safety &amp; ESG <span>07 // ZERO HARM</span></a>
-      <a class="tm-mobile-link" href="contact.html">Contact Dispatch <span>08 // ENQUIRY</span></a>
+      <a class="tm-mobile-link" href="equipment.html">Equipment <span>06 // MACHINES</span></a>
+      <a class="tm-mobile-link" href="safety.html">Safety <span>07 // ZERO HARM</span></a>
+      <a class="tm-mobile-link" href="contact.html">Contact Us <span>08 // ENQUIRY</span></a>
     </div>
     <div style="display:flex; flex-wrap:wrap; gap:10px; padding-top:16px; border-top:1px solid var(--border-subtle);">
       <a class="tm-tag tm-tag--gold" href="maintenance.html">System Status</a>
@@ -86,17 +91,18 @@
         <img src="assets/images/about-basalt-monolith.jpg" alt="" />
         <div class="tm-hero-scrim"></div>
       </div>
+      <canvas class="tm-hero-canvas tm-ambient-canvas" aria-hidden="true"></canvas>
 
       <div class="tm-container">
         <div style="max-width:860px;">
-          <div class="tm-eyebrow">01 // MONOLITH HERITAGE — EST. 1998</div>
-          <h1 class="tm-h1">
+          <div class="tm-eyebrow tm-hero-animate">01 // MONOLITH HERITAGE — EST. 1998</div>
+          <h1 class="tm-h1 tm-hero-animate tm-hero-animate-1">
             Forged in <span class="tm-text-molten">Geological Time</span>, Engineered for Clean Decarbonization
           </h1>
-          <p class="tm-lead" style="margin-top:22px;">
+          <p class="tm-lead tm-hero-animate tm-hero-animate-2" style="margin-top:22px;">
             TerraMine Deep Crust Resources bridges pure structural Earth science and industrial-scale resource delivery. We extract what clean energy demands while leaving watersheds and mountain terrains stronger than we found them.
           </p>
-          <div class="tm-stat-strip" style="max-width:680px; margin-top:34px;">
+          <div class="tm-stat-strip tm-hero-animate tm-hero-animate-3" style="max-width:720px; margin-top:34px;">
             <div>
               <div class="tm-stat-num" data-count="4">0</div>
               <div class="tm-stat-label">Continental Technical Hubs</div>
@@ -124,7 +130,8 @@
             <p class="tm-body" style="margin-top:16px;">
               Conventional open-cast mining stripped landscapes before geologists truly understood the geometry below. TerraMine inverts that sequence: deep tomography, directional drilling, and precision stoping keep surface impact strictly localized.
             </p>
-            <div class="tm-media-frame" style="margin-top:26px; aspect-ratio:16 / 10;">
+            <div class="tm-media-frame tm-reticle tm-reveal tm-reveal--clip" style="margin-top:26px; aspect-ratio:16 / 10;">
+              <span class="tm-reticle-marks" aria-hidden="true"></span>
               <img src="assets/images/about-geologist-strata.jpg" alt="Field geologists inspecting stratified rock layers with handheld spectrometer at dusk" loading="lazy" />
               <div class="tm-media-overlay"></div>
               <button type="button" class="tm-zoom-trigger" data-zoom-src="assets/images/about-geologist-strata.jpg" data-zoom-caption="Structural Field Spectroscopy at Dawn Shift" aria-label="Zoom field geologists photo">
@@ -224,19 +231,19 @@
             </p>
             <div class="tm-spec-pair" style="margin-top:26px;">
               <div class="tm-spec-cell">
-                <div class="tm-mono" style="font-size:0.72rem; color:var(--accent-gold);">TRACE ASSAY</div>
+                <div class="tm-mono" style="font-size:0.78rem; color:var(--accent-gold);">TRACE ASSAY</div>
                 <strong style="display:block; margin-top:6px;">0.05 ppb Au Detection</strong>
               </div>
               <div class="tm-spec-cell">
-                <div class="tm-mono" style="font-size:0.72rem; color:var(--accent-quartz);">CORE LOGGING</div>
+                <div class="tm-mono" style="font-size:0.78rem; color:var(--accent-quartz);">CORE LOGGING</div>
                 <strong style="display:block; margin-top:6px;">SWIR + VNIR Spectral Scan</strong>
               </div>
               <div class="tm-spec-cell">
-                <div class="tm-mono" style="font-size:0.72rem; color:var(--accent-copper-bright);">METALLURGY</div>
+                <div class="tm-mono" style="font-size:0.78rem; color:var(--accent-copper-bright);">METALLURGY</div>
                 <strong style="display:block; margin-top:6px;">Glycine Bio-Leach Pilot</strong>
               </div>
               <div class="tm-spec-cell">
-                <div class="tm-mono" style="font-size:0.72rem; color:var(--accent-gold);">GEOTECH</div>
+                <div class="tm-mono" style="font-size:0.78rem; color:var(--accent-gold);">GEOTECH</div>
                 <strong style="display:block; margin-top:6px;">Fiber Acoustic Sensing</strong>
               </div>
             </div>
@@ -347,10 +354,18 @@
         <div>
           <a class="tm-brand" href="index.html">
             <span class="tm-brand-prism" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 21 8.5 17.5 21 6.5 21 3 8.5"/><line x1="12" y1="2" x2="12" y2="21"/></svg>
+              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="8,2 32,2 38,8 38,32 32,38 8,38 2,32 2,8" fill="#0B0E14" stroke="#E8AC3F" stroke-width="1.8"/>
+            <polygon points="20,6 10,16 20,21" fill="#FFD470"/>
+            <polygon points="20,6 30,16 20,21" fill="#CF7248"/>
+            <polygon points="8,19 20,25 20,33 10,27" fill="#E8AC3F"/>
+            <polygon points="32,19 20,25 20,33 30,27" fill="#A96A09"/>
+            <polygon points="20,10 24.5,18.5 20,27 15.5,18.5" fill="#9AD7EA"/>
+            <polygon points="20,10 24.5,18.5 20,22" fill="#E5F7FC" fill-opacity="0.75"/>
+          </svg>
             </span>
             <span class="tm-brand-text">
-              <span class="tm-brand-name">TerraMine</span>
+              <span class="tm-brand-name">Terra<span class="tm-brand-accent">Mine</span></span>
               <span class="tm-brand-sub">Mining &amp; Mineral Exploration</span>
             </span>
           </a>

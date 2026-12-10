@@ -1,91 +1,116 @@
 /* ==========================================================================
-   TERRAMINE — CORE DESIGN SYSTEM & 3D ARCHITECTURAL STYLES
-   Palette: Obsidian Black, Volcanic Basalt, Molten Gold, Mineral Copper, Glacial Quartz
+   TERRAMINE — CORE DESIGN SYSTEM, GEOLOGICAL TYPOGRAPHY & KINETIC ARCHITECTURE
+   Palette: Deep Crust Obsidian, Basalt Slate, Molten Gold, Mineral Copper, Glacial Quartz
+   Typography: Barlow Condensed (Monumental Display) · IBM Plex Sans (Body) · IBM Plex Mono (Telemetry)
    ========================================================================== */
 
 :root {
   /* Dark Mode — Subterranean Crust (Default) */
-  --bg-obsidian: #07080B;
-  --bg-basalt: #11141B;
-  --bg-basalt-elevated: #191E28;
-  --bg-basalt-soft: #212734;
-  --bg-glass: rgba(17, 20, 27, 0.78);
-  --bg-glass-strong: rgba(7, 8, 11, 0.92);
+  --bg-obsidian: #050609;
+  --bg-basalt: #0C0F15;
+  --bg-basalt-elevated: #141923;
+  --bg-basalt-soft: #1C2331;
+  --bg-glass: rgba(12, 15, 21, 0.78);
+  --bg-glass-strong: rgba(5, 6, 9, 0.92);
 
-  --text-primary: #F1F5F8;
-  --text-secondary: #A9B6C3;
-  --text-muted: #707E8D;
-  --text-inverse: #07080B;
+  --text-primary: #F3F6FA;
+  --text-secondary: #B4C0CE;
+  --text-muted: #7C8B9C;
+  --text-inverse: #050609;
 
-  --accent-gold: #E5A93C;
-  --accent-gold-bright: #FFD166;
-  --accent-gold-dim: rgba(229, 169, 60, 0.14);
-  --accent-copper: #C86D44;
-  --accent-copper-bright: #E48C63;
-  --accent-copper-dim: rgba(200, 109, 68, 0.14);
-  --accent-quartz: #B7DDE9;
-  --accent-quartz-dim: rgba(183, 221, 233, 0.12);
+  --accent-gold: #E8AC3F;
+  --accent-gold-bright: #FFD470;
+  --accent-gold-dim: rgba(232, 172, 63, 0.14);
+  --accent-copper: #CF7248;
+  --accent-copper-bright: #EA936B;
+  --accent-copper-dim: rgba(207, 114, 72, 0.15);
+  --accent-quartz: #9AD7EA;
+  --accent-quartz-dim: rgba(154, 215, 234, 0.12);
 
-  --border-subtle: rgba(216, 232, 238, 0.10);
-  --border-strong: rgba(216, 232, 238, 0.22);
-  --border-gold: rgba(229, 169, 60, 0.40);
+  --border-subtle: rgba(210, 228, 240, 0.11);
+  --border-strong: rgba(210, 228, 240, 0.24);
+  --border-gold: rgba(232, 172, 63, 0.44);
 
-  --shadow-deep: 0 24px 64px -16px rgba(0, 0, 0, 0.75);
-  --shadow-gold: 0 12px 36px -10px rgba(229, 169, 60, 0.28);
+  --spot-glow: rgba(232, 172, 63, 0.13);
+  --spot-quartz: rgba(154, 215, 234, 0.08);
+  --card-highlight: rgba(255, 255, 255, 0.06);
 
-  --gradient-strata: linear-gradient(135deg, #161B24 0%, #090B0F 60%, #17120D 100%);
-  --gradient-molten: linear-gradient(115deg, #E5A93C 0%, #C86D44 55%, #FFD166 100%);
-  --gradient-quartz: linear-gradient(135deg, rgba(183, 221, 233, 0.18), rgba(229, 169, 60, 0.08));
+  --shadow-deep: 0 28px 72px -18px rgba(0, 0, 0, 0.85);
+  --shadow-card: 0 18px 44px -16px rgba(0, 0, 0, 0.65);
+  --shadow-gold: 0 14px 38px -10px rgba(232, 172, 63, 0.34);
 
-  --font-display: 'Syne', 'Space Grotesk', system-ui, sans-serif;
-  --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --gradient-strata: radial-gradient(ellipse 90% 60% at 85% 15%, rgba(232, 172, 63, 0.06), transparent 60%),
+                     linear-gradient(155deg, #10151E 0%, #07090D 55%, #130F0B 100%);
+  --gradient-molten: linear-gradient(112deg, #E8AC3F 0%, #CF7248 48%, #FFD470 100%);
+  --gradient-quartz: linear-gradient(135deg, rgba(154, 215, 234, 0.14), rgba(232, 172, 63, 0.09));
 
-  --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
+  /* Geological Industrial Type Stack */
+  --font-display: 'Barlow Condensed', 'Oswald', system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Calibrated Modular Typographic Scale */
+  --text-display: clamp(3.35rem, 6.8vw, 6.1rem);
+  --text-h2: clamp(2.25rem, 4.2vw, 3.75rem);
+  --text-h3: clamp(1.4rem, 2.05vw, 1.85rem);
+  --text-lead: clamp(1.0625rem, 1.3vw, 1.24rem);
+  --text-body: 1rem;
+  --text-sm: 0.9rem;
+  --text-mono: 0.8125rem;
+  --text-micro: 0.75rem;
+  --text-stat: clamp(2.35rem, 3.5vw, 3.35rem);
+
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
   --radius-pill: 999px;
 
   --nav-height: 78px;
-  --container-max: 1360px;
+  --container-max: 1380px;
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-tectonic: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme="light"] {
   /* Light Mode — Glacial Quartz & Limestone Assay Lab */
-  --bg-obsidian: #ECEFF2;
+  --bg-obsidian: #ECEFF3;
   --bg-basalt: #FFFFFF;
-  --bg-basalt-elevated: #E1E7EC;
-  --bg-basalt-soft: #D3DCE2;
-  --bg-glass: rgba(255, 255, 255, 0.84);
-  --bg-glass-strong: rgba(236, 239, 242, 0.94);
+  --bg-basalt-elevated: #E3E9EE;
+  --bg-basalt-soft: #D6DFE6;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --bg-glass-strong: rgba(244, 247, 250, 0.95);
 
-  --text-primary: #0A0D12;
-  --text-secondary: #374351;
-  --text-muted: #5C6A79;
-  --text-inverse: #F4F7F9;
+  --text-primary: #0B1016;
+  --text-secondary: #34414F;
+  --text-muted: #566575;
+  --text-inverse: #F3F6FA;
 
-  --accent-gold: #B3740E;
-  --accent-gold-bright: #8F5B05;
-  --accent-gold-dim: rgba(179, 116, 14, 0.12);
-  --accent-copper: #A84F28;
-  --accent-copper-bright: #863B1B;
-  --accent-copper-dim: rgba(168, 79, 40, 0.12);
-  --accent-quartz: #1D6880;
-  --accent-quartz-dim: rgba(29, 104, 128, 0.10);
+  --accent-gold: #A96A09;
+  --accent-gold-bright: #855204;
+  --accent-gold-dim: rgba(169, 106, 9, 0.11);
+  --accent-copper: #9E4722;
+  --accent-copper-bright: #7F3516;
+  --accent-copper-dim: rgba(158, 71, 34, 0.11);
+  --accent-quartz: #145F78;
+  --accent-quartz-dim: rgba(20, 95, 120, 0.10);
 
-  --border-subtle: rgba(10, 13, 18, 0.11);
-  --border-strong: rgba(10, 13, 18, 0.24);
-  --border-gold: rgba(179, 116, 14, 0.42);
+  --border-subtle: rgba(11, 16, 22, 0.11);
+  --border-strong: rgba(11, 16, 22, 0.24);
+  --border-gold: rgba(169, 106, 9, 0.45);
 
-  --shadow-deep: 0 24px 56px -18px rgba(10, 16, 28, 0.14);
-  --shadow-gold: 0 12px 32px -10px rgba(179, 116, 14, 0.22);
+  --spot-glow: rgba(169, 106, 9, 0.10);
+  --spot-quartz: rgba(20, 95, 120, 0.08);
+  --card-highlight: rgba(255, 255, 255, 0.8);
 
-  --gradient-strata: linear-gradient(135deg, #FFFFFF 0%, #E7EDF1 60%, #F4EDE2 100%);
-  --gradient-molten: linear-gradient(115deg, #B3740E 0%, #A84F28 60%, #D9921D 100%);
-  --gradient-quartz: linear-gradient(135deg, rgba(29, 104, 128, 0.10), rgba(179, 116, 14, 0.08));
+  --shadow-deep: 0 24px 56px -18px rgba(10, 18, 30, 0.15);
+  --shadow-card: 0 14px 34px -14px rgba(10, 18, 30, 0.11);
+  --shadow-gold: 0 12px 32px -10px rgba(169, 106, 9, 0.24);
+
+  --gradient-strata: radial-gradient(ellipse 90% 60% at 85% 15%, rgba(169, 106, 9, 0.06), transparent 60%),
+                     linear-gradient(155deg, #FFFFFF 0%, #E7EDF2 60%, #F2ECE2 100%);
+  --gradient-molten: linear-gradient(112deg, #A96A09 0%, #9E4722 54%, #CC8314 100%);
+  --gradient-quartz: linear-gradient(135deg, rgba(20, 95, 120, 0.10), rgba(169, 106, 9, 0.08));
 }
 
 /* ==========================================================================
@@ -107,9 +132,10 @@ html {
 
 body {
   font-family: var(--font-sans);
+  font-size: var(--text-body);
   background-color: var(--bg-obsidian);
   color: var(--text-primary);
-  line-height: 1.62;
+  line-height: 1.65;
   overflow-x: clip;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
@@ -117,7 +143,7 @@ body {
   transition: background-color 0.45s var(--ease-expo), color 0.45s var(--ease-expo);
 }
 
-/* Subtle mineral grain & topographic background lines */
+/* Mineral grain + subtle geological topographic contour grid */
 body::before {
   content: "";
   position: fixed;
@@ -126,9 +152,24 @@ body::before {
   z-index: 0;
   opacity: 0.035;
   background-image:
-    radial-gradient(circle at 25% 25%, currentColor 0.6px, transparent 0.7px),
-    radial-gradient(circle at 75% 75%, currentColor 0.6px, transparent 0.7px);
-  background-size: 28px 28px;
+    radial-gradient(circle at 25% 25%, currentColor 0.65px, transparent 0.75px),
+    radial-gradient(circle at 75% 75%, currentColor 0.65px, transparent 0.75px);
+  background-size: 26px 26px;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640'%3E%3Cg fill='none' stroke='%239AD7EA' stroke-width='0.9'%3E%3Cpath d='M-40 120 C 120 40, 260 220, 440 110 C 560 40, 620 140, 680 90'/%3E%3Cpath d='M-40 240 C 140 160, 280 340, 460 210 C 570 130, 630 230, 680 190'/%3E%3Cpath d='M-40 380 C 110 310, 290 460, 480 350 C 580 290, 640 370, 680 330'/%3E%3Cpath d='M-40 520 C 150 450, 310 580, 490 480 C 590 430, 630 510, 680 470'/%3E%3Ccircle cx='480' cy='180' r='90' stroke-dasharray='6 6'/%3E%3Ccircle cx='160' cy='460' r='115' stroke-dasharray='4 8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 640px 640px;
+}
+
+[data-theme="light"] body::after {
+  opacity: 0.07;
 }
 
 img, picture, svg, video, canvas {
@@ -165,16 +206,15 @@ ul, ol {
   outline-offset: 3px;
 }
 
-/* Skip link for keyboard accessibility */
 .skip-link {
   position: fixed;
   top: -120px;
   left: 16px;
   z-index: 10000;
   background: var(--accent-gold);
-  color: #07080B;
+  color: #050609;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: var(--text-mono);
   font-weight: 600;
   padding: 10px 16px;
   border-radius: var(--radius-xs);
@@ -185,16 +225,16 @@ ul, ol {
 }
 
 /* ==========================================================================
-   PAGE TRANSITION OVERLAY & SCROLL PROGRESS BAR
+   PAGE TRANSITION OVERLAY, SCROLL PROGRESS & BOREHOLE DEPTH SHAFT
    ========================================================================== */
 .tm-page-curtain {
   position: fixed;
   inset: 0;
   z-index: 9999;
   pointer-events: none;
-  background: var(--bg-obsidian);
+  background: radial-gradient(circle at 50% 50%, rgba(232, 172, 63, 0.08), var(--bg-obsidian) 68%);
   opacity: 0;
-  transition: opacity 0.38s var(--ease-expo);
+  transition: opacity 0.36s var(--ease-expo);
   display: grid;
   place-items: center;
 }
@@ -206,12 +246,15 @@ ul, ol {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-micro);
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--accent-gold);
+}
+.tm-curtain-sigil svg {
+  animation: tmCurtainSpin 1.8s linear infinite;
 }
 
 .tm-scroll-rail {
@@ -221,15 +264,15 @@ ul, ol {
   right: 0;
   height: 3px;
   z-index: 1200;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.04);
   pointer-events: none;
 }
 .tm-scroll-fill {
   height: 100%;
   width: 0%;
   background: var(--gradient-molten);
-  box-shadow: 0 0 12px var(--accent-gold);
-  transition: width 0.08s linear;
+  box-shadow: 0 0 14px var(--accent-gold);
+  transition: width 0.06s linear;
 }
 
 /* ==========================================================================
@@ -239,7 +282,7 @@ ul, ol {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: clamp(20px, 4vw, 48px);
+  padding-inline: clamp(20px, 4vw, 52px);
   position: relative;
   z-index: 2;
 }
@@ -251,9 +294,23 @@ main {
 
 .tm-section {
   position: relative;
-  padding-block: clamp(72px, 8.5vw, 128px);
+  padding-block: clamp(76px, 8.5vw, 132px);
   border-bottom: 1px solid var(--border-subtle);
   overflow-x: clip;
+}
+
+/* Luminous geological stratum seam along section top edge */
+.tm-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, 85%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-gold), var(--accent-quartz-dim), transparent);
+  opacity: 0.7;
+  pointer-events: none;
 }
 
 .tm-section--tight {
@@ -261,11 +318,15 @@ main {
 }
 
 .tm-section--hero {
-  padding-top: calc(var(--nav-height) + clamp(36px, 5vw, 68px));
-  padding-bottom: clamp(64px, 7vw, 112px);
-  min-height: clamp(600px, 86vh, 920px);
+  padding-top: calc(var(--nav-height) + clamp(36px, 4.5vw, 68px));
+  padding-bottom: clamp(68px, 7vw, 112px);
+  min-height: clamp(620px, 88vh, 920px);
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+}
+.tm-section--hero::before {
+  display: none;
 }
 
 .tm-section--alt {
@@ -277,76 +338,85 @@ main {
 }
 
 /* ==========================================================================
-   TYPOGRAPHY & GEOLOGICAL LABELS
+   GEOLOGICAL TYPOGRAPHY SYSTEM
    ========================================================================== */
 .tm-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: var(--text-mono);
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent-gold);
   margin-bottom: 18px;
 }
 .tm-eyebrow::before {
   content: "";
-  width: 24px;
-  height: 1px;
-  background: var(--accent-gold);
+  width: 28px;
+  height: 2px;
+  background: var(--gradient-molten);
+  box-shadow: 0 0 10px var(--accent-gold-dim);
 }
 
 .tm-h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.45rem, 5.8vw, 5.25rem);
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  font-size: var(--text-display);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.012em;
   color: var(--text-primary);
+  text-wrap: balance;
 }
 
 .tm-h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 3.8vw, 3.4rem);
+  font-size: var(--text-h2);
   font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.025em;
+  line-height: 0.98;
+  letter-spacing: -0.008em;
   color: var(--text-primary);
+  text-wrap: balance;
 }
 
 .tm-h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-size: var(--text-h3);
   font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -0.015em;
+  line-height: 1.08;
+  letter-spacing: 0.005em;
   color: var(--text-primary);
 }
 
 .tm-lead {
-  font-size: clamp(1.04rem, 1.45vw, 1.24rem);
+  font-family: var(--font-sans);
+  font-size: var(--text-lead);
+  font-weight: 400;
   line-height: 1.65;
   color: var(--text-secondary);
-  max-width: 62ch;
+  max-width: 58ch;
 }
 
 .tm-body {
-  font-size: 0.98rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
   line-height: 1.68;
   color: var(--text-secondary);
 }
 
 .tm-mono {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .tm-text-molten {
   background: var(--gradient-molten);
+  background-size: 160% 160%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: tmMoltenShimmer 7s ease-in-out infinite alternate;
 }
 
 .tm-text-quartz {
@@ -355,8 +425,8 @@ main {
 
 .tm-section-head {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(24px, 4vw, 56px);
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(24px, 4vw, 60px);
   align-items: end;
   margin-bottom: clamp(40px, 5vw, 68px);
 }
@@ -366,6 +436,15 @@ main {
     align-items: start;
   }
 }
+
+/* Hero Staggered Entrance Choreography */
+.tm-hero-animate {
+  animation: tmTectonicRise 0.9s var(--ease-expo) both;
+}
+.tm-hero-animate-1 { animation-delay: 0.08s; }
+.tm-hero-animate-2 { animation-delay: 0.16s; }
+.tm-hero-animate-3 { animation-delay: 0.25s; }
+.tm-hero-animate-4 { animation-delay: 0.34s; }
 
 /* ==========================================================================
    HEADER & NAVIGATION
@@ -378,15 +457,15 @@ main {
   height: var(--nav-height);
   z-index: 1000;
   background: var(--bg-glass);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
   border-bottom: 1px solid var(--border-subtle);
   transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .tm-header.is-scrolled {
   background: var(--bg-glass-strong);
-  border-bottom-color: var(--border-strong);
+  border-bottom-color: var(--border-gold);
   box-shadow: var(--shadow-deep);
 }
 
@@ -394,7 +473,7 @@ main {
   height: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: clamp(16px, 3vw, 40px);
+  padding-inline: clamp(16px, 3vw, 44px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -408,35 +487,43 @@ main {
   flex-shrink: 0;
 }
 .tm-brand-prism {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
-  border-radius: var(--radius-xs);
-  border: 1px solid var(--border-gold);
-  background: var(--accent-gold-dim);
-  color: var(--accent-gold);
-  transition: transform 0.5s var(--ease-expo);
+  flex-shrink: 0;
+  transition: transform 0.38s var(--ease-expo), filter 0.35s ease;
+}
+.tm-brand-prism svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 .tm-brand:hover .tm-brand-prism {
-  transform: rotate(45deg) scale(1.06);
+  transform: scale(1.07);
+  filter: drop-shadow(0 0 12px rgba(232, 172, 63, 0.42));
 }
 .tm-brand-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.05;
+  line-height: 1;
+  gap: 3px;
 }
 .tm-brand-name {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.12rem;
-  letter-spacing: 0.04em;
+  font-size: 1.48rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  color: var(--text-primary);
+}
+.tm-brand-accent {
+  color: var(--accent-gold);
 }
 .tm-brand-sub {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
   color: var(--text-muted);
   text-transform: uppercase;
 }
@@ -444,25 +531,26 @@ main {
 .tm-nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(10px, 1.4vw, 24px);
+  gap: clamp(10px, 1.35vw, 22px);
 }
 
 .tm-nav-link {
   position: relative;
-  font-size: 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
   font-weight: 500;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   color: var(--text-secondary);
-  padding: 8px 4px;
+  padding: 8px 6px;
   white-space: nowrap;
   transition: color 0.25s ease;
 }
 .tm-nav-link::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 2px;
+  left: 4px;
+  right: 4px;
+  bottom: 1px;
   height: 2px;
   background: var(--gradient-molten);
   transform: scaleX(0);
@@ -489,39 +577,70 @@ main {
 .tm-depth-badge {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 6px 11px;
-  border-radius: var(--radius-pill);
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: var(--radius-xs);
   border: 1px solid var(--border-subtle);
   background: var(--bg-basalt-elevated);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--text-micro);
+  font-variant-numeric: tabular-nums;
   color: var(--accent-quartz);
 }
 .tm-depth-dot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--accent-gold);
-  box-shadow: 0 0 8px var(--accent-gold);
-  animation: tmPulse 2.2s infinite ease-in-out;
+  box-shadow: 0 0 10px var(--accent-gold);
+  animation: tmPulse 2.1s infinite ease-in-out;
 }
 
 .tm-theme-btn {
   width: 40px;
   height: 40px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-xs);
   border: 1px solid var(--border-strong);
   background: var(--bg-basalt-elevated);
   color: var(--text-primary);
   display: grid;
   place-items: center;
-  transition: border-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
+  transition: border-color 0.25s ease, transform 0.35s var(--ease-expo), color 0.25s ease;
 }
 .tm-theme-btn:hover {
   border-color: var(--accent-gold);
   color: var(--accent-gold);
-  transform: rotate(15deg);
+  transform: rotate(18deg);
+}
+
+.tm-nav-contact-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: 2px;
+  clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px);
+  background: var(--text-primary);
+  color: var(--text-inverse);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-expo), box-shadow 0.25s ease;
+}
+.tm-nav-contact-cta:hover,
+.tm-nav-contact-cta.is-active {
+  background: var(--accent-gold);
+  color: #050609;
+  box-shadow: var(--shadow-gold);
+  transform: translateY(-1px);
+}
+@media (max-width: 1160px) {
+  .tm-nav-contact-cta {
+    display: none;
+  }
 }
 
 .tm-mobile-toggle {
@@ -553,7 +672,7 @@ main {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1160px) {
   .tm-nav-links,
   .tm-depth-badge {
     display: none;
@@ -588,18 +707,20 @@ main {
 }
 .tm-mobile-list {
   display: grid;
-  gap: 6px;
+  gap: 8px;
 }
 .tm-mobile-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 16px;
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
+  padding: 15px 18px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-basalt);
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.55rem;
   font-weight: 700;
+  letter-spacing: 0.02em;
   color: var(--text-secondary);
   transition: all 0.25s ease;
 }
@@ -611,12 +732,12 @@ main {
 }
 .tm-mobile-link span {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--text-micro);
   color: var(--accent-gold);
 }
 
 /* ==========================================================================
-   BUTTONS & MAGNETIC INTERACTIONS
+   BUTTONS, CHAMFERED BEVELS & MAGNETIC INTERACTIONS
    ========================================================================== */
 .tm-btn {
   position: relative;
@@ -627,27 +748,41 @@ main {
   padding: 14px 26px;
   border-radius: var(--radius-xs);
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: var(--text-mono);
   font-weight: 600;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   overflow: hidden;
-  transition: transform 0.28s var(--ease-expo), box-shadow 0.28s ease, background-color 0.28s ease, border-color 0.28s ease;
+  transition: transform 0.3s var(--ease-expo), box-shadow 0.3s ease, background-color 0.28s ease, border-color 0.28s ease, color 0.28s ease;
   will-change: transform;
+}
+
+.tm-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+  transform: translateX(-130%);
+  transition: transform 0.65s var(--ease-expo);
+  pointer-events: none;
+}
+.tm-btn:hover::before {
+  transform: translateX(130%);
 }
 
 .tm-btn--primary {
   background: var(--gradient-molten);
-  color: #07080B;
+  color: #050609;
   box-shadow: var(--shadow-gold);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
 }
 .tm-btn--primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 18px 42px -10px rgba(229, 169, 60, 0.45);
+  box-shadow: 0 20px 44px -8px rgba(232, 172, 63, 0.5);
 }
 
 .tm-btn--outline {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.02);
   color: var(--text-primary);
   border: 1px solid var(--border-strong);
 }
@@ -655,6 +790,7 @@ main {
   border-color: var(--accent-gold);
   color: var(--accent-gold);
   background: var(--accent-gold-dim);
+  box-shadow: inset 0 0 18px rgba(232, 172, 63, 0.14);
 }
 
 .tm-btn--ghost {
@@ -667,6 +803,7 @@ main {
 .tm-btn--ghost.is-active {
   border-color: var(--accent-gold);
   color: var(--accent-gold);
+  background: var(--accent-gold-dim);
 }
 
 .tm-btn-row {
@@ -677,65 +814,181 @@ main {
 }
 
 /* ==========================================================================
-   CARDS, MEDIA FRAMES & IMAGE TREATMENTS
+   ARCHITECTURAL CARDS, SPOTLIGHT SHEEN & MEDIA FRAMES
    ========================================================================== */
 .tm-card {
-  background: var(--bg-basalt);
+  background: linear-gradient(165deg, var(--bg-basalt-elevated) 0%, var(--bg-basalt) 100%);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   overflow: hidden;
   position: relative;
+  box-shadow: inset 0 1px 0 var(--card-highlight), var(--shadow-card);
   transition: transform 0.45s var(--ease-expo), border-color 0.35s ease, box-shadow 0.45s ease;
 }
+
+/* Interactive cursor-tracking specular spotlight across all cards & bento cells */
+.tm-card::after,
+.tm-bento-cell::after,
+.tm-pillar-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  background: radial-gradient(480px circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--spot-glow), var(--spot-quartz) 42%, transparent 72%);
+  transition: opacity 0.35s ease;
+}
+.tm-card:hover::after,
+.tm-bento-cell:hover::after,
+.tm-pillar-card:hover::after {
+  opacity: 1;
+}
+
 .tm-card:hover {
   border-color: var(--border-gold);
-  box-shadow: var(--shadow-deep);
+  box-shadow: inset 0 1px 0 rgba(255, 212, 112, 0.22), var(--shadow-deep);
+}
+
+/* Architectural Corner Reticles for Feature Panels */
+.tm-reticle {
+  position: relative;
+}
+.tm-reticle-marks {
+  position: absolute;
+  inset: 8px;
+  pointer-events: none;
+  z-index: 4;
+  background:
+    linear-gradient(var(--accent-gold), var(--accent-gold)) 0 0 / 12px 1.5px no-repeat,
+    linear-gradient(var(--accent-gold), var(--accent-gold)) 0 0 / 1.5px 12px no-repeat,
+    linear-gradient(var(--accent-gold), var(--accent-gold)) 100% 0 / 12px 1.5px no-repeat,
+    linear-gradient(var(--accent-gold), var(--accent-gold)) 100% 0 / 1.5px 12px no-repeat,
+    linear-gradient(var(--accent-gold), var(--accent-gold)) 0 100% / 12px 1.5px no-repeat,
+    linear-gradient(var(--accent-gold), var(--accent-gold)) 0 100% / 1.5px 12px no-repeat,
+    linear-gradient(var(--accent-gold), var(--accent-gold)) 100% 100% / 12px 1.5px no-repeat,
+    linear-gradient(var(--accent-gold), var(--accent-gold)) 100% 100% / 1.5px 12px no-repeat;
+  opacity: 0.45;
+  transition: opacity 0.3s ease;
+}
+.tm-reticle:hover .tm-reticle-marks {
+  opacity: 0.85;
 }
 
 .tm-media-frame {
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-strong);
   background: var(--bg-basalt-elevated);
+  box-shadow: var(--shadow-card);
 }
 .tm-media-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.85s var(--ease-expo), filter 0.55s ease;
+  transition: transform 0.9s var(--ease-expo), filter 0.55s ease;
 }
 .tm-media-frame:hover img {
-  transform: scale(1.05);
+  transform: scale(1.055);
+  filter: contrast(1.06) saturate(1.05);
 }
 
 .tm-media-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(7, 8, 11, 0.08) 0%, rgba(7, 8, 11, 0.72) 100%);
+  background: linear-gradient(180deg, rgba(5, 6, 9, 0.08) 0%, rgba(5, 6, 9, 0.72) 100%);
   pointer-events: none;
+}
+
+/* Subtle horizontal survey scanline on hover over technical media */
+.tm-media-frame::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -30%;
+  height: 30%;
+  background: linear-gradient(180deg, transparent, rgba(154, 215, 234, 0.16), transparent);
+  pointer-events: none;
+  opacity: 0;
+}
+.tm-media-frame:hover::after {
+  opacity: 1;
+  animation: tmScanSweep 1.6s var(--ease-expo);
 }
 
 .tm-zoom-trigger {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
-  z-index: 4;
-  width: 36px;
-  height: 36px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 5;
+  width: 38px;
+  height: 38px;
   border-radius: var(--radius-xs);
-  background: rgba(7, 8, 11, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #F1F5F8;
+  background: rgba(5, 6, 9, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #F3F6FA;
   display: grid;
   place-items: center;
   backdrop-filter: blur(8px);
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-expo);
 }
 .tm-zoom-trigger:hover {
   background: var(--accent-gold);
   border-color: var(--accent-gold);
-  color: #07080B;
+  color: #050609;
+  transform: scale(1.08);
+}
+
+/* ==========================================================================
+   KINETIC TECTONIC TICKER MARQUEE
+   ========================================================================== */
+.tm-ticker-bar {
+  position: relative;
+  z-index: 3;
+  overflow: hidden;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-glass-strong);
+  backdrop-filter: blur(12px);
+  padding-block: 13px;
+}
+.tm-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tmMarqueeFlow 38s linear infinite;
+}
+.tm-ticker-bar:hover .tm-ticker-track {
+  animation-play-state: paused;
+}
+.tm-ticker-group {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  padding-right: 34px;
+  white-space: nowrap;
+}
+.tm-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.tm-ticker-item strong {
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+.tm-ticker-sep {
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: var(--accent-quartz);
+  opacity: 0.65;
 }
 
 /* ==========================================================================
@@ -747,7 +1000,7 @@ main {
 
 .tm-tilt-3d {
   transform-style: preserve-3d;
-  transition: transform 0.22s ease-out;
+  transition: transform 0.24s ease-out;
   will-change: transform;
 }
 
@@ -758,6 +1011,15 @@ main {
   perspective: 900px;
   display: grid;
   place-items: center;
+}
+.tm-crystal-stage::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1px dashed var(--border-gold);
+  animation: tmOrbitRing 24s linear infinite reverse;
+  pointer-events: none;
 }
 
 .tm-crystal-prism {
@@ -772,9 +1034,9 @@ main {
   position: absolute;
   inset: 0;
   border: 1px solid var(--border-gold);
-  background: linear-gradient(135deg, rgba(229, 169, 60, 0.22), rgba(183, 221, 233, 0.14));
+  background: linear-gradient(135deg, rgba(232, 172, 63, 0.24), rgba(154, 215, 234, 0.16));
   backdrop-filter: blur(4px);
-  box-shadow: inset 0 0 24px rgba(229, 169, 60, 0.22);
+  box-shadow: inset 0 0 24px rgba(232, 172, 63, 0.24);
 }
 .tm-crystal-face--1 { transform: translateZ(63px); }
 .tm-crystal-face--2 { transform: rotateY(180deg) translateZ(63px); }
@@ -784,16 +1046,29 @@ main {
 .tm-crystal-face--6 { transform: rotateX(-90deg) translateZ(63px); }
 
 /* ==========================================================================
-   SCROLL REVEAL ANIMATIONS
+   DIRECTIONAL & CLIP-PATH SCROLL REVEALS
    ========================================================================== */
 .tm-reveal {
   opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 0.8s var(--ease-expo), transform 0.8s var(--ease-expo);
+  transform: translate3d(0, 34px, 0) scale(0.98);
+  transition: opacity 0.85s var(--ease-expo), transform 0.85s var(--ease-expo);
+}
+.tm-reveal--left {
+  transform: translate3d(-40px, 0, 0);
+}
+.tm-reveal--right {
+  transform: translate3d(40px, 0, 0);
+}
+.tm-reveal--clip {
+  opacity: 0;
+  transform: scale(1.04);
+  clip-path: inset(0 0 18% 0);
+  transition: opacity 0.9s var(--ease-expo), transform 1s var(--ease-expo), clip-path 0.95s var(--ease-expo);
 }
 .tm-reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0 0 0 0);
 }
 .tm-reveal-delay-1 { transition-delay: 0.08s; }
 .tm-reveal-delay-2 { transition-delay: 0.16s; }
@@ -806,13 +1081,15 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 11px;
+  padding: 5px 12px;
   border-radius: var(--radius-xs);
   border: 1px solid var(--border-subtle);
   background: var(--bg-basalt-elevated);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
+  font-size: var(--text-micro);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text-secondary);
 }
 .tm-tag--gold {
@@ -821,12 +1098,12 @@ main {
   color: var(--accent-gold);
 }
 .tm-tag--copper {
-  border-color: rgba(200, 109, 68, 0.42);
+  border-color: rgba(207, 114, 72, 0.44);
   background: var(--accent-copper-dim);
   color: var(--accent-copper-bright);
 }
 .tm-tag--quartz {
-  border-color: rgba(183, 221, 233, 0.35);
+  border-color: rgba(154, 215, 234, 0.36);
   background: var(--accent-quartz-dim);
   color: var(--accent-quartz);
 }
@@ -843,10 +1120,11 @@ main {
   border-radius: var(--radius-sm);
   background: var(--bg-basalt);
   overflow: hidden;
-  transition: border-color 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .tm-faq-item[data-open="true"] {
   border-color: var(--border-gold);
+  box-shadow: 0 10px 28px -14px rgba(232, 172, 63, 0.22);
 }
 .tm-faq-trigger {
   width: 100%;
@@ -857,27 +1135,29 @@ main {
   gap: 16px;
   text-align: left;
   font-family: var(--font-display);
-  font-size: 1.06rem;
+  font-size: 1.32rem;
   font-weight: 700;
+  letter-spacing: 0.01em;
   color: var(--text-primary);
 }
 .tm-faq-icon {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   flex-shrink: 0;
-  border-radius: 50%;
+  border-radius: var(--radius-xs);
   border: 1px solid var(--border-strong);
   display: grid;
   place-items: center;
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--accent-gold);
-  transition: transform 0.35s var(--ease-expo), background-color 0.25s ease;
+  transition: transform 0.35s var(--ease-expo), background-color 0.25s ease, color 0.25s ease;
 }
 .tm-faq-item[data-open="true"] .tm-faq-icon {
   transform: rotate(45deg);
   background: var(--accent-gold);
-  color: #07080B;
+  color: #050609;
+  border-color: var(--accent-gold);
 }
 .tm-faq-panel {
   max-height: 0;
@@ -887,7 +1167,7 @@ main {
 .tm-faq-content {
   padding: 0 24px 22px;
   color: var(--text-secondary);
-  font-size: 0.96rem;
+  font-size: var(--text-body);
   line-height: 1.65;
 }
 
@@ -898,8 +1178,8 @@ main {
   position: fixed;
   inset: 0;
   z-index: 9500;
-  background: rgba(5, 6, 9, 0.92);
-  backdrop-filter: blur(12px);
+  background: rgba(5, 6, 9, 0.94);
+  backdrop-filter: blur(14px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -918,6 +1198,7 @@ main {
   overflow: hidden;
   display: grid;
   grid-template-rows: 1fr auto;
+  box-shadow: var(--shadow-deep);
 }
 .tm-lightbox-img-wrap {
   position: relative;
@@ -946,7 +1227,7 @@ main {
 }
 .tm-lightbox-caption {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: var(--text-mono);
   color: var(--text-secondary);
 }
 .tm-lightbox-close {
@@ -974,14 +1255,14 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 11px 15px;
-  border-radius: var(--radius-pill);
+  padding: 11px 16px;
+  border-radius: var(--radius-xs);
   border: 1px solid var(--border-gold);
   background: var(--bg-glass-strong);
   backdrop-filter: blur(12px);
   color: var(--accent-gold);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--text-micro);
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -989,7 +1270,7 @@ main {
   opacity: 0;
   transform: translateY(16px);
   pointer-events: none;
-  transition: opacity 0.3s ease, transform 0.3s var(--ease-expo), background-color 0.25s ease;
+  transition: opacity 0.3s ease, transform 0.3s var(--ease-expo), background-color 0.25s ease, color 0.25s ease;
 }
 .tm-back-top.is-visible {
   opacity: 1;
@@ -998,7 +1279,7 @@ main {
 }
 .tm-back-top:hover {
   background: var(--accent-gold);
-  color: #07080B;
+  color: #050609;
 }
 
 /* ==========================================================================
@@ -1007,7 +1288,7 @@ main {
 .tm-footer {
   background: var(--bg-basalt);
   border-top: 1px solid var(--border-strong);
-  padding-top: clamp(56px, 6vw, 88px);
+  padding-top: clamp(56px, 6vw, 92px);
   padding-bottom: 36px;
   position: relative;
   z-index: 2;
@@ -1033,7 +1314,8 @@ main {
 
 .tm-footer-col-title {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-micro);
+  font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent-gold);
@@ -1042,17 +1324,17 @@ main {
 
 .tm-footer-links {
   display: grid;
-  gap: 10px;
+  gap: 11px;
 }
 .tm-footer-links a {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   color: var(--text-secondary);
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition: color 0.2s ease, transform 0.25s var(--ease-expo);
   display: inline-block;
 }
 .tm-footer-links a:hover {
   color: var(--accent-gold);
-  transform: translateX(4px);
+  transform: translateX(5px);
 }
 
 .tm-footer-bottom {
@@ -1063,7 +1345,7 @@ main {
   justify-content: space-between;
   gap: 16px;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: var(--text-micro);
   color: var(--text-muted);
 }
 
@@ -1072,7 +1354,7 @@ main {
    ========================================================================== */
 @keyframes tmPulse {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.8); }
+  50% { opacity: 0.45; transform: scale(0.75); }
 }
 
 @keyframes tmCrystalOrbit {
@@ -1080,14 +1362,56 @@ main {
   100% { transform: rotateX(18deg) rotateY(360deg) rotateZ(8deg); }
 }
 
+@keyframes tmOrbitRing {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
 @keyframes tmFloatSlow {
   0%, 100% { transform: translateY(0px) translateZ(0); }
-  50% { transform: translateY(-12px) translateZ(14px); }
+  50% { transform: translateY(-10px) translateZ(12px); }
 }
 
 @keyframes tmScanSweep {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(100%); }
+  0% { top: -35%; }
+  100% { top: 120%; }
+}
+
+@keyframes tmMoltenShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+@keyframes tmTectonicRise {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+    clip-path: inset(0 0 18% 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes tmMarqueeFlow {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes tmCurtainSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes tmPanelFade {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.is-switching {
+  animation: tmPanelFade 0.42s var(--ease-expo);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1097,8 +1421,10 @@ main {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-  .tm-reveal {
+  .tm-reveal,
+  .tm-reveal--clip {
     opacity: 1 !important;
     transform: none !important;
+    clip-path: none !important;
   }
 }

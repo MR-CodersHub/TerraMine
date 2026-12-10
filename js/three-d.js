@@ -1,7 +1,8 @@
 /* ==========================================================================
    TERRAMINE — PURE VANILLA ES6 3D GEOLOGICAL RENDERING ENGINE
-   Renders perspective-projected 3D basalt strata meshes, mineral crystal
-   polyhedra, LiDAR contour sweepers, 404 chasm beams, and laser boreholes.
+   Renders perspective-projected 3D basalt strata meshes, faceted mineral
+   polyhedra, LiDAR contour sweepers, 404 chasm beams, laser boreholes,
+   live seismic oscilloscopes, and ambient subpage mineral atmospheres.
    ========================================================================== */
 
 (function (global) {
@@ -15,22 +16,33 @@
   function getPalette() {
     if (isLightMode()) {
       return {
-        grid: 'rgba(29, 104, 128, 0.22)',
-        veinGold: 'rgba(179, 116, 14, 0.85)',
-        veinCopper: 'rgba(168, 79, 40, 0.72)',
-        quartz: 'rgba(29, 104, 128, 0.65)',
-        particle: 'rgba(179, 116, 14, 0.7)',
-        bgFade: 'rgba(236, 239, 242, 0.16)'
+        grid: 'rgba(20, 95, 120, 0.24)',
+        veinGold: 'rgba(169, 106, 9, 0.88)',
+        veinCopper: 'rgba(158, 71, 34, 0.76)',
+        quartz: 'rgba(20, 95, 120, 0.72)',
+        particle: 'rgba(169, 106, 9, 0.75)',
+        glow: 'rgba(169, 106, 9, 0.22)'
       };
     }
     return {
-      grid: 'rgba(183, 221, 233, 0.14)',
-      veinGold: 'rgba(229, 169, 60, 0.92)',
-      veinCopper: 'rgba(200, 109, 68, 0.78)',
-      quartz: 'rgba(183, 221, 233, 0.62)',
-      particle: 'rgba(255, 209, 102, 0.75)',
-      bgFade: 'rgba(7, 8, 11, 0.18)'
+      grid: 'rgba(154, 215, 234, 0.16)',
+      veinGold: 'rgba(232, 172, 63, 0.94)',
+      veinCopper: 'rgba(207, 114, 72, 0.82)',
+      quartz: 'rgba(154, 215, 234, 0.70)',
+      particle: 'rgba(255, 212, 112, 0.78)',
+      glow: 'rgba(232, 172, 63, 0.24)'
     };
+  }
+
+  function hexToRgba(hex, alpha) {
+    const clean = (hex || '#E8AC3F').replace('#', '');
+    const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
+    const num = parseInt(full, 16);
+    if (Number.isNaN(num)) return `rgba(232, 172, 63, ${alpha})`;
+    const r = (num >> 16) & 255;
+    const g = (num >> 8) & 255;
+    const b = num & 255;
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
   }
 
   function attachVisibleLoop(canvas, drawFrame) {
@@ -59,8 +71,10 @@
     if ('IntersectionObserver' in global) {
       const io = new IntersectionObserver((entries) => {
         visible = entries[0] ? entries[0].isIntersecting : true;
-        if (visible && !rafId) loop(performance.now());
-      }, { threshold: 0.05 });
+        if (visible && !rafId && !prefersReducedMotion()) {
+          rafId = requestAnimationFrame(loop);
+        }
+      }, { threshold: 0.04 });
       io.observe(canvas);
     }
 
@@ -72,10 +86,11 @@
       drawFrame(ctx, width, height, ts);
       if (!prefersReducedMotion()) {
         rafId = requestAnimationFrame(loop);
+      } else {
+        rafId = null;
       }
     }
 
-    // Draw initial frame immediately
     drawFrame(ctx, width, height, performance.now());
     if (!prefersReducedMotion()) {
       rafId = requestAnimationFrame(loop);
@@ -87,125 +102,300 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. HOME 3D SUBTERRANEAN GEOLOGICAL WIREFRAME & MINERAL VEINS
+     1. HOME 3D OPEN-PIT TERRACED AMPHITHEATER, MOUNTAIN RIDGES & SHARDS
      ------------------------------------------------------------------------ */
   function initSubterraneanHero3D(canvas) {
     if (!canvas) return null;
     const isMobile = global.innerWidth < 768;
-    const cols = isMobile ? 18 : 28;
-    const rows = isMobile ? 14 : 20;
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-    let depthBias = 1.0;
+    let activeAccent = '#E8AC3F';
+    let pulseProgress = 0;
 
     global.addEventListener('pointermove', (e) => {
       pointer.tx = (e.clientX / global.innerWidth - 0.5) * 2;
       pointer.ty = (e.clientY / global.innerHeight - 0.5) * 2;
     }, { passive: true });
 
-    const particles = Array.from({ length: isMobile ? 30 : 65 }, (_, i) => ({
+    const particles = Array.from({ length: isMobile ? 24 : 52 }, () => ({
       x: Math.random(),
       y: Math.random(),
-      z: Math.random() * 0.9 + 0.1,
-      size: Math.random() * 2.2 + 0.8,
-      speed: (Math.random() * 0.14 + 0.05) * (i % 2 === 0 ? 1 : 0.7),
-      hue: i % 3 === 0 ? 'quartz' : i % 2 === 0 ? 'gold' : 'copper'
+      z: Math.random() * 0.8 + 0.2,
+      r: Math.random() * 1.6 + 0.5,
+      speed: Math.random() * 0.04 + 0.015
     }));
 
+    function drawMountainRidge(ctx, w, baseY, amp, freqA, freqB, phase, stroke, alpha) {
+      ctx.beginPath();
+      const step = isMobile ? 16 : 10;
+      for (let x = -20; x <= w + 20; x += step) {
+        const nx = x / w;
+        const h1 = Math.sin(nx * freqA + phase) * amp;
+        const h2 = Math.cos(nx * freqB - phase * 1.4) * (amp * 0.48);
+        const h3 = Math.sin(nx * 29 + phase * 2.1) * (amp * 0.16);
+        const ridge = Math.abs(h1 + h2) + h3;
+        const y = baseY - ridge;
+        if (x === -20) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = stroke;
+      ctx.globalAlpha = alpha;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    function drawSecondaryShard(ctx, cx, cy, scale, t, lineCol, glowCol) {
+      const floatY = Math.sin(t * 1.2 + cx * 0.01) * 5;
+      const y0 = cy + floatY;
+      const poly = [
+        [0, -1.0],
+        [0.42, -0.58],
+        [0.58, 0.12],
+        [0.34, 0.82],
+        [-0.08, 1.0],
+        [-0.52, 0.45],
+        [-0.44, -0.35]
+      ];
+
+      ctx.save();
+      ctx.translate(cx, y0);
+
+      const grad = ctx.createRadialGradient(0, 0, scale * 0.1, 0, 0, scale * 1.35);
+      grad.addColorStop(0, glowCol);
+      grad.addColorStop(1, 'transparent');
+      ctx.fillStyle = grad;
+      ctx.globalAlpha = 0.22;
+      ctx.beginPath();
+      ctx.arc(0, 0, scale * 1.35, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      poly.forEach(([px, py], i) => {
+        if (i === 0) ctx.moveTo(px * scale, py * scale);
+        else ctx.lineTo(px * scale, py * scale);
+      });
+      ctx.closePath();
+      ctx.fillStyle = isLightMode() ? 'rgba(220,226,232,0.48)' : 'rgba(12,14,18,0.72)';
+      ctx.globalAlpha = 0.9;
+      ctx.fill();
+      ctx.strokeStyle = lineCol;
+      ctx.globalAlpha = 0.42;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.clip();
+      ctx.globalAlpha = 0.28;
+      ctx.lineWidth = 0.9;
+      for (let sy = -scale; sy <= scale; sy += scale * 0.22) {
+        ctx.beginPath();
+        ctx.moveTo(-scale, sy + Math.sin(sy * 0.05) * 3);
+        ctx.lineTo(scale, sy - Math.cos(sy * 0.05) * 3);
+        ctx.stroke();
+      }
+      ctx.restore();
+      ctx.restore();
+    }
+
+    function drawTrestleRing(ctx, cx, cy, rx, ry, lineCol) {
+      ctx.save();
+      ctx.strokeStyle = lineCol;
+      ctx.globalAlpha = 0.24;
+      ctx.lineWidth = 1;
+      const piers = 22;
+      for (let i = 0; i <= piers; i++) {
+        const ang = (i / piers) * Math.PI;
+        const x = cx + Math.cos(ang) * rx;
+        const y = cy + Math.sin(ang) * ry;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x, y + ry * 0.72);
+        ctx.stroke();
+      }
+      for (let k = 0; k < 4; k++) {
+        const f = 1 - k * 0.14;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + k * 4, rx * f, ry * f, 0, 0, Math.PI * 2);
+        ctx.globalAlpha = 0.34 - k * 0.05;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawWireframeBuildings(ctx, x, y, scale, lineCol) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.strokeStyle = lineCol;
+      ctx.globalAlpha = 0.26;
+      ctx.lineWidth = 1;
+      const boxes = [
+        [0, 0, 44 * scale, 18 * scale],
+        [48 * scale, 4 * scale, 28 * scale, 14 * scale],
+        [-30 * scale, 6 * scale, 24 * scale, 12 * scale]
+      ];
+      boxes.forEach(([bx, by, bw, bh]) => {
+        ctx.strokeRect(bx, by, bw, bh);
+        ctx.beginPath();
+        ctx.moveTo(bx, by);
+        ctx.lineTo(bx + 10 * scale, by - 7 * scale);
+        ctx.lineTo(bx + bw + 10 * scale, by - 7 * scale);
+        ctx.lineTo(bx + bw, by);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
     const controller = attachVisibleLoop(canvas, (ctx, w, h, ts) => {
-      const t = ts * 0.00055;
-      const pal = getPalette();
-      pointer.x += (pointer.tx - pointer.x) * 0.05;
-      pointer.y += (pointer.ty - pointer.y) * 0.05;
+      const t = ts * 0.001;
+      const light = isLightMode();
+      pointer.x += (pointer.tx - pointer.x) * 0.06;
+      pointer.y += (pointer.ty - pointer.y) * 0.06;
+      if (pulseProgress > 0) pulseProgress = Math.max(0, pulseProgress - 0.018);
+
+      const lineBase = light ? 'rgba(16, 24, 34, 0.85)' : 'rgba(235, 240, 246, 0.88)';
+      const lineSub = light ? 'rgba(16, 24, 34, 0.45)' : 'rgba(195, 206, 218, 0.46)';
+      const accentRgba = hexToRgba(activeAccent, light ? 0.55 : 0.65);
 
       ctx.clearRect(0, 0, w, h);
 
-      const fov = Math.min(w, h) * 0.92;
-      const camY = -120 + pointer.y * 42;
-      const camX = pointer.x * 64;
-      const points = [];
+      // 1. Distant Layered Mountain Horizon
+      const mx = pointer.x * -8;
+      const my = pointer.y * -4;
+      ctx.save();
+      ctx.translate(mx, my);
+      drawMountainRidge(ctx, w, h * 0.25, h * 0.085, 7.2, 13.5, 0.8, lineSub, 0.26);
+      drawMountainRidge(ctx, w, h * 0.27, h * 0.065, 5.4, 11.2, 2.3, lineBase, 0.34);
+      drawMountainRidge(ctx, w, h * 0.295, h * 0.042, 8.6, 17.0, 4.1, lineSub, 0.22);
 
-      for (let r = 0; r < rows; r++) {
-        const rowPts = [];
-        const zNorm = r / (rows - 1);
-        const z = 120 + zNorm * 720;
-        for (let c = 0; c < cols; c++) {
-          const xNorm = c / (cols - 1) - 0.5;
-          const worldX = xNorm * 1350 - camX;
-          const ridge = Math.sin(c * 0.45 + t * 1.1) * Math.cos(r * 0.42 - t * 1.4) * 58 * depthBias;
-          const canyon = Math.abs(xNorm) * 145 * depthBias;
-          const worldY = 185 - canyon + ridge - camY;
-          const scale = fov / (fov + z);
-          const sx = w * 0.5 + worldX * scale;
-          const sy = h * 0.54 + worldY * scale;
-          const isVein = (c + r) % 7 === 0 || (Math.sin(c * 0.8 + r * 0.5) > 0.78);
-          rowPts.push({ sx, sy, scale, isVein, zNorm });
+      for (let i = 0; i < 6; i++) {
+        const hy = h * (0.31 + i * 0.028);
+        ctx.beginPath();
+        ctx.moveTo(0, hy);
+        for (let x = 0; x <= w; x += 36) {
+          const dy = Math.sin(x * 0.008 + i) * 3.5;
+          ctx.lineTo(x, hy + dy);
         }
-        points.push(rowPts);
+        ctx.strokeStyle = lineSub;
+        ctx.globalAlpha = 0.16 - i * 0.015;
+        ctx.lineWidth = 0.85;
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 2. Midground Terraces, Plant Silhouettes & Background Shards
+      const midX = pointer.x * -16;
+      const midY = pointer.y * -8;
+      ctx.save();
+      ctx.translate(midX, midY);
+
+      if (!isMobile) {
+        drawTrestleRing(ctx, w * 0.26, h * 0.44, w * 0.12, h * 0.05, lineSub);
+        drawTrestleRing(ctx, w * 0.69, h * 0.45, w * 0.145, h * 0.06, lineSub);
+        drawWireframeBuildings(ctx, w * 0.10, h * 0.53, 0.95, lineSub);
+        drawWireframeBuildings(ctx, w * 0.82, h * 0.42, 0.8, lineSub);
       }
 
-      // Draw wireframe strata terrain
-      for (let r = 0; r < rows - 1; r++) {
-        for (let c = 0; c < cols - 1; c++) {
-          const p = points[r][c];
-          const pR = points[r][c + 1];
-          const pD = points[r + 1][c];
-          const alpha = Math.max(0.08, 1 - p.zNorm * 0.85);
+      drawSecondaryShard(ctx, w * 0.345, h * 0.355, Math.min(w, h) * 0.055, t, lineBase, accentRgba);
+      drawSecondaryShard(ctx, w * 0.665, h * 0.375, Math.min(w, h) * 0.078, t + 1.5, lineBase, accentRgba);
+      ctx.restore();
 
+      // 3. Central Monumental Terraced Open-Pit Amphitheater
+      const pitX = w * 0.5 + pointer.x * -24;
+      const pitY = h * 0.625 + pointer.y * -12;
+      const maxRx = Math.min(w * 0.38, 540);
+      const maxRy = Math.min(h * 0.165, 150);
+      const benches = isMobile ? 10 : 14;
+
+      for (let b = 0; b < benches; b++) {
+        const norm = b / (benches - 1);
+        const rx = maxRx * (1 - norm * 0.72);
+        const ry = maxRy * (1 - norm * 0.76);
+        const by = pitY + Math.pow(norm, 1.12) * (h * 0.21);
+        const isHighlighted = pulseProgress > 0 && Math.abs(norm - (1 - pulseProgress)) < 0.16;
+
+        ctx.beginPath();
+        ctx.ellipse(pitX, by, rx, ry, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = isHighlighted ? accentRgba : (b % 3 === 0 ? lineBase : lineSub);
+        ctx.globalAlpha = isHighlighted ? 0.85 : (0.44 - norm * 0.20);
+        ctx.lineWidth = isHighlighted ? 1.5 : (b === 0 ? 1.25 : 0.9);
+        ctx.stroke();
+
+        if (b < benches - 1) {
+          const nextNorm = (b + 1) / (benches - 1);
+          const nRx = maxRx * (1 - nextNorm * 0.72);
+          const nRy = maxRy * (1 - nextNorm * 0.76);
+          const nBy = pitY + Math.pow(nextNorm, 1.12) * (h * 0.21);
+          const ticks = isMobile ? 28 : 48;
           ctx.beginPath();
-          ctx.moveTo(p.sx, p.sy);
-          ctx.lineTo(pR.sx, pR.sy);
-          ctx.lineTo(pD.sx, pD.sy);
-          if (p.isVein) {
-            ctx.strokeStyle = c % 2 === 0 ? pal.veinGold : pal.veinCopper;
-            ctx.lineWidth = 1.45;
-            ctx.globalAlpha = alpha * 0.72;
-          } else {
-            ctx.strokeStyle = pal.grid;
-            ctx.lineWidth = 0.85;
-            ctx.globalAlpha = alpha * 0.9;
+          for (let k = 0; k < ticks; k++) {
+            const ang = (k / ticks) * Math.PI * 2 + b * 0.04;
+            const x1 = pitX + Math.cos(ang) * rx;
+            const y1 = by + Math.sin(ang) * ry;
+            const x2 = pitX + Math.cos(ang) * nRx;
+            const y2 = nBy + Math.sin(ang) * nRy;
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x1 + (x2 - x1) * 0.45, y1 + (y2 - y1) * 0.55);
           }
+          ctx.strokeStyle = lineSub;
+          ctx.globalAlpha = 0.22 - norm * 0.10;
+          ctx.lineWidth = 0.75;
           ctx.stroke();
         }
       }
 
-      // Illuminated mineral nodes at vein intersections
-      ctx.globalAlpha = 1;
-      for (let r = 1; r < rows - 2; r += 2) {
-        for (let c = 1; c < cols - 2; c += 3) {
-          const p = points[r][c];
-          if (!p.isVein) continue;
-          const rad = Math.max(1.2, 3.8 * p.scale);
-          ctx.beginPath();
-          ctx.arc(p.sx, p.sy, rad, 0, Math.PI * 2);
-          ctx.fillStyle = c % 2 === 0 ? pal.veinGold : pal.quartz;
-          ctx.fill();
-        }
-      }
+      // Access haulage portal ramp cutting left rim of crater
+      ctx.beginPath();
+      ctx.moveTo(pitX - maxRx * 1.12, pitY - maxRy * 0.15);
+      ctx.lineTo(pitX - maxRx * 0.65, pitY + maxRy * 0.45);
+      ctx.lineTo(pitX - maxRx * 0.28, pitY + h * 0.14);
+      ctx.strokeStyle = accentRgba;
+      ctx.globalAlpha = 0.34;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
 
-      // Drifting floating mineral dust particles
+      // 4. Foreground Contour Hills
+      const fgX = pointer.x * -36;
+      const fgY = pointer.y * -18;
+      ctx.save();
+      ctx.translate(fgX, fgY);
+      for (let c = 0; c < 6; c++) {
+        ctx.beginPath();
+        ctx.ellipse(w * 0.04, h * 0.96, w * (0.28 - c * 0.036), h * (0.25 - c * 0.03), -0.18, -Math.PI * 0.6, 0.2);
+        ctx.strokeStyle = c === 0 ? lineBase : lineSub;
+        ctx.globalAlpha = 0.28 - c * 0.03;
+        ctx.lineWidth = c === 0 ? 1.15 : 0.85;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.ellipse(w * 0.96, h * 0.95, w * (0.26 - c * 0.034), h * (0.24 - c * 0.03), 0.18, Math.PI * 0.85, Math.PI * 1.65);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 5. Fine Suspended Subsurface Dust Particles
       particles.forEach((pt) => {
         const yOff = ((pt.y - t * pt.speed) % 1 + 1) % 1;
-        const px = pt.x * w + pointer.x * 26 * pt.z;
-        const py = yOff * h + pointer.y * 18 * pt.z;
+        const px = pt.x * w + pointer.x * 22 * pt.z;
+        const py = yOff * h + pointer.y * 14 * pt.z;
         ctx.beginPath();
-        ctx.arc(px, py, pt.size, 0, Math.PI * 2);
-        ctx.fillStyle = pt.hue === 'quartz' ? pal.quartz : pt.hue === 'copper' ? pal.veinCopper : pal.particle;
-        ctx.globalAlpha = 0.35 + pt.z * 0.45;
+        ctx.arc(px, py, pt.r, 0, Math.PI * 2);
+        ctx.fillStyle = pt.z > 0.72 ? accentRgba : lineBase;
+        ctx.globalAlpha = 0.22 + pt.z * 0.30;
         ctx.fill();
       });
       ctx.globalAlpha = 1;
     });
 
     return {
-      setDepthBias: (val) => {
-        depthBias = val;
+      setSpecimen: ({ accent }) => {
+        if (accent) activeAccent = accent;
+        pulseProgress = 1;
         if (controller) controller.redraw();
       }
     };
   }
 
   /* ------------------------------------------------------------------------
-     2. INTERACTIVE 3D MINERAL CRYSTAL POLYHEDRON (MINERALS INSPECTOR)
+     2. FACETED 3D MINERAL CRYSTAL POLYHEDRON + ORBITAL GIMBAL (MINERALS PAGE)
      ------------------------------------------------------------------------ */
   function initCrystalPolyhedron3D(canvas) {
     if (!canvas) return null;
@@ -213,57 +403,75 @@
     const shapes = {
       octahedron: {
         verts: [
-          [0, 1.3, 0], [1.05, 0, 0], [0, 0, 1.05],
-          [-1.05, 0, 0], [0, 0, -1.05], [0, -1.3, 0]
+          [0, 1.38, 0], [1.08, 0, 0], [0, 0, 1.08],
+          [-1.08, 0, 0], [0, 0, -1.08], [0, -1.38, 0]
         ],
-        edges: [
-          [0,1],[0,2],[0,3],[0,4],
-          [5,1],[5,2],[5,3],[5,4],
-          [1,2],[2,3],[3,4],[4,1]
+        faces: [
+          [0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 1],
+          [5, 2, 1], [5, 3, 2], [5, 4, 3], [5, 1, 4]
+        ],
+        faces: [
+          [0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 1],
+          [5, 2, 1], [5, 3, 2], [5, 4, 3], [5, 1, 4]
         ]
       },
       hexprism: {
         verts: (() => {
-          const v = [[0, 1.45, 0], [0, -1.45, 0]];
+          const v = [[0, 1.52, 0], [0, -1.52, 0]];
           for (let i = 0; i < 6; i++) {
             const a = (i * Math.PI) / 3;
-            v.push([Math.cos(a) * 0.85, 0.72, Math.sin(a) * 0.85]);
+            v.push([Math.cos(a) * 0.86, 0.74, Math.sin(a) * 0.86]);
           }
           for (let i = 0; i < 6; i++) {
             const a = (i * Math.PI) / 3;
-            v.push([Math.cos(a) * 0.85, -0.72, Math.sin(a) * 0.85]);
+            v.push([Math.cos(a) * 0.86, -0.74, Math.sin(a) * 0.86]);
           }
           return v;
         })(),
-        edges: (() => {
-          const e = [];
+        faces: (() => {
+          const f = [];
           for (let i = 0; i < 6; i++) {
             const top = 2 + i;
             const topNext = 2 + ((i + 1) % 6);
             const bot = 8 + i;
             const botNext = 8 + ((i + 1) % 6);
-            e.push([0, top], [1, bot], [top, topNext], [bot, botNext], [top, bot]);
+            f.push([0, top, topNext], [1, botNext, bot], [top, bot, botNext, topNext]);
           }
-          return e;
+          return f;
+        })(),
+        faces: (() => {
+          const f = [];
+          for (let i = 0; i < 6; i++) {
+            const t1 = 2 + i;
+            const t2 = 2 + ((i + 1) % 6);
+            const b1 = 8 + i;
+            const b2 = 8 + ((i + 1) % 6);
+            f.push([0, t1, t2], [1, b2, b1], [t1, b1, b2, t2]);
+          }
+          return f;
         })()
       },
       cube: {
         verts: [
-          [-0.85,-0.85,-0.85],[0.85,-0.85,-0.85],[0.85,0.85,-0.85],[-0.85,0.85,-0.85],
-          [-0.85,-0.85,0.85],[0.85,-0.85,0.85],[0.85,0.85,0.85],[-0.85,0.85,0.85]
+          [-0.86,-0.86,-0.86],[0.86,-0.86,-0.86],[0.86,0.86,-0.86],[-0.86,0.86,-0.86],
+          [-0.86,-0.86,0.86],[0.86,-0.86,0.86],[0.86,0.86,0.86],[-0.86,0.86,0.86]
         ],
-        edges: [
-          [0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7],
-          [0,6],[1,7]
+        faces: [
+          [0,1,2,3], [5,4,7,6], [4,0,3,7], [1,5,6,2], [3,2,6,7], [4,5,1,0]
+        ],
+        faces: [
+          [0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [2, 3, 7, 6], [1, 2, 6, 5], [0, 3, 7, 4]
         ]
       }
     };
 
     const state = {
       shapeKey: 'octahedron',
-      color: '#E5A93C',
+      color: '#E8AC3F',
       rx: 0.42,
       ry: 0.65,
+      vx: 0,
+      vy: 0,
       autoSpin: true,
       dragging: false,
       lastX: 0,
@@ -273,6 +481,8 @@
     canvas.style.cursor = 'grab';
     canvas.addEventListener('pointerdown', (e) => {
       state.dragging = true;
+      state.vx = 0;
+      state.vy = 0;
       state.lastX = e.clientX;
       state.lastY = e.clientY;
       canvas.style.cursor = 'grabbing';
@@ -282,8 +492,10 @@
       if (!state.dragging) return;
       const dx = e.clientX - state.lastX;
       const dy = e.clientY - state.lastY;
-      state.ry += dx * 0.012;
-      state.rx += dy * 0.012;
+      state.vy = dx * 0.012;
+      state.vx = dy * 0.012;
+      state.ry += state.vy;
+      state.rx += state.vx;
       state.lastX = e.clientX;
       state.lastY = e.clientY;
     });
@@ -292,62 +504,124 @@
       canvas.style.cursor = 'grab';
     });
 
-    const controller = attachVisibleLoop(canvas, (ctx, w, h) => {
+    const hexToRgb = (hex) => {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean, 16);
+      return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+    };
+
+    const controller = attachVisibleLoop(canvas, (ctx, w, h, ts) => {
       ctx.clearRect(0, 0, w, h);
-      if (state.autoSpin && !state.dragging && !prefersReducedMotion()) {
-        state.ry += 0.008;
+
+      if (!state.dragging && !prefersReducedMotion()) {
+        if (Math.abs(state.vx) > 0.0005 || Math.abs(state.vy) > 0.0005) {
+          state.ry += state.vy;
+          state.rx += state.vx;
+          state.vx *= 0.92;
+          state.vy *= 0.92;
+        } else if (state.autoSpin) {
+          state.ry += 0.0075;
+        }
       }
 
       const shape = shapes[state.shapeKey] || shapes.octahedron;
-      const scale = Math.min(w, h) * 0.34;
+      const scale = Math.min(w, h) * 0.35;
       const cosY = Math.cos(state.ry);
       const sinY = Math.sin(state.ry);
       const cosX = Math.cos(state.rx);
       const sinX = Math.sin(state.rx);
 
-      const projected = shape.verts.map(([x, y, z]) => {
-        // Rotate Y then X
+      // Orbital calibration gimbal rings
+      ctx.save();
+      ctx.translate(w * 0.5, h * 0.5);
+      ctx.rotate(ts * 0.00025);
+      ctx.strokeStyle = hexToRgba(state.color, 0.24);
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 8]);
+      ctx.beginPath();
+      ctx.arc(0, 0, scale * 1.32, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      const transformed = shape.verts.map(([x, y, z]) => {
         const x1 = x * cosY - z * sinY;
         const z1 = x * sinY + z * cosY;
         const y2 = y * cosX - z1 * sinX;
         const z2 = y * sinX + z1 * cosX;
-        const persp = 3.2 / (3.2 + z2);
+        const persp = 3.3 / (3.3 + z2);
         return {
+          x3: x1,
+          y3: y2,
+          z3: z2,
+          x: x1, y: y2, z: z2,
           sx: w * 0.5 + x1 * scale * persp,
-          sy: h * 0.5 + y2 * scale * persp,
-          z: z2
+          sy: h * 0.5 + y2 * scale * persp
         };
       });
 
-      // Ambient facet glow
-      const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, 10, w * 0.5, h * 0.5, scale * 1.15);
-      grad.addColorStop(0, state.color + '40');
+      // Ambient crystal glow
+      const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, 10, w * 0.5, h * 0.5, scale * 1.25);
+      grad.addColorStop(0, hexToRgba(state.color, 0.30));
+      grad.addColorStop(0.6, hexToRgba(state.color, 0.08));
       grad.addColorStop(1, 'transparent');
       ctx.fillStyle = grad;
       ctx.beginPath();
-      ctx.arc(w * 0.5, h * 0.5, scale * 1.15, 0, Math.PI * 2);
+      ctx.arc(w * 0.5, h * 0.5, scale * 1.25, 0, Math.PI * 2);
       ctx.fill();
 
-      // Edges
+      // Depth-sorted translucent crystal faces
+      const sortedFaces = shape.faces
+        .map((idxs) => {
+          const avgZ = idxs.reduce((acc, idx) => acc + transformed[idx].z3, 0) / idxs.length;
+          const p0 = transformed[idxs[0]];
+          const p1 = transformed[idxs[1]];
+          const p2 = transformed[idxs[2]];
+          const ux = p1.x3 - p0.x3, uy = p1.y3 - p0.y3, uz = p1.z3 - p0.z3;
+          const vx = p2.x3 - p0.x3, vy = p2.y3 - p0.y3, vz = p2.z3 - p0.z3;
+          const nx = uy * vz - uz * vy;
+          const ny = uz * vx - ux * vz;
+          const nz = ux * vy - uy * vx;
+          const len = Math.hypot(nx, ny, nz) || 1;
+          const lightDot = Math.max(0, (-0.45 * nx - 0.65 * ny - 0.6 * nz) / len);
+          return { idxs, avgZ, lightDot };
+        })
+        .sort((a, b) => b.avgZ - a.avgZ);
+
+      sortedFaces.forEach(({ idxs, lightDot }) => {
+        ctx.beginPath();
+        idxs.forEach((idx, i) => {
+          const pt = transformed[idx];
+          if (i === 0) ctx.moveTo(pt.sx, pt.sy);
+          else ctx.lineTo(pt.sx, pt.sy);
+        });
+        ctx.closePath();
+        const alpha = 0.08 + lightDot * 0.22;
+        ctx.fillStyle = hexToRgba(state.color, alpha);
+        ctx.fill();
+      });
+
+      // Edges with depth modulation
       shape.edges.forEach(([a, b]) => {
-        const pa = projected[a];
-        const pb = projected[b];
+        const pa = transformed[a];
+        const pb = transformed[b];
         if (!pa || !pb) return;
+        const front = (pa.z3 + pb.z3) < 0;
         ctx.beginPath();
         ctx.moveTo(pa.sx, pa.sy);
         ctx.lineTo(pb.sx, pb.sy);
         ctx.strokeStyle = state.color;
-        ctx.lineWidth = (pa.z + pb.z) < 0 ? 2.2 : 1.1;
-        ctx.globalAlpha = (pa.z + pb.z) < 0 ? 0.95 : 0.42;
+        ctx.lineWidth = front ? 2.2 : 1.05;
+        ctx.globalAlpha = front ? 0.96 : 0.36;
         ctx.stroke();
       });
 
       // Vertex lattice nodes
       ctx.globalAlpha = 1;
-      projected.forEach((p) => {
+      transformed.forEach((p) => {
         ctx.beginPath();
-        ctx.arc(p.sx, p.sy, p.z < 0 ? 3.5 : 2.2, 0, Math.PI * 2);
-        ctx.fillStyle = '#F1F5F8';
+        ctx.arc(p.sx, p.sy, p.z3 < 0 ? 3.8 : 2.1, 0, Math.PI * 2);
+        ctx.fillStyle = isLightMode() ? '#0B1016' : '#F3F6FA';
         ctx.fill();
       });
     });
@@ -359,8 +633,8 @@
         if (controller) controller.redraw();
       },
       nudge: (dx, dy) => {
-        state.ry += dx;
-        state.rx += dy;
+        state.vy = dx * 0.14;
+        state.vx = dy * 0.14;
         if (controller) controller.redraw();
       },
       toggleSpin: () => {
@@ -375,27 +649,34 @@
      ------------------------------------------------------------------------ */
   function initTopoLidarCanvas(canvas) {
     if (!canvas) return null;
+    const echoes = [
+      { ang: 0.9, ring: 4 },
+      { ang: 2.3, ring: 7 },
+      { ang: 4.1, ring: 6 },
+      { ang: 5.4, ring: 9 }
+    ];
+
     return attachVisibleLoop(canvas, (ctx, w, h, ts) => {
       const t = ts * 0.001;
       const pal = getPalette();
       ctx.clearRect(0, 0, w, h);
 
-      const rings = 11;
-      const cx = w * 0.62;
+      const rings = 12;
+      const cx = w * 0.64;
       const cy = h * 0.5;
-      const scanX = ((t * 140) % (w + 160)) - 80;
+      const scanX = ((t * 150) % (w + 180)) - 90;
 
       for (let i = 1; i <= rings; i++) {
-        const baseR = i * Math.min(w, h) * 0.055;
+        const baseR = i * Math.min(w, h) * 0.052;
         ctx.beginPath();
-        const steps = 64;
+        const steps = 72;
         for (let s = 0; s <= steps; s++) {
           const ang = (s / steps) * Math.PI * 2;
           const warp =
             Math.sin(ang * 3 + i * 0.6 + t * 0.4) * 14 +
             Math.cos(ang * 5 - i * 0.4) * 8;
-          const rx = (baseR * 1.45) + warp;
-          const ry = (baseR * 0.85) + warp * 0.7;
+          const rx = (baseR * 1.48) + warp;
+          const ry = (baseR * 0.86) + warp * 0.7;
           const x = cx + Math.cos(ang) * rx;
           const y = cy + Math.sin(ang) * ry;
           if (s === 0) ctx.moveTo(x, y);
@@ -403,18 +684,42 @@
         }
         ctx.closePath();
         ctx.strokeStyle = i % 3 === 0 ? pal.veinGold : pal.grid;
-        ctx.lineWidth = i % 3 === 0 ? 1.4 : 0.9;
+        ctx.lineWidth = i % 3 === 0 ? 1.45 : 0.9;
         ctx.stroke();
       }
 
+      // Beacon anomaly echoes triggered by LiDAR sweep
+      echoes.forEach((ec) => {
+        const baseR = ec.ring * Math.min(w, h) * 0.052;
+        const warp = Math.sin(ec.ang * 3 + ec.ring * 0.6 + t * 0.4) * 14 + Math.cos(ec.ang * 5 - ec.ring * 0.4) * 8;
+        const ex = cx + Math.cos(ec.ang) * (baseR * 1.48 + warp);
+        const ey = cy + Math.sin(ec.ang) * (baseR * 0.86 + warp * 0.7);
+        const proximity = Math.max(0, 1 - Math.abs(ex - scanX) / 140);
+        if (proximity > 0.05) {
+          ctx.beginPath();
+          ctx.arc(ex, ey, 4 + proximity * 14, 0, Math.PI * 2);
+          ctx.strokeStyle = pal.veinGold;
+          ctx.globalAlpha = proximity * 0.7;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(ex, ey, 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = pal.quartz;
+          ctx.globalAlpha = proximity;
+          ctx.fill();
+        }
+      });
+      ctx.globalAlpha = 1;
+
       // Sweeping LiDAR beam
-      const beam = ctx.createLinearGradient(scanX - 45, 0, scanX + 4, 0);
+      const beam = ctx.createLinearGradient(scanX - 54, 0, scanX + 4, 0);
       beam.addColorStop(0, 'transparent');
-      beam.addColorStop(0.88, pal.quartz);
+      beam.addColorStop(0.86, pal.quartz);
       beam.addColorStop(1, pal.veinGold);
       ctx.fillStyle = beam;
-      ctx.globalAlpha = 0.24;
-      ctx.fillRect(scanX - 45, 0, 49, h);
+      ctx.globalAlpha = 0.26;
+      ctx.fillRect(scanX - 54, 0, 58, h);
       ctx.globalAlpha = 1;
     });
   }
@@ -430,13 +735,13 @@
       pointer.y = e.clientY / global.innerHeight;
     }, { passive: true });
 
-    const shards = Array.from({ length: 48 }, () => ({
+    const shards = Array.from({ length: 56 }, () => ({
       x: Math.random(),
       y: Math.random(),
-      r: Math.random() * 14 + 6,
+      r: Math.random() * 16 + 6,
       rot: Math.random() * Math.PI * 2,
-      vr: (Math.random() - 0.5) * 0.015,
-      vy: Math.random() * 0.0004 + 0.0001
+      vr: (Math.random() - 0.5) * 0.016,
+      vy: Math.random() * 0.00045 + 0.0001
     }));
 
     return attachVisibleLoop(canvas, (ctx, w, h) => {
@@ -445,9 +750,9 @@
 
       const lx = pointer.x * w;
       const ly = pointer.y * h;
-      const glow = ctx.createRadialGradient(lx, ly, 12, lx, ly, Math.min(w, h) * 0.42);
-      glow.addColorStop(0, 'rgba(229, 169, 60, 0.16)');
-      glow.addColorStop(0.55, 'rgba(183, 221, 233, 0.06)');
+      const glow = ctx.createRadialGradient(lx, ly, 12, lx, ly, Math.min(w, h) * 0.45);
+      glow.addColorStop(0, 'rgba(232, 172, 63, 0.22)');
+      glow.addColorStop(0.5, 'rgba(154, 215, 234, 0.08)');
       glow.addColorStop(1, 'transparent');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, w, h);
@@ -458,7 +763,7 @@
         const px = s.x * w;
         const py = s.y * h;
         const dist = Math.hypot(px - lx, py - ly);
-        const lit = Math.max(0.12, 1 - dist / (Math.min(w, h) * 0.45));
+        const lit = Math.max(0.12, 1 - dist / (Math.min(w, h) * 0.48));
 
         ctx.save();
         ctx.translate(px, py);
@@ -469,9 +774,15 @@
         ctx.lineTo(0, s.r);
         ctx.lineTo(-s.r * 0.72, 0);
         ctx.closePath();
+        if (lit > 0.5) {
+          ctx.fillStyle = 'rgba(232, 172, 63, 0.08)';
+          ctx.fill();
+        }
+        ctx.fillStyle = lit > 0.45 ? pal.shardFace : 'transparent';
+        ctx.fill();
         ctx.strokeStyle = lit > 0.45 ? pal.veinGold : pal.grid;
         ctx.globalAlpha = lit;
-        ctx.lineWidth = 1.25;
+        ctx.lineWidth = 1.3;
         ctx.stroke();
         ctx.restore();
       });
@@ -485,34 +796,138 @@
   function initBoreholeLaserCanvas(canvas) {
     if (!canvas) return null;
     return attachVisibleLoop(canvas, (ctx, w, h, ts) => {
-      const t = ts * 0.002;
+      const t = ts * 0.0022;
       const pal = getPalette();
       ctx.clearRect(0, 0, w, h);
 
-      // Vertical laser borehole shaft
+      // Vertical laser borehole shaft & glowing core
       const cx = w * 0.5;
-      const beam = ctx.createLinearGradient(cx - 60, 0, cx + 60, 0);
+      const beam = ctx.createLinearGradient(cx - 72, 0, cx + 72, 0);
       beam.addColorStop(0, 'transparent');
       beam.addColorStop(0.5, pal.veinGold);
       beam.addColorStop(1, 'transparent');
       ctx.fillStyle = beam;
-      ctx.globalAlpha = 0.14;
-      ctx.fillRect(cx - 60, 0, 120, h);
+      ctx.globalAlpha = 0.16;
+      ctx.fillRect(cx - 72, 0, 144, h);
+
+      ctx.globalAlpha = 0.75;
+      ctx.strokeStyle = pal.veinGold;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(cx, 0);
+      ctx.lineTo(cx, h);
+      ctx.stroke();
 
       // Harmonic seismic waveforms
-      ctx.globalAlpha = 0.75;
+      ctx.globalAlpha = 0.8;
       for (let line = 0; line < 3; line++) {
         ctx.beginPath();
-        for (let x = 0; x <= w; x += 10) {
-          const amp = (18 + line * 11) * Math.exp(-Math.pow((x - cx) / (w * 0.35), 2));
-          const y = h * 0.52 + Math.sin(x * 0.025 + t * (1.2 + line * 0.4) + line) * amp;
+        for (let x = 0; x <= w; x += 8) {
+          const amp = (20 + line * 12) * Math.exp(-Math.pow((x - cx) / (w * 0.34), 2));
+          const y = h * 0.54 + Math.sin(x * 0.025 + t * (1.3 + line * 0.4) + line) * amp;
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         ctx.strokeStyle = line === 0 ? pal.veinGold : line === 1 ? pal.veinCopper : pal.quartz;
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = 1.65;
         ctx.stroke();
       }
+      ctx.globalAlpha = 1;
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. LIVE TELEMETRY SEISMIC OSCILLOSCOPE SPARKLINE
+     ------------------------------------------------------------------------ */
+  function initSeismicScope(canvas) {
+    if (!canvas) return null;
+    return attachVisibleLoop(canvas, (ctx, w, h, ts) => {
+      const t = ts * 0.003;
+      const pal = getPalette();
+      ctx.clearRect(0, 0, w, h);
+
+      // Centerline grid
+      ctx.strokeStyle = pal.grid;
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.5);
+      ctx.lineTo(w, h * 0.5);
+      ctx.stroke();
+
+      // Secondary quartz micro-wave
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += 4) {
+        const y = h * 0.5 + Math.sin(x * 0.06 - t * 1.4) * (h * 0.14);
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = pal.quartz;
+      ctx.globalAlpha = 0.45;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+
+      // Primary gold P-wave pulse
+      ctx.beginPath();
+      const pulsePos = ((t * 0.25) % 1) * w;
+      for (let x = 0; x <= w; x += 3) {
+        const env = Math.exp(-Math.pow((x - pulsePos) / 28, 2));
+        const y = h * 0.5 + Math.sin(x * 0.14 + t * 2.2) * (h * 0.36 * env + h * 0.06);
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = pal.veinGold;
+      ctx.globalAlpha = 0.95;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     7. SUBPAGE AMBIENT MINERAL DUST & TOPOGRAPHIC DRIFT CANVAS
+     ------------------------------------------------------------------------ */
+  function initAmbientStrataCanvas(canvas) {
+    if (!canvas) return null;
+    const isMobile = global.innerWidth < 768;
+    const motes = Array.from({ length: isMobile ? 22 : 46 }, (_, i) => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 2.1 + 0.7,
+      speed: Math.random() * 0.04 + 0.015,
+      drift: (Math.random() - 0.5) * 0.02,
+      kind: i % 3 === 0 ? 'quartz' : i % 2 === 0 ? 'gold' : 'copper'
+    }));
+
+    return attachVisibleLoop(canvas, (ctx, w, h, ts) => {
+      const t = ts * 0.001;
+      const pal = getPalette();
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle rising diagonal stratum lines
+      ctx.strokeStyle = pal.grid;
+      ctx.lineWidth = 0.75;
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        const baseY = h * (0.28 + i * 0.18);
+        for (let x = 0; x <= w; x += 28) {
+          const y = baseY + Math.sin(x * 0.0045 + t * 0.35 + i) * 22;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.globalAlpha = 0.35;
+        ctx.stroke();
+      }
+
+      // Floating luminous mineral particles
+      motes.forEach((m) => {
+        const py = (((m.y - t * m.speed) % 1) + 1) % 1;
+        const px = (((m.x + Math.sin(t * 0.5 + m.y * 8) * 0.012) % 1) + 1) % 1;
+        ctx.beginPath();
+        ctx.arc(px * w, py * h, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = m.kind === 'quartz' ? pal.quartz : m.kind === 'copper' ? pal.veinCopper : pal.particle;
+        ctx.globalAlpha = 0.55;
+        ctx.fill();
+      });
       ctx.globalAlpha = 1;
     });
   }
@@ -522,6 +937,8 @@
     initCrystalPolyhedron3D,
     initTopoLidarCanvas,
     initVoidChasmCanvas,
-    initBoreholeLaserCanvas
+    initBoreholeLaserCanvas,
+    initSeismicScope,
+    initAmbientStrataCanvas
   };
 })(window);

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <polygon points="8,2 32,2 38,8 38,32 32,38 8,38 2,32 2,8" fill="#0B0E14" stroke="#E8AC3F" stroke-width="1.8"/>
+  <!-- Upper Crystal Crown Facets -->
+  <polygon points="20,6 10,16 20,21" fill="#FFD470"/>
+  <polygon points="20,6 30,16 20,21" fill="#CF7248"/>
+  <!-- Subterranean Strata Chevron Wings -->
+  <polygon points="8,19 20,25 20,33 10,27" fill="#E8AC3F"/>
+  <polygon points="32,19 20,25 20,33 30,27" fill="#A96A09"/>
+  <!-- Glacial Quartz Core Prism -->
+  <polygon points="20,10 24.5,18.5 20,27 15.5,18.5" fill="#9AD7EA"/>
+  <polygon points="20,10 24.5,18.5 20,22" fill="#E5F7FC" fill-opacity="0.75"/>
+</svg>
