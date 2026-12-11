@@ -217,50 +217,157 @@
       heroIo.observe(heroSection);
     }
 
-    // Home Sec 4: Interactive Geological Cross-Section
+    // Home Sec 2: Interactive Core Lithology Horizon Strip
+    const lithoStrip = document.querySelector('[data-litho-strip]');
+    const lithoReadout = document.querySelector('[data-litho-readout]');
+    if (lithoStrip && lithoReadout) {
+      const selectLitho = (btn) => {
+        if (!btn) return;
+        lithoStrip.querySelectorAll('.tm-litho-seg').forEach((s) => s.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        if (btn.dataset.lithoLabel) {
+          lithoReadout.textContent = btn.dataset.lithoLabel;
+          triggerSwitch(lithoReadout);
+        }
+      };
+      lithoStrip.addEventListener('click', (e) => selectLitho(e.target.closest('.tm-litho-seg')));
+      lithoStrip.addEventListener('pointerover', (e) => selectLitho(e.target.closest('.tm-litho-seg')));
+    }
+
+    // Home Sec 3: Interactive Live 3D Crystal Lattice Viewer
+    const homeCrystalCanvas = document.querySelector('[data-home-crystal-canvas]');
+    const homeCrystalBtns = Array.from(document.querySelectorAll('[data-crystal-shape]'));
+    const homeCrystalReadout = document.querySelector('[data-home-crystal-readout]');
+    let homeCrystalCtrl = null;
+    if (homeCrystalCanvas && global.TerraMine3D && global.TerraMine3D.initCrystalPolyhedron3D) {
+      homeCrystalCtrl = global.TerraMine3D.initCrystalPolyhedron3D(homeCrystalCanvas);
+      homeCrystalCtrl.setMineral({ shapeKey: 'octahedron', color: '#C86D44' });
+    }
+    homeCrystalBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        homeCrystalBtns.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        if (homeCrystalReadout && btn.dataset.crystalCode) {
+          homeCrystalReadout.textContent = btn.dataset.crystalCode;
+          triggerSwitch(homeCrystalReadout);
+        }
+        if (homeCrystalCtrl) {
+          homeCrystalCtrl.setMineral({
+            shapeKey: btn.dataset.crystalShape || 'octahedron',
+            color: btn.dataset.crystalColor || '#E8AC3F'
+          });
+          homeCrystalCtrl.nudge(0.85, -0.35);
+        }
+      });
+    });
+
+    // Home Sec 4: Interactive Geological Cross-Section + Live Acoustic Canvas
     const strataContainer = document.querySelector('[data-strata-list]');
     const strataPanel = document.querySelector('.tm-strata-detail-panel');
+    const strataCanvas = document.querySelector('[data-home-strata-canvas]');
+    const strataCanvasCtrl =
+      strataCanvas && global.TerraMine3D && global.TerraMine3D.initStrataSeismicCanvas
+        ? global.TerraMine3D.initStrataSeismicCanvas(strataCanvas)
+        : null;
     const layers = Data.STRATA_LAYERS || [];
     if (strataContainer && layers.length) {
-      const renderDetail = (layer, animate = false) => {
+      const STRATA_ICONS = {
+        overburden: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3V19"/><path d="M8 7L12 3L16 7"/><line x1="4" y1="19" x2="20" y2="19"/></svg>',
+        gossan: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 16L9 10L14 14L21 7"/><path d="M15 7H21V13"/></svg>',
+        basalt: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4V7M12 17V20M4 12H7M17 12H20"/></svg>',
+        sulfide: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="9" width="11" height="7" rx="1.5"/><polygon points="14,10 21,8 21,16 14,16"/><circle cx="6.5" cy="18" r="1.5"/><circle cx="12.5" cy="18" r="1.5"/></svg>',
+        ultradeep: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2L16 8V16L12 22L8 16V8L12 2Z"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>'
+      };
+
+      const parseVelocityNum = (velText) => {
+        const digits = String(velText || '').replace(/[^0-9]/g, '');
+        return parseInt(digits, 10) || 4000;
+      };
+
+      const parseVelocityPct = (velText) => {
+        const num = parseVelocityNum(velText);
+        return Math.min(100, Math.max(24, Math.round((num / 7400) * 100)));
+      };
+
+      const renderDetail = (layer, animate = false, layerIndex = 3) => {
         const dDepth = document.querySelector('[data-stratum-depth]');
+        const dImg = document.querySelector('[data-stratum-image]');
         const dTitle = document.querySelector('[data-stratum-title]');
         const dSummary = document.querySelector('[data-stratum-summary]');
         const dLith = document.querySelector('[data-stratum-lith]');
         const dVel = document.querySelector('[data-stratum-vel]');
+        const dVelTop = document.querySelector('[data-stratum-vel-top]');
+        const dPwaveBar = document.querySelector('[data-stratum-pwave-bar]');
         const dMethod = document.querySelector('[data-stratum-method]');
         const dMin = document.querySelector('[data-stratum-mineral]');
 
-        if (dDepth) dDepth.textContent = layer.depth;
+        if (dDepth) {
+          dDepth.textContent = layer.depth;
+        }
+        if (dImg && layer.image) {
+          dImg.src = layer.image;
+          dImg.alt = layer.alt || layer.title || 'Geological horizon cross-section';
+          if (animate) triggerSwitch(dImg);
+        }
         if (dTitle) dTitle.textContent = layer.title;
         if (dSummary) dSummary.textContent = layer.summary;
         if (dLith) dLith.textContent = layer.lithology;
         if (dVel) dVel.textContent = layer.velocity;
+        if (dVelTop) dVelTop.textContent = String(layer.velocity || '').replace(/\s*P-Wave/i, '');
+        if (dPwaveBar) {
+          dPwaveBar.style.setProperty('--pwave-pct', `${parseVelocityPct(layer.velocity)}%`);
+          dPwaveBar.style.setProperty('--band-active', layer.color || '#E8AC3F');
+        }
         if (dMethod) dMethod.textContent = layer.method;
         if (dMin) dMin.textContent = layer.mineral;
+        if (strataCanvasCtrl) {
+          strataCanvasCtrl.setLayer({
+            color: layer.color || '#E5A93C',
+            velocity: parseVelocityNum(layer.velocity),
+            layerIndex
+          });
+        }
         if (animate && strataPanel) triggerSwitch(strataPanel);
       };
 
-      strataContainer.innerHTML = layers.map((layer, idx) => `
+      strataContainer.innerHTML = layers.map((layer, idx) => {
+        const velPct = parseVelocityPct(layer.velocity);
+        const iconSvg = STRATA_ICONS[layer.id] || STRATA_ICONS.sulfide;
+        const shortVel = String(layer.velocity || '').replace(/\s*P-Wave/i, '');
+        return `
         <button type="button"
           class="tm-stratum-band ${idx === 3 ? 'is-active' : ''}"
+          role="option"
+          aria-selected="${idx === 3 ? 'true' : 'false'}"
           style="--band-color: ${layer.color};"
           data-stratum-id="${layer.id}">
-          <span class="tm-mono" style="font-size:0.82rem; color:${layer.color}; font-weight:600;">${layer.depth}</span>
-          <strong>${layer.title}</strong>
-          <span class="tm-tag">${layer.velocity}</span>
-        </button>
-      `).join('');
+          <span class="tm-stratum-icon" aria-hidden="true">${iconSvg}</span>
+          <span class="tm-stratum-meta">
+            <span class="tm-stratum-depth-tag">${layer.depth}</span>
+            <strong>${layer.title}</strong>
+          </span>
+          <span class="tm-stratum-vel-col">
+            <span class="tm-tag">${shortVel}</span>
+            <span class="tm-stratum-mini-bar" aria-hidden="true">
+              <span class="tm-stratum-mini-fill" style="width:${velPct}%;"></span>
+            </span>
+          </span>
+        </button>`;
+      }).join('');
 
-      renderDetail(layers[3], false);
+      renderDetail(layers[3], false, 3);
 
       strataContainer.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-stratum-id]');
         if (!btn) return;
-        strataContainer.querySelectorAll('.tm-stratum-band').forEach((b) => b.classList.remove('is-active'));
+        strataContainer.querySelectorAll('.tm-stratum-band').forEach((b) => {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-selected', 'false');
+        });
         btn.classList.add('is-active');
-        const found = layers.find((l) => l.id === btn.dataset.stratumId);
-        if (found) renderDetail(found, true);
+        btn.setAttribute('aria-selected', 'true');
+        const idx = layers.findIndex((l) => l.id === btn.dataset.stratumId);
+        if (idx !== -1) renderDetail(layers[idx], true, idx);
       });
     }
   }

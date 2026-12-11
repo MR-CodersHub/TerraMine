@@ -707,90 +707,342 @@ body[data-page="home"] .tm-header:not(.is-scrolled) {
   gap: 8px;
 }
 
-/* ---------- 2. HOME & EDITORIAL ASYMMETRIC SECTIONS ---------- */
-.tm-split-ruler {
+/* ---------- 2. HOME SECTIONS 2-6 REDESIGNED GEOLOGICAL ARCHITECTURE ---------- */
+
+/* --- Sec 2: Geological Heritage & Equal-Height Subsurface Dossier --- */
+.tm-heritage-grid {
   display: grid;
-  grid-template-columns: 76px minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(24px, 3.8vw, 52px);
-  align-items: center;
+  grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: stretch;
 }
 
-@media (max-width: 960px) {
-  .tm-split-ruler {
+@media (max-width: 980px) {
+  .tm-heritage-grid {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
+}
 
-  .tm-depth-ruler {
+.tm-core-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.tm-core-frame {
+  position: relative;
+  flex: 1;
+  min-height: 310px;
+  border-radius: 4px 18px 4px 18px;
+  border: 1px solid var(--border-gold);
+  background: var(--bg-basalt-elevated);
+  overflow: hidden;
+  box-shadow: var(--shadow-deep);
+}
+
+.tm-core-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-expo), filter 0.5s ease;
+}
+
+.tm-core-frame:hover img {
+  transform: scale(1.055);
+  filter: contrast(1.05) saturate(1.05);
+}
+
+/* Integrated Left Borehole Depth Scale inside Core Stage */
+.tm-depth-rail {
+  position: absolute;
+  left: 12px;
+  top: 56px;
+  bottom: 42px;
+  width: 62px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(232, 172, 63, 0.35);
+  background: rgba(5, 7, 11, 0.78);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-variant-numeric: tabular-nums;
+  color: rgba(244, 247, 251, 0.72);
+  pointer-events: none;
+}
+
+.tm-depth-rail::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  top: 8px;
+  width: 4px;
+  height: 16px;
+  border-radius: 99px;
+  background: var(--accent-gold-bright);
+  box-shadow: 0 0 10px var(--accent-gold);
+  animation: tmBoreholePulse 4.6s ease-in-out infinite;
+}
+
+.tm-scanbeam-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tm-core-scanbeam {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: tmCoreScanBeam 5.6s ease-in-out infinite;
+}
+
+.tm-core-scanbeam::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 48%;
+  height: 44px;
+  background: linear-gradient(180deg, transparent, rgba(154, 215, 234, 0.22), rgba(232, 172, 63, 0.32), transparent);
+  border-bottom: 1px solid rgba(154, 215, 234, 0.65);
+}
+
+.tm-core-hud-tag {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-xs);
+  background: rgba(5, 7, 11, 0.86);
+  border: 1px solid rgba(232, 172, 63, 0.45);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: #F4F7FB;
+  text-transform: uppercase;
+}
+
+.tm-core-hud-tag .tm-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  box-shadow: 0 0 8px var(--accent-gold);
+  animation: tmPulse 2.1s infinite;
+}
+
+.tm-core-assay-card {
+  position: relative;
+  z-index: 6;
+  margin-top: 14px;
+  padding: 14px 18px;
+  border-radius: 3px 14px 3px 14px;
+  border: 1px solid var(--border-gold);
+  background: var(--bg-glass-strong);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: center;
+  gap: 14px;
+}
+
+@media (max-width: 540px) {
+  .tm-core-assay-card {
+    grid-template-columns: 44px 1fr;
+  }
+  .tm-core-assay-card .tm-assay-chip {
     display: none;
   }
 }
 
-.tm-depth-ruler {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 450px;
-  padding-right: 16px;
-  border-right: 2px solid var(--border-gold);
-  font-family: var(--font-mono);
-  font-size: var(--text-micro);
-  font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
-}
-
-.tm-depth-tick {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  transition: color 0.25s ease;
-}
-
-.tm-depth-tick::after {
-  content: "";
-  width: 16px;
-  height: 2px;
-  background: var(--accent-gold);
-  box-shadow: 0 0 8px var(--accent-gold-dim);
-  box-shadow: 0 0 8px var(--accent-gold);
-}
-
-.tm-depth-tick:hover {
+.tm-assay-vector-box {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-xs);
+  background: rgba(232, 172, 63, 0.1);
+  border: 1px solid var(--border-gold);
   color: var(--accent-gold);
 }
 
-/* Floating Architectural Badge Overlapping Media Frame */
-.tm-media-overlap {
-  position: relative;
+.tm-assay-title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-gold);
+  text-transform: uppercase;
 }
 
-.tm-float-badge {
+.tm-assay-sub {
+  font-family: var(--font-display);
+  font-size: 1.14rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+.tm-heritage-dossier {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.tm-litho-bar-wrap {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-obsidian);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tm-litho-bar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.tm-litho-segments {
+  height: 12px;
+  border-radius: 99px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 12fr 18fr 28fr 26fr 16fr;
+  gap: 3px;
+  background: var(--bg-basalt-elevated);
+  padding: 2px;
+}
+
+.tm-litho-seg {
+  height: 100%;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-expo), filter 0.25s ease;
+}
+
+.tm-litho-seg:hover,
+.tm-litho-seg.is-active {
+  filter: brightness(1.22);
+  transform: scaleY(1.25);
+}
+
+.tm-litho-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.tm-litho-legend strong {
+  color: var(--accent-gold);
+}
+
+.tm-heritage-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 620px) {
+  .tm-heritage-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tm-metric-plaque {
+  padding: 16px 14px;
+  border-radius: 3px 14px 3px 3px;
+  border: 1px solid var(--border-subtle);
+  background: linear-gradient(165deg, var(--bg-basalt-elevated) 0%, var(--bg-basalt) 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.38s var(--ease-expo), border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.tm-metric-plaque::before {
+  content: "";
   position: absolute;
-  left: -16px;
-  bottom: 22px;
-  z-index: 6;
-  padding: 14px 18px;
-  border-radius: var(--radius-xs);
-  border: 1px solid var(--border-gold);
-  background: var(--bg-glass-strong);
-  backdrop-filter: blur(16px);
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gradient-molten);
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.tm-metric-plaque:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-gold);
   box-shadow: var(--shadow-deep);
 }
 
-@media (max-width: 640px) {
-  .tm-float-badge {
-    left: 12px;
-    bottom: 12px;
-    padding: 10px 14px;
-  }
+.tm-metric-plaque:hover::before {
+  opacity: 1;
+}
+
+.tm-metric-plaque:hover .tm-tool-badge {
+  transform: scale(1.06) rotate(-3deg);
+  border-color: var(--accent-gold);
+}
+
+.tm-plaque-bar {
+  height: 3px;
+  width: 100%;
+  border-radius: 99px;
+  background: var(--bg-basalt-soft);
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.tm-plaque-bar-fill {
+  height: 100%;
+  width: 0;
+  background: var(--gradient-molten);
+  transition: width 1.1s var(--ease-expo);
+}
+
+.tm-reveal.is-visible .tm-plaque-bar-fill {
+  width: var(--bar-pct, 85%);
 }
 
 .tm-stat-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
-  margin-top: 30px;
-  padding-top: 26px;
+  margin-top: 26px;
+  padding-top: 22px;
   border-top: 1px solid var(--border-subtle);
 }
 
@@ -802,74 +1054,145 @@ body[data-page="home"] .tm-header:not(.is-scrolled) {
 
 .tm-stat-num {
   font-family: var(--font-display);
-  font-size: var(--text-stat);
+  font-size: clamp(1.9rem, 2.7vw, 2.5rem);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   color: var(--accent-gold);
   line-height: 0.96;
   letter-spacing: -0.01em;
+  margin-top: 10px;
 }
 
 .tm-stat-label {
   font-family: var(--font-mono);
-  font-size: var(--text-micro);
+  font-size: 0.7rem;
   color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.09em;
-  margin-top: 8px;
+  letter-spacing: 0.08em;
+  margin-top: 5px;
+  line-height: 1.35;
 }
 
-/* Home Sec 3: Asymmetric Mineral Showcase */
-.tm-mineral-mosaic {
+.tm-heritage-telemetry {
+  padding: 12px 16px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-obsidian);
   display: grid;
-  grid-template-columns: 1.28fr 1fr 1fr;
-  gap: 20px;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
 }
 
-@media (max-width: 1024px) {
-  .tm-mineral-mosaic {
-    grid-template-columns: 1fr 1fr;
+.tm-heritage-telemetry .tm-seismic-canvas {
+  height: 32px;
+}
+
+@media (max-width: 560px) {
+  .tm-heritage-telemetry {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 }
 
-@media (max-width: 640px) {
-  .tm-mineral-mosaic {
+/* --- Sec 3: Crystal-Cleavage Matrix & Live Interactive 3D Crystal Console --- */
+.tm-mineral-top-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 1020px) {
+  .tm-mineral-top-row {
     grid-template-columns: 1fr;
   }
 }
 
-.tm-mineral-card {
-  display: flex;
-  flex-direction: column;
+.tm-mineral-bottom-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
 }
 
-.tm-mineral-card--lead {
-  grid-row: span 2;
-}
-
-@media (max-width: 1024px) {
-  .tm-mineral-card--lead {
-    grid-row: span 1;
-    grid-column: span 2;
+@media (max-width: 960px) {
+  .tm-mineral-bottom-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 640px) {
-  .tm-mineral-card--lead {
-    grid-column: span 1;
+  .tm-mineral-bottom-row {
+    grid-template-columns: 1fr;
   }
 }
 
-.tm-mineral-thumb {
-  aspect-ratio: 4 / 3;
+.tm-specimen-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
+  border-radius: 3px 18px 4px 12px;
+  border: 1px solid var(--border-subtle);
+  background: linear-gradient(170deg, var(--bg-basalt-elevated) 0%, var(--bg-basalt) 100%);
+  box-shadow: inset 0 1px 0 var(--card-highlight), var(--shadow-card);
+  transition: transform 0.45s var(--ease-expo), border-color 0.35s ease, box-shadow 0.45s ease;
 }
 
-.tm-mineral-card--lead .tm-mineral-thumb {
+.tm-specimen-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 22px;
+  height: 22px;
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(225deg, var(--ore-accent, var(--accent-gold)) 48%, transparent 50%);
+  opacity: 0.9;
+}
+
+.tm-specimen-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--ore-accent, var(--border-gold));
+  box-shadow: var(--shadow-deep), 0 0 26px color-mix(in srgb, var(--ore-accent, var(--accent-gold)) 18%, transparent);
+}
+
+.tm-specimen-vein {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 5;
+  background: linear-gradient(90deg, var(--ore-accent, var(--accent-gold)), transparent 88%);
+}
+
+/* Hero Featured Mineral Horizontal Card */
+.tm-specimen-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+}
+
+@media (max-width: 680px) {
+  .tm-specimen-featured {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tm-specimen-featured .tm-mineral-thumb {
   aspect-ratio: auto;
-  flex: 1;
-  min-height: 320px;
+  height: 100%;
+  min-height: 280px;
+}
+
+.tm-mineral-thumb {
+  aspect-ratio: 16 / 10;
+  position: relative;
+  overflow: hidden;
+  background: #07090D;
 }
 
 .tm-mineral-thumb img {
@@ -879,101 +1202,306 @@ body[data-page="home"] .tm-header:not(.is-scrolled) {
   transition: transform 0.85s var(--ease-expo), filter 0.45s ease;
 }
 
-.tm-mineral-card:hover .tm-mineral-thumb img {
+.tm-specimen-card:hover .tm-mineral-thumb img {
   transform: scale(1.07);
+  filter: contrast(1.07) saturate(1.06);
 }
 
-.tm-mineral-badge-float {
+.tm-lattice-watermark {
   position: absolute;
-  left: 14px;
-  top: 14px;
+  left: 12px;
+  bottom: 12px;
   z-index: 4;
-  padding: 5px 10px;
-  border-radius: var(--radius-xs);
-  background: rgba(5, 6, 9, 0.82);
-  border: 1px solid var(--border-gold);
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(6, 9, 14, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(8px);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--accent-gold-bright);
-  letter-spacing: 0.08em;
+  color: var(--ore-accent, var(--accent-gold));
+  transition: transform 0.6s var(--ease-expo), border-color 0.35s ease;
+}
+
+.tm-specimen-card:hover .tm-lattice-watermark {
+  transform: rotate(28deg) scale(1.08);
+  border-color: var(--ore-accent, var(--accent-gold));
 }
 
 .tm-atomic-stamp {
   position: absolute;
-  top: 14px;
-  left: 14px;
+  top: 12px;
+  left: 12px;
   z-index: 4;
-  padding: 6px 11px;
-  clip-path: var(--chamfer-btn);
-  background: rgba(5, 6, 8, 0.85);
-  border: 1px solid var(--border-gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: 2px 10px 2px 10px;
+  background: rgba(5, 7, 11, 0.88);
+  border: 1px solid color-mix(in srgb, var(--ore-accent, var(--accent-gold)) 62%, transparent);
   backdrop-filter: blur(8px);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  color: var(--accent-gold);
+  color: #F4F7FB;
+}
+
+.tm-atomic-stamp em {
+  font-style: normal;
+  color: var(--ore-accent, var(--accent-gold));
 }
 
 .tm-mineral-body {
-  padding: 22px 24px 26px;
+  padding: 18px 20px 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
   flex: 1;
 }
 
-/* Mohs Hardness Visual Indicator Bar */
+.tm-specimen-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.tm-featured-assay-pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tm-assay-pill-box {
+  padding: 8px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-obsidian);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.tm-assay-pill-box strong {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-primary);
+  font-size: 0.84rem;
+}
+
+.tm-mohs-meter {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.tm-mohs-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.tm-mohs-head strong {
+  color: var(--ore-accent, var(--accent-gold));
+  font-weight: 600;
+}
+
 .tm-mohs-bar {
-  height: 4px;
+  height: 5px;
   width: 100%;
-  border-radius: 2px;
+  border-radius: 99px;
   background: var(--bg-basalt-soft);
   overflow: hidden;
-  margin-top: 4px;
 }
 
 .tm-mohs-fill {
   height: 100%;
-  background: var(--gradient-molten);
-  border-radius: 2px;
+  width: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--ore-accent, var(--accent-gold)), var(--accent-gold-bright));
+  transition: width 1.15s var(--ease-expo);
 }
 
-/* Home Sec 4: Interactive Geological Cross-Section */
+.tm-reveal.is-visible .tm-mohs-fill {
+  width: var(--mohs-pct, 65%);
+}
+
+/* Live 3D Crystal Lattice Console Card */
+.tm-crystal-lab-card {
+  padding: 18px 20px 20px;
+  justify-content: space-between;
+  gap: 12px;
+  border-color: var(--border-gold);
+  background: radial-gradient(circle at 50% 42%, rgba(232, 172, 63, 0.14), transparent 62%),
+    linear-gradient(165deg, var(--bg-basalt-elevated), var(--bg-obsidian));
+}
+
+[data-theme="light"] .tm-crystal-lab-card {
+  background: radial-gradient(circle at 50% 42%, rgba(169, 106, 9, 0.1), transparent 62%),
+    linear-gradient(165deg, #FFFFFF, var(--bg-basalt-elevated));
+}
+
+.tm-crystal-lab-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tm-crystal-viewport {
+  position: relative;
+  height: 196px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: rgba(5, 7, 11, 0.55);
+  overflow: hidden;
+  cursor: grab;
+}
+
+.tm-crystal-viewport:active {
+  cursor: grabbing;
+}
+
+[data-theme="light"] .tm-crystal-viewport {
+  background: rgba(236, 239, 243, 0.9);
+}
+
+.tm-crystal-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tm-crystal-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.tm-crystal-pills {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.tm-crystal-switch {
+  padding: 6px 4px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-basalt);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+
+.tm-crystal-switch.is-active,
+.tm-crystal-switch:hover {
+  border-color: var(--accent-gold);
+  background: var(--accent-gold-dim);
+  color: var(--accent-gold);
+}
+
+/* --- Sec 4: Interactive Synchronized Cross-Section & Live Acoustic Canvas --- */
 .tm-strata-explorer {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: clamp(24px, 4vw, 52px);
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: clamp(18px, 3vw, 36px);
   align-items: stretch;
 }
 
-@media (max-width: 920px) {
+@media (max-width: 960px) {
   .tm-strata-explorer {
     grid-template-columns: 1fr;
   }
 }
 
-.tm-strata-stack {
+.tm-strata-shaft-wrap {
+  position: relative;
+  padding-left: 22px;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+}
+
+.tm-strata-shaft-line {
+  position: absolute;
+  left: 6px;
+  top: 18px;
+  bottom: 18px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent-quartz), var(--accent-copper), var(--accent-gold));
+  opacity: 0.65;
+}
+
+.tm-strata-shaft-line::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 0;
+  width: 8px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--accent-gold-bright);
+  box-shadow: 0 0 12px var(--accent-gold);
+  animation: tmBoreholePulse 4.2s ease-in-out infinite;
+}
+
+@media (max-width: 560px) {
+  .tm-strata-shaft-wrap {
+    padding-left: 0;
+  }
+  .tm-strata-shaft-line {
+    display: none;
+  }
+}
+
+.tm-strata-stack {
+  flex: 1;
+  display: grid;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .tm-strata-stack {
+    grid-template-rows: auto;
+  }
 }
 
 .tm-stratum-band {
   width: 100%;
+  height: 100%;
   text-align: left;
-  padding: 19px 24px;
-  clip-path: var(--chamfer-md);
+  padding: 14px 18px 14px 20px;
+  border-radius: 3px 14px 4px 10px;
   border: 1px solid var(--border-subtle);
   background: var(--bg-basalt);
   display: grid;
-  grid-template-columns: 104px 1fr auto;
+  grid-template-columns: 40px 1fr auto;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   position: relative;
   overflow: hidden;
-  transition: transform 0.38s var(--ease-expo), border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.35s var(--ease-expo), border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.35s ease;
 }
 
 .tm-stratum-band::before {
@@ -984,90 +1512,326 @@ body[data-page="home"] .tm-header:not(.is-scrolled) {
   bottom: 0;
   width: 5px;
   background: var(--band-color, var(--accent-gold));
-  box-shadow: 0 0 14px var(--band-color, var(--accent-gold));
   box-shadow: 0 0 12px var(--band-color, var(--accent-gold));
 }
 
+.tm-stratum-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-xs);
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--band-color, var(--accent-gold)) 42%, transparent);
+  background: color-mix(in srgb, var(--band-color, var(--accent-gold)) 10%, var(--bg-basalt-elevated));
+  color: var(--band-color, var(--accent-gold));
+  transition: transform 0.32s var(--ease-expo);
+}
+
+.tm-stratum-meta {
+  min-width: 0;
+}
+
+.tm-stratum-depth-tag {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--band-color, var(--accent-gold));
+  letter-spacing: 0.06em;
+}
+
 .tm-stratum-band strong {
+  display: block;
   font-family: var(--font-display);
-  font-size: 1.32rem;
+  font-size: 1.18rem;
   font-weight: 700;
-  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+.tm-stratum-vel-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.tm-stratum-mini-bar {
+  width: 68px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--bg-basalt-soft);
+  overflow: hidden;
+}
+
+.tm-stratum-mini-fill {
+  display: block;
+  height: 100%;
+  background: var(--band-color, var(--accent-gold));
+  border-radius: 99px;
 }
 
 .tm-stratum-band:hover,
 .tm-stratum-band.is-active {
-  transform: translateX(10px);
-  border-color: var(--border-gold);
+  transform: translateX(7px);
+  border-color: var(--band-color, var(--border-gold));
   background: var(--bg-basalt-elevated);
   box-shadow: var(--shadow-card);
 }
 
+.tm-stratum-band.is-active .tm-stratum-icon {
+  transform: scale(1.08);
+}
+
+/* Light-Theme Saturated Jewel Palette & Crisp Selection Contrast for Strata List */
+[data-theme="light"] .tm-stratum-band {
+  border-color: rgba(11, 16, 22, 0.16);
+  background: #FFFFFF;
+}
+
+[data-theme="light"] .tm-stratum-band[data-stratum-id="overburden"] { --band-color: #0B6A88; }
+[data-theme="light"] .tm-stratum-band[data-stratum-id="gossan"] { --band-color: #A8441D; }
+[data-theme="light"] .tm-stratum-band[data-stratum-id="basalt"] { --band-color: #3B4F63; }
+[data-theme="light"] .tm-stratum-band[data-stratum-id="sulfide"] { --band-color: #9A5F04; }
+[data-theme="light"] .tm-stratum-band[data-stratum-id="ultradeep"] { --band-color: #8A4A03; }
+
+[data-theme="light"] .tm-stratum-icon {
+  background: color-mix(in srgb, var(--band-color) 14%, #FFFFFF);
+  border-color: color-mix(in srgb, var(--band-color) 55%, transparent);
+}
+
+[data-theme="light"] .tm-stratum-band strong {
+  color: #0B1016;
+}
+
+[data-theme="light"] .tm-stratum-band .tm-tag {
+  background: #EDF2F6;
+  border-color: rgba(11, 16, 22, 0.22);
+  color: #0B1016;
+  font-weight: 600;
+}
+
+[data-theme="light"] .tm-stratum-band:hover,
+[data-theme="light"] .tm-stratum-band.is-active {
+  background: #FFFFFF;
+  border-color: var(--band-color);
+  box-shadow: inset 0 0 0 1px var(--band-color), var(--shadow-card);
+}
+
+[data-theme="light"] .tm-stratum-band.is-active .tm-tag {
+  background: #EDF2F6;
+  border-color: rgba(11, 16, 22, 0.24);
+  color: #0B1016;
+}
+
+.tm-strata-depth-hud {
+  background: rgba(5, 7, 11, 0.90) !important;
+  color: #FFD470 !important;
+  border-color: rgba(232, 172, 63, 0.65) !important;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
 @media (max-width: 560px) {
   .tm-stratum-band {
-    grid-template-columns: 1fr;
-    gap: 8px;
+    grid-template-columns: 36px 1fr;
+  }
+  .tm-stratum-vel-col {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
   }
 }
 
 .tm-strata-detail-panel {
-  clip-path: var(--chamfer-lg);
+  border-radius: 4px 20px 4px 16px;
   border: 1px solid var(--border-gold);
   background: var(--bg-basalt);
   overflow: hidden;
-  display: grid;
-  grid-template-rows: 248px 1fr;
+  display: flex;
+  flex-direction: column;
   box-shadow: var(--shadow-deep);
 }
 
-/* Home Sec 5: Bento Telemetry Wall */
+.tm-strata-visual {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-strong);
+  background: #06090E;
+}
+
+.tm-strata-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+  transition: transform 0.9s var(--ease-expo);
+}
+
+.tm-strata-detail-panel:hover .tm-strata-visual img {
+  transform: scale(1.04);
+}
+
+.tm-strata-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.tm-strata-scanline-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tm-strata-scanline {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.tm-strata-scanline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 46%;
+  height: 44px;
+  background: linear-gradient(180deg, transparent, rgba(232, 172, 63, 0.36), transparent);
+}
+
+.tm-strata-detail-panel.is-switching .tm-strata-scanline {
+  animation: tmStrataScan 0.85s var(--ease-expo);
+}
+
+.tm-strata-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.tm-strata-pwave-row {
+  padding: 11px 14px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-obsidian);
+}
+
+.tm-strata-pwave-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+.tm-strata-pwave-track {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--bg-basalt-soft);
+  overflow: hidden;
+}
+
+.tm-strata-pwave-fill {
+  height: 100%;
+  width: var(--pwave-pct, 82%);
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent-copper), var(--band-active, var(--accent-gold)));
+  transition: width 0.6s var(--ease-expo), background-color 0.4s ease;
+}
+
+.tm-strata-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 560px) {
+  .tm-strata-spec-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tm-strata-spec-box {
+  padding: 11px 13px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-basalt-elevated);
+}
+
+.tm-strata-spec-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+
+.tm-strata-spec-label svg {
+  color: var(--accent-gold);
+}
+
+.tm-strata-spec-val {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.38;
+}
+
+/* --- Sec 5: Zero-Harm Stewardship Tight Animated Engineering Bento --- */
 .tm-bento-wall {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 20px;
+  gap: 18px;
+  align-items: stretch;
 }
 
 .tm-bento-cell {
   background: linear-gradient(165deg, var(--bg-basalt-elevated) 0%, var(--bg-basalt) 100%);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 28px;
+  border-radius: 3px 16px 4px 12px;
+  padding: 22px;
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
   box-shadow: inset 0 1px 0 var(--card-highlight), var(--shadow-card);
-  transition: border-color 0.35s ease, transform 0.4s var(--ease-expo), box-shadow 0.4s ease;
-  transition: border-color 0.35s ease, transform 0.35s var(--ease-expo);
+  transition: border-color 0.35s ease, transform 0.42s var(--ease-expo), box-shadow 0.42s ease;
 }
 
 .tm-bento-cell:hover {
   border-color: var(--border-gold);
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   box-shadow: var(--shadow-deep);
 }
 
-.tm-bento-cell:hover {
-  border-color: var(--border-gold);
-  transform: translateY(-3px);
-}
-
-.tm-bento-span-7 {
-  grid-column: span 7;
-}
-
-.tm-bento-span-5 {
-  grid-column: span 5;
-}
-
-.tm-bento-span-4 {
-  grid-column: span 4;
-}
-
-.tm-bento-span-8 {
-  grid-column: span 8;
-}
+.tm-bento-span-7 { grid-column: span 7; }
+.tm-bento-span-5 { grid-column: span 5; }
+.tm-bento-span-4 { grid-column: span 4; }
+.tm-bento-span-8 { grid-column: span 8; }
 
 @media (max-width: 960px) {
-
   .tm-bento-span-7,
   .tm-bento-span-5,
   .tm-bento-span-4,
@@ -1076,9 +1840,47 @@ body[data-page="home"] .tm-header:not(.is-scrolled) {
   }
 }
 
+.tm-bento-reclaim {
+  padding: 0;
+  display: grid;
+  grid-template-rows: 224px 1fr;
+  gap: 0;
+}
+
+.tm-reclaim-stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+@media (max-width: 560px) {
+  .tm-reclaim-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.tm-reclaim-step {
+  padding: 8px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-obsidian);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.tm-reclaim-step strong {
+  display: block;
+  color: var(--accent-quartz);
+  margin-bottom: 2px;
+}
+
 .tm-gauge-ring {
-  width: 118px;
-  height: 118px;
+  width: 108px;
+  height: 108px;
   position: relative;
   display: grid;
   place-items: center;
@@ -1097,20 +1899,153 @@ body[data-page="home"] .tm-header:not(.is-scrolled) {
   position: absolute;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.75rem;
+  font-size: 1.65rem;
   font-variant-numeric: tabular-nums;
   color: var(--accent-gold);
 }
 
-/* ---------- 3. CTA PORTAL BANNER ---------- */
+.tm-circuit-diagram,
+.tm-radar-diagram {
+  padding: 12px 14px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-obsidian);
+}
+
+.tm-flow-dash {
+  stroke-dasharray: 6 6;
+  animation: tmFlowDash 1.8s linear infinite;
+}
+
+.tm-radar-cone {
+  transform-origin: 96px 56px;
+  animation: tmRadarSweep 4.2s ease-in-out infinite;
+}
+
+.tm-lhd-vehicle {
+  animation: tmVehicleGlide 4.2s ease-in-out infinite;
+}
+
+.tm-cathode-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.tm-process-chain {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 760px) {
+  .tm-process-chain {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 460px) {
+  .tm-process-chain {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tm-process-node {
+  position: relative;
+  padding: 13px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-obsidian);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.3s ease, transform 0.32s var(--ease-expo);
+}
+
+.tm-process-node:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-3px);
+}
+
+.tm-process-node-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--accent-gold);
+}
+
+.tm-process-node h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tm-process-node p {
+  font-size: 0.82rem;
+  line-height: 1.42;
+  color: var(--text-secondary);
+}
+
+.tm-bus-conduit {
+  position: relative;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--bg-basalt-soft);
+  overflow: hidden;
+}
+
+.tm-bus-conduit::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 24%;
+  background: linear-gradient(90deg, transparent, var(--accent-quartz), var(--accent-gold-bright), transparent);
+  animation: tmBusPacket 3.2s linear infinite;
+}
+
+.tm-bento-telemetry-foot {
+  padding: 10px 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-obsidian);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.tm-bento-telemetry-foot .tm-seismic-canvas {
+  height: 30px;
+}
+
+/* --- Sec 6: Subterranean Drift Portal Dossier CTA --- */
 .tm-portal-cta {
   position: relative;
-  clip-path: var(--chamfer-lg);
+  border-radius: 4px 22px 4px 22px;
   border: 1px solid var(--border-gold);
   overflow: hidden;
-  padding: clamp(46px, 6vw, 90px) clamp(24px, 5vw, 72px);
+  padding: clamp(28px, 3.8vw, 48px) clamp(22px, 3.8vw, 46px);
   background: var(--bg-basalt);
   box-shadow: var(--shadow-deep);
+}
+
+.tm-portal-cta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 3;
+  background: var(--gradient-molten);
 }
 
 .tm-portal-cta-bg {
@@ -1123,33 +2058,158 @@ body[data-page="home"] .tm-header:not(.is-scrolled) {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.36;
+  opacity: 0.38;
   transition: transform 1.2s var(--ease-expo);
 }
 
 .tm-portal-cta:hover .tm-portal-cta-bg img {
-  transform: scale(1.04);
-}
-
-.tm-portal-cta:hover .tm-portal-cta-bg img {
-  transform: scale(1.04);
+  transform: scale(1.045);
 }
 
 .tm-portal-cta-bg::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(95deg, var(--bg-obsidian) 15%, rgba(5, 6, 9, 0.72) 60%, rgba(232, 172, 63, 0.16) 100%);
+  background: linear-gradient(100deg, var(--bg-obsidian) 14%, rgba(5, 6, 9, 0.78) 58%, rgba(11, 14, 20, 0.74) 100%);
 }
 
 [data-theme="light"] .tm-portal-cta-bg::after {
-  background: linear-gradient(95deg, var(--bg-basalt) 20%, rgba(255, 255, 255, 0.80) 65%, rgba(169, 106, 9, 0.14) 100%);
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0.96) 22%, rgba(255, 255, 255, 0.84) 64%, rgba(235, 240, 246, 0.74) 100%);
+}
+
+/* Home Industrial Alliances keeps obsidian dark theme fidelity in Light Mode */
+[data-theme="light"] #partnership .tm-portal-cta {
+  --bg-obsidian: #05070B;
+  --bg-basalt: #0B0E14;
+  --bg-basalt-elevated: #141923;
+  --bg-basalt-soft: #1C2330;
+  --bg-glass-strong: rgba(10, 13, 19, 0.92);
+  --text-primary: #F3F6FA;
+  --text-secondary: #C8D2DE;
+  --text-muted: #8E9CB0;
+  --accent-gold: #E8AC3F;
+  --accent-gold-bright: #FFD470;
+  --accent-gold-dim: rgba(232, 172, 63, 0.16);
+  --accent-copper-bright: #E38457;
+  --accent-copper-dim: rgba(207, 114, 72, 0.18);
+  --accent-quartz: #9AD7EA;
+  --accent-quartz-dim: rgba(154, 215, 234, 0.14);
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --border-gold: rgba(232, 172, 63, 0.48);
+  --card-highlight: rgba(255, 255, 255, 0.08);
+  --gradient-molten: linear-gradient(112deg, #E8AC3F 0%, #CF7248 54%, #FFD470 100%);
+  background: #0B0E14;
+  border-color: rgba(232, 172, 63, 0.45);
+  color: #F3F6FA;
+}
+
+[data-theme="light"] #partnership .tm-tool-badge,
+#partnership .tm-tool-badge {
+  background: linear-gradient(145deg, #161C26, #070A0F);
+  border-color: rgba(232, 172, 63, 0.56);
+  color: #FFD470;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="light"] #partnership .tm-tool-badge--quartz,
+#partnership .tm-tool-badge--quartz {
+  background: linear-gradient(145deg, #111B24, #070A0F);
+  border-color: rgba(154, 215, 234, 0.54);
+  color: #B4E5F5;
+}
+
+[data-theme="light"] #partnership .tm-tool-badge--copper,
+#partnership .tm-tool-badge--copper {
+  background: linear-gradient(145deg, #1E1410, #070A0F);
+  border-color: rgba(227, 132, 87, 0.56);
+  color: #F49E72;
+}
+
+#partnership .tm-portal-svg-frame {
+  background: #070A0F;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="light"] #partnership .tm-portal-cta-bg::after {
+  background: linear-gradient(100deg, #05070B 14%, rgba(5, 6, 9, 0.78) 58%, rgba(11, 14, 20, 0.74) 100%);
 }
 
 .tm-portal-cta-inner {
   position: relative;
   z-index: 2;
   max-width: 720px;
+}
+
+.tm-portal-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(20px, 3.6vw, 44px);
+  align-items: center;
+}
+
+@media (max-width: 920px) {
+  .tm-portal-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tm-portal-schematic {
+  padding: 18px;
+  border-radius: 3px 16px 3px 16px;
+  border: 1px solid var(--border-gold);
+  background: var(--bg-glass-strong);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tm-portal-svg-frame {
+  padding: 10px 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-obsidian);
+}
+
+.tm-alliance-list {
+  display: grid;
+  gap: 8px;
+}
+
+.tm-alliance-row {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-basalt-elevated);
+  transition: border-color 0.28s ease, transform 0.28s var(--ease-expo);
+}
+
+.tm-alliance-row:hover {
+  border-color: var(--border-gold);
+  transform: translateX(4px);
+}
+
+.tm-alliance-row strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tm-alliance-row span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
 }
 
 /* ---------- 4. ABOUT PAGE LAYOUTS ---------- */

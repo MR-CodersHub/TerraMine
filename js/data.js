@@ -15,6 +15,8 @@
       method: 'Satellite Hyperspectral & Shallow RC Drilling',
       mineral: 'Trace Silica Quartz & Oxidized Copper',
       color: '#B7DDE9',
+      image: 'assets/images/strata-overburden.jpg',
+      alt: 'Exposed alluvial surface regolith and pale silica gravel cap strata',
       summary: 'Topmost weathered geological horizon scanned via drone LiDAR and multispectral reflectance before structural topsoil banking for future restoration.'
     },
     {
@@ -26,6 +28,8 @@
       method: 'Precision Terraced Excavation & Bio-Leach Assessment',
       mineral: 'Enriched Bornite, Malachite & Secondary Copper',
       color: '#C86D44',
+      image: 'assets/images/strata-gossan.jpg',
+      alt: 'Oxidized ferruginous rust-amber gossan zone with copper malachite veins',
       summary: 'Supergene enrichment belt created by ancient hydrological percolation, concentrating high-solubility copper and gold complexes near fault fractures.'
     },
     {
@@ -37,6 +41,8 @@
       method: 'Muon Tomography & Automated Jumbo Tunneling',
       mineral: 'Spodumene Lithium Pegmatites & Glacial Quartz',
       color: '#8DA3B5',
+      image: 'assets/images/strata-basalt.jpg',
+      alt: 'Dense hexagonal columnar volcanic basalt shield cut by lithium pegmatite dike',
       summary: 'High-strength crystalline basalt shield acting as both an acoustic barrier and host rock to late-stage lithium-caesium-tantalum pegmatite intrusions.'
     },
     {
@@ -48,6 +54,8 @@
       method: 'Electric Autonomous LHD Fleet & Paste Backfill Stoping',
       mineral: 'High-Grade Native Gold, Chalcopyrite & Cobaltite',
       color: '#E5A93C',
+      image: 'assets/images/strata-sulfide.jpg',
+      alt: 'Deep subterranean silicified porphyry rock face rich with chalcopyrite and pyrite sulfide veins',
       summary: 'TerraMine primary economic orebody formed under extreme hydrothermal pressure, accessed via twin decline shafts and micro-seismic precision blasting.'
     },
     {
@@ -59,6 +67,8 @@
       method: 'Cryogenic Borehole Cooling & Tele-Remote Extraction',
       mineral: 'Pentlandite Nickel, Platinum Group Metals & Bastnäsite',
       color: '#FFD166',
+      image: 'assets/images/strata-ultradeep.jpg',
+      alt: 'Ultra-deep komatiite and peridotite mantle bedrock with pentlandite massive sulfide lenses',
       summary: 'Deep magmatic sulfide corridor surveyed using borehole gravimetry and fiber-optic distributed acoustic sensing for zero-entry autonomous recovery.'
     }
   ];

@@ -405,9 +405,10 @@
           [0, 1.38, 0], [1.08, 0, 0], [0, 0, 1.08],
           [-1.08, 0, 0], [0, 0, -1.08], [0, -1.38, 0]
         ],
-        faces: [
-          [0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 1],
-          [5, 2, 1], [5, 3, 2], [5, 4, 3], [5, 1, 4]
+        edges: [
+          [0, 1], [0, 2], [0, 3], [0, 4],
+          [5, 1], [5, 2], [5, 3], [5, 4],
+          [1, 2], [2, 3], [3, 4], [4, 1]
         ],
         faces: [
           [0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 1],
@@ -427,16 +428,16 @@
           }
           return v;
         })(),
-        faces: (() => {
-          const f = [];
+        edges: (() => {
+          const e = [];
           for (let i = 0; i < 6; i++) {
             const top = 2 + i;
             const topNext = 2 + ((i + 1) % 6);
             const bot = 8 + i;
             const botNext = 8 + ((i + 1) % 6);
-            f.push([0, top, topNext], [1, botNext, bot], [top, bot, botNext, topNext]);
+            e.push([0, top], [1, bot], [top, topNext], [bot, botNext], [top, bot]);
           }
-          return f;
+          return e;
         })(),
         faces: (() => {
           const f = [];
@@ -455,11 +456,28 @@
           [-0.86,-0.86,-0.86],[0.86,-0.86,-0.86],[0.86,0.86,-0.86],[-0.86,0.86,-0.86],
           [-0.86,-0.86,0.86],[0.86,-0.86,0.86],[0.86,0.86,0.86],[-0.86,0.86,0.86]
         ],
-        faces: [
-          [0,1,2,3], [5,4,7,6], [4,0,3,7], [1,5,6,2], [3,2,6,7], [4,5,1,0]
+        edges: [
+          [0, 1], [1, 2], [2, 3], [3, 0],
+          [4, 5], [5, 6], [6, 7], [7, 4],
+          [0, 4], [1, 5], [2, 6], [3, 7]
         ],
         faces: [
           [0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [2, 3, 7, 6], [1, 2, 6, 5], [0, 3, 7, 4]
+        ]
+      },
+      monoclinic: {
+        verts: [
+          [-0.45, 1.32, -0.52], [0.88, 1.12, -0.52], [0.62, 1.12, 0.56], [-0.72, 1.32, 0.56],
+          [-0.88, -1.12, -0.56], [0.45, -1.32, -0.56], [0.72, -1.32, 0.52], [-0.62, -1.12, 0.52]
+        ],
+        edges: [
+          [0, 1], [1, 2], [2, 3], [3, 0],
+          [4, 5], [5, 6], [6, 7], [7, 4],
+          [0, 4], [1, 5], [2, 6], [3, 7],
+          [0, 2], [4, 6]
+        ],
+        faces: [
+          [0, 1, 2, 3], [4, 7, 6, 5], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]
         ]
       }
     };
@@ -524,7 +542,7 @@
       }
 
       const shape = shapes[state.shapeKey] || shapes.octahedron;
-      const scale = Math.min(w, h) * 0.35;
+      const scale = Math.min(w, h) * 0.245;
       const cosY = Math.cos(state.ry);
       const sinY = Math.sin(state.ry);
       const cosX = Math.cos(state.rx);
@@ -538,7 +556,7 @@
       ctx.lineWidth = 1;
       ctx.setLineDash([4, 8]);
       ctx.beginPath();
-      ctx.arc(0, 0, scale * 1.32, 0, Math.PI * 2);
+      ctx.arc(0, 0, scale * 1.24, 0, Math.PI * 2);
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.restore();
@@ -931,6 +949,95 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     8. HOME STRATA INTERACTIVE SEISMIC P-WAVE & BOREHOLE ACOUSTIC CANVAS
+     ------------------------------------------------------------------------ */
+  function initStrataSeismicCanvas(canvas) {
+    if (!canvas) return null;
+    const state = {
+      color: '#E5A93C',
+      velocity: 6420,
+      targetYNorm: 0.62,
+      pulse: 0
+    };
+
+    const controller = attachVisibleLoop(canvas, (ctx, w, h, ts) => {
+      const t = ts * 0.0018;
+      const pal = getPalette();
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle horizon strata elevation contours
+      for (let i = 0; i < 4; i++) {
+        const baseY = h * (0.22 + i * 0.19);
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 18) {
+          const y = baseY + Math.sin(x * 0.012 + t * 0.45 + i * 1.1) * 7;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = i === 2 ? hexToRgba(state.color, 0.52) : pal.grid;
+        ctx.lineWidth = i === 2 ? 1.4 : 0.9;
+        ctx.stroke();
+      }
+
+      // Active P-Wave acoustic harmonic oscillating at horizon velocity
+      const freqScale = Math.max(0.02, state.velocity / 110000);
+      const speed = 1.6 + state.velocity / 2400;
+      const waveY = h * state.targetYNorm;
+      const sweepX = ((t * 95) % (w + 120)) - 60;
+
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += 3) {
+        const dist = Math.abs(x - sweepX);
+        const burst = Math.exp(-Math.pow(dist / 52, 2)) * 24 + 5;
+        const y = waveY + Math.sin(x * freqScale + t * speed) * burst;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = state.color;
+      ctx.lineWidth = 2;
+      ctx.globalAlpha = 0.92;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // Vertical Borehole target shaft + acoustic pinging node
+      const bx = w * 0.82;
+      ctx.strokeStyle = hexToRgba(state.color, 0.5);
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(bx, 0);
+      ctx.lineTo(bx, h);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      state.pulse = (state.pulse + 0.025) % 1;
+      const ringR = 6 + state.pulse * 24;
+      ctx.beginPath();
+      ctx.arc(bx, waveY, ringR, 0, Math.PI * 2);
+      ctx.strokeStyle = hexToRgba(state.color, (1 - state.pulse) * 0.72);
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(bx, waveY, 4.2, 0, Math.PI * 2);
+      ctx.fillStyle = state.color;
+      ctx.fill();
+    });
+
+    return {
+      setLayer: ({ color, velocity, layerIndex }) => {
+        if (color) state.color = color;
+        if (velocity) state.velocity = velocity;
+        if (typeof layerIndex === 'number') {
+          state.targetYNorm = 0.22 + (layerIndex / 4) * 0.56;
+        }
+        state.pulse = 0;
+        if (controller) controller.redraw();
+      }
+    };
+  }
+
   global.TerraMine3D = {
     initSubterraneanHero3D,
     initCrystalPolyhedron3D,
@@ -938,6 +1045,7 @@
     initVoidChasmCanvas,
     initBoreholeLaserCanvas,
     initSeismicScope,
-    initAmbientStrataCanvas
+    initAmbientStrataCanvas,
+    initStrataSeismicCanvas
   };
 })(window);
