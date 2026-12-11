@@ -579,7 +579,6 @@
       set('[data-ins-summary]', min.summary);
       set('[data-ins-uses]', min.uses);
 
-      const insImg = document.querySelector('[data-ins-img]');
       const insZoom = document.querySelector('[data-ins-zoom]');
       const sysHud = document.querySelector('[data-ins-system-hud]');
       const mohsBar = document.querySelector('[data-ins-mohs-bar]');
@@ -598,10 +597,6 @@
       if (mohsBar) {
         const mohsNum = Math.min(10, Math.max(1, parseFloat(min.mohs) || 4));
         mohsBar.style.width = `${Math.round((mohsNum / 10) * 100)}%`;
-      }
-      if (insImg) {
-        insImg.src = min.image;
-        insImg.alt = `${min.name} specimen plate`;
       }
       if (insZoom) {
         insZoom.dataset.zoomSrc = min.image;
@@ -658,14 +653,27 @@
           <div class="tm-mineral-body">
             <div class="tm-mineral-head-row">
               <span class="tm-tag tm-tag--gold">${m.categoryLabel}</span>
-              <span class="tm-mono tm-mineral-mohs">Mohs ${m.mohs}</span>
             </div>
-            <div class="tm-mohs-bar" aria-hidden="true"><div class="tm-mohs-fill" style="width:${mohsPct}%;"></div></div>
-            <h3 class="tm-h3">${m.name}</h3>
-            <p class="tm-body" style="font-size:0.89rem; line-height:1.5;">${m.summary}</p>
-            <div class="tm-mineral-meta-strip tm-mono">
-              <span>${m.density}</span>
-              <span>${m.crystalSystem}</span>
+            <div class="tm-mineral-mohs-wrap">
+              <div class="tm-mineral-mohs-row tm-mono">
+                <span>MOHS HARDNESS</span>
+                <strong>${m.mohs}</strong>
+              </div>
+              <div class="tm-mohs-bar" aria-hidden="true"><div class="tm-mohs-fill" style="width:${mohsPct}%;"></div></div>
+            </div>
+            <div class="tm-mineral-copy">
+              <h3 class="tm-h3">${m.name}</h3>
+              <p class="tm-body">${m.summary}</p>
+            </div>
+            <div class="tm-mineral-spec-ledger tm-mono">
+              <div class="tm-mineral-spec-row">
+                <span class="tm-mineral-spec-key">DENSITY</span>
+                <span class="tm-mineral-spec-val">${m.density}</span>
+              </div>
+              <div class="tm-mineral-spec-row">
+                <span class="tm-mineral-spec-key">CRYSTAL</span>
+                <span class="tm-mineral-spec-val">${m.crystalSystem}</span>
+              </div>
             </div>
             <button type="button" class="tm-btn tm-btn--ghost tm-mineral-inspect-btn" data-inspect-id="${m.id}">
               Inspect 3D Lattice &rarr;
@@ -737,6 +745,135 @@
         }
       });
     });
+
+    // 3D Cylindrical Rare Specimen Vault Carousel
+    const vaultSection = document.getElementById('rare-vault');
+    const cylRing = document.querySelector('[data-vault-ring]');
+    const cylItems = Array.from(document.querySelectorAll('[data-vault-item]'));
+    const vaultDots = Array.from(document.querySelectorAll('[data-vault-dot]'));
+    const vaultPrev = document.querySelector('[data-vault-prev]');
+    const vaultNext = document.querySelector('[data-vault-next]');
+    const vaultReadout = document.querySelector('[data-vault-readout]');
+
+    if (vaultSection && cylRing && cylItems.length) {
+      const total = cylItems.length;
+      const stepDeg = 360 / total;
+      let continuousStep = 0;
+
+      const vIndexEl = document.querySelector('[data-vault-index]');
+      const vFormulaEl = document.querySelector('[data-vault-formula]');
+      const vSystemEl = document.querySelector('[data-vault-system]');
+      const vTitleEl = document.querySelector('[data-vault-title]');
+      const vDescEl = document.querySelector('[data-vault-desc]');
+      const vMohsEl = document.querySelector('[data-vault-mohs]');
+      const vHorizonEl = document.querySelector('[data-vault-horizon]');
+
+      function renderVault(animateReadout = true) {
+        const activeIdx = ((continuousStep % total) + total) % total;
+        const activeCard = cylItems[activeIdx];
+        const accent = activeCard.dataset.accent || '#E8AC3F';
+
+        cylRing.style.setProperty('--cyl-step', String(continuousStep));
+        vaultSection.style.setProperty('--vault-accent', accent);
+
+        cylItems.forEach((item, idx) => {
+          let rel = (idx - activeIdx + total) % total;
+          if (rel > total / 2) rel -= total;
+          const absRel = Math.abs(rel);
+          item.classList.toggle('is-front', idx === activeIdx);
+          item.classList.toggle('is-adjacent', absRel === 1);
+          item.classList.toggle('is-rear', absRel >= 2);
+          item.setAttribute('aria-hidden', absRel >= 2 ? 'true' : 'false');
+        });
+
+        vaultDots.forEach((dot, idx) => {
+          const isCurrent = idx === activeIdx;
+          dot.classList.toggle('is-active', isCurrent);
+          dot.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+        });
+
+        if (vIndexEl) vIndexEl.textContent = `0${activeIdx + 1} / 0${total}`;
+        if (vFormulaEl) vFormulaEl.textContent = activeCard.dataset.formula || '';
+        if (vSystemEl) vSystemEl.textContent = activeCard.dataset.system || '';
+        if (vTitleEl) vTitleEl.textContent = activeCard.dataset.name || '';
+        if (vDescEl) vDescEl.textContent = activeCard.dataset.desc || '';
+        if (vMohsEl) vMohsEl.textContent = activeCard.dataset.mohs || '';
+        if (vHorizonEl) vHorizonEl.textContent = activeCard.dataset.horizon || '';
+
+        if (animateReadout && vaultReadout) {
+          vaultReadout.classList.remove('is-revealing');
+          void vaultReadout.offsetWidth;
+          vaultReadout.classList.add('is-revealing');
+        }
+      }
+
+      const stepToShortest = (targetIdx) => {
+        const currentMod = ((continuousStep % total) + total) % total;
+        let diff = targetIdx - currentMod;
+        if (diff > total / 2) diff -= total;
+        if (diff < -total / 2) diff += total;
+        continuousStep += diff;
+        renderVault(true);
+      };
+
+      if (vaultPrev) {
+        vaultPrev.addEventListener('click', () => {
+          continuousStep -= 1;
+          renderVault(true);
+        });
+      }
+
+      if (vaultNext) {
+        vaultNext.addEventListener('click', () => {
+          continuousStep += 1;
+          renderVault(true);
+        });
+      }
+
+      cylItems.forEach((item, idx) => {
+        item.addEventListener('click', () => {
+          const currentMod = ((continuousStep % total) + total) % total;
+          if (idx !== currentMod) stepToShortest(idx);
+        });
+      });
+
+      vaultDots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => stepToShortest(idx));
+      });
+
+      const sceneEl = document.querySelector('[data-vault-stage]');
+      if (sceneEl) {
+        let dragStartX = 0;
+        let dragging = false;
+        sceneEl.addEventListener('pointerdown', (e) => {
+          dragStartX = e.clientX;
+          dragging = true;
+        });
+        window.addEventListener('pointerup', (e) => {
+          if (!dragging) return;
+          dragging = false;
+          const dx = e.clientX - dragStartX;
+          if (Math.abs(dx) > 42) {
+            continuousStep += dx < 0 ? 1 : -1;
+            renderVault(true);
+          }
+        });
+        vaultSection.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            continuousStep += 1;
+            renderVault(true);
+          } else if (e.key === 'ArrowLeft') {
+            continuousStep -= 1;
+            renderVault(true);
+          }
+        });
+      }
+
+      cylItems.forEach((item, idx) => {
+        item.style.setProperty('--cyl-angle', `${idx * stepDeg}deg`);
+      });
+      renderVault(false);
+    }
   }
 
   /* ------------------------------------------------------------------------
