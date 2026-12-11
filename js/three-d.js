@@ -401,41 +401,59 @@
 
     const shapes = {
       octahedron: {
+        // Bipyramidal Octahedron with Inner Tetrahedral Nucleus & Equatorial Co-ordination Links
         verts: [
           [0, 1.38, 0], [1.08, 0, 0], [0, 0, 1.08],
-          [-1.08, 0, 0], [0, 0, -1.08], [0, -1.38, 0]
+          [-1.08, 0, 0], [0, 0, -1.08], [0, -1.38, 0],
+          [0, 0.52, 0], [0.46, 0, 0], [0, 0, 0.46],
+          [-0.46, 0, 0], [0, 0, -0.46], [0, -0.52, 0]
         ],
         edges: [
           [0, 1], [0, 2], [0, 3], [0, 4],
           [5, 1], [5, 2], [5, 3], [5, 4],
-          [1, 2], [2, 3], [3, 4], [4, 1]
+          [1, 2], [2, 3], [3, 4], [4, 1],
+          [6, 7], [6, 8], [6, 9], [6, 10],
+          [11, 7], [11, 8], [11, 9], [11, 10],
+          [7, 8], [8, 9], [9, 10], [10, 7],
+          [0, 6], [5, 11], [1, 7], [2, 8], [3, 9], [4, 10]
         ],
         faces: [
           [0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 1],
-          [5, 2, 1], [5, 3, 2], [5, 4, 3], [5, 1, 4]
+          [5, 2, 1], [5, 3, 2], [5, 4, 3], [5, 1, 4],
+          [6, 7, 8], [6, 8, 9], [6, 9, 10], [6, 10, 7],
+          [11, 8, 7], [11, 9, 8], [11, 10, 9], [11, 7, 10]
         ]
       },
       hexprism: {
+        // Double-Terminated Quartz Hexagonal Prism with Axial Core Struts & Helical Nucleus
         verts: (() => {
-          const v = [[0, 1.52, 0], [0, -1.52, 0]];
+          const v = [[0, 1.48, 0], [0, -1.48, 0]];
           for (let i = 0; i < 6; i++) {
             const a = (i * Math.PI) / 3;
-            v.push([Math.cos(a) * 0.86, 0.74, Math.sin(a) * 0.86]);
+            v.push([Math.cos(a) * 0.88, 0.72, Math.sin(a) * 0.88]);
           }
           for (let i = 0; i < 6; i++) {
             const a = (i * Math.PI) / 3;
-            v.push([Math.cos(a) * 0.86, -0.74, Math.sin(a) * 0.86]);
+            v.push([Math.cos(a) * 0.88, -0.72, Math.sin(a) * 0.88]);
+          }
+          // Inner rotated trigonal lattice core (indices 14..19)
+          for (let i = 0; i < 6; i++) {
+            const a = (i * Math.PI) / 3 + Math.PI / 6;
+            const y = i % 2 === 0 ? 0.36 : -0.36;
+            v.push([Math.cos(a) * 0.44, y, Math.sin(a) * 0.44]);
           }
           return v;
         })(),
         edges: (() => {
-          const e = [];
+          const e = [[0, 1]];
           for (let i = 0; i < 6; i++) {
             const top = 2 + i;
             const topNext = 2 + ((i + 1) % 6);
             const bot = 8 + i;
             const botNext = 8 + ((i + 1) % 6);
-            e.push([0, top], [1, bot], [top, topNext], [bot, botNext], [top, bot]);
+            const core = 14 + i;
+            const coreNext = 14 + ((i + 1) % 6);
+            e.push([0, top], [1, bot], [top, topNext], [bot, botNext], [top, bot], [core, coreNext], [top, core], [bot, core]);
           }
           return e;
         })(),
@@ -452,32 +470,50 @@
         })()
       },
       cube: {
+        // Complex Face-Centered Cubic (FCC) Native Gold Unit Cell + Nested Octahedral Core
         verts: [
-          [-0.86,-0.86,-0.86],[0.86,-0.86,-0.86],[0.86,0.86,-0.86],[-0.86,0.86,-0.86],
-          [-0.86,-0.86,0.86],[0.86,-0.86,0.86],[0.86,0.86,0.86],[-0.86,0.86,0.86]
-        ],
-        edges: [
-          [0, 1], [1, 2], [2, 3], [3, 0],
-          [4, 5], [5, 6], [6, 7], [7, 4],
-          [0, 4], [1, 5], [2, 6], [3, 7]
-        ],
-        faces: [
-          [0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [2, 3, 7, 6], [1, 2, 6, 5], [0, 3, 7, 4]
-        ]
-      },
-      monoclinic: {
-        verts: [
-          [-0.45, 1.32, -0.52], [0.88, 1.12, -0.52], [0.62, 1.12, 0.56], [-0.72, 1.32, 0.56],
-          [-0.88, -1.12, -0.56], [0.45, -1.32, -0.56], [0.72, -1.32, 0.52], [-0.62, -1.12, 0.52]
+          [-0.90,-0.90,-0.90],[0.90,-0.90,-0.90],[0.90,0.90,-0.90],[-0.90,0.90,-0.90],
+          [-0.90,-0.90,0.90],[0.90,-0.90,0.90],[0.90,0.90,0.90],[-0.90,0.90,0.90],
+          // 6 Face-Center Octahedral Nodes (indices 8..13)
+          [0, 0, -0.90], [0, 0, 0.90], [-0.90, 0, 0], [0.90, 0, 0], [0, -0.90, 0], [0, 0.90, 0]
         ],
         edges: [
           [0, 1], [1, 2], [2, 3], [3, 0],
           [4, 5], [5, 6], [6, 7], [7, 4],
           [0, 4], [1, 5], [2, 6], [3, 7],
-          [0, 2], [4, 6]
+          // Nested Inner Octahedron connecting all 6 FCC Face Centers!
+          [13, 8], [13, 9], [13, 10], [13, 11],
+          [12, 8], [12, 9], [12, 10], [12, 11],
+          [8, 10], [10, 9], [9, 11], [11, 8],
+          // Structural Diagonals
+          [0, 8], [2, 8], [4, 9], [6, 9], [0, 10], [7, 10], [1, 11], [6, 11]
         ],
         faces: [
-          [0, 1, 2, 3], [4, 7, 6, 5], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]
+          [0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [2, 3, 7, 6], [1, 2, 6, 5], [0, 3, 7, 4],
+          // Inner Octahedron Facets
+          [13, 8, 11], [13, 11, 9], [13, 9, 10], [13, 10, 8],
+          [12, 11, 8], [12, 9, 11], [12, 10, 9], [12, 8, 10]
+        ]
+      },
+      monoclinic: {
+        // Skewed Monoclinic Pegmatite Cell with Twin Diagonal Cleavage Planes & Core Axis
+        verts: [
+          [-0.45, 1.32, -0.52], [0.88, 1.12, -0.52], [0.62, 1.12, 0.56], [-0.72, 1.32, 0.56],
+          [-0.88, -1.12, -0.56], [0.45, -1.32, -0.56], [0.72, -1.32, 0.52], [-0.62, -1.12, 0.52],
+          // Twin interior cleavage nodes (indices 8..11)
+          [0.08, 0.62, 0], [-0.08, -0.62, 0], [0.46, 0, 0.36], [-0.46, 0, -0.36]
+        ],
+        edges: [
+          [0, 1], [1, 2], [2, 3], [3, 0],
+          [4, 5], [5, 6], [6, 7], [7, 4],
+          [0, 4], [1, 5], [2, 6], [3, 7],
+          [0, 2], [4, 6],
+          [8, 10], [8, 11], [9, 10], [9, 11], [8, 9], [10, 11],
+          [0, 8], [2, 8], [4, 9], [6, 9]
+        ],
+        faces: [
+          [0, 1, 2, 3], [4, 7, 6, 5], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7],
+          [8, 10, 11], [9, 11, 10]
         ]
       }
     };
@@ -548,17 +584,66 @@
       const cosX = Math.cos(state.rx);
       const sinX = Math.sin(state.rx);
 
-      // Orbital calibration gimbal rings
+      // Dual orbital calibration gimbal & valence harmonic rings
       ctx.save();
       ctx.translate(w * 0.5, h * 0.5);
-      ctx.rotate(ts * 0.00025);
-      ctx.strokeStyle = hexToRgba(state.color, 0.24);
-      ctx.lineWidth = 1;
-      ctx.setLineDash([4, 8]);
+      ctx.save();
+      ctx.rotate(ts * 0.00028);
+      ctx.strokeStyle = hexToRgba(state.color, 0.28);
+      ctx.lineWidth = 1.05;
+      ctx.setLineDash([5, 7]);
       ctx.beginPath();
       ctx.arc(0, 0, scale * 1.24, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.setLineDash([]);
+      ctx.restore();
+
+      ctx.save();
+      ctx.rotate(-ts * 0.00042);
+      ctx.scale(1, 0.44);
+      ctx.strokeStyle = hexToRgba('#9AD7EA', 0.34);
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.arc(0, 0, scale * 1.34, 0, Math.PI * 2);
+      ctx.stroke();
+      // Orbiting valence electron node on ring
+      const orbAng = ts * 0.0016;
+      const ox = Math.cos(orbAng) * scale * 1.34;
+      const oy = Math.sin(orbAng) * scale * 1.34;
+      ctx.beginPath();
+      ctx.arc(ox, oy, 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = state.color;
+      ctx.fill();
+      ctx.restore();
+      ctx.restore();
+
+      // Orthogonal crystallographic Miller axes inside unit cell center
+      const originX = w * 0.5;
+      const originY = h * 0.5;
+      const axes = [
+        [1.18, 0, 0],
+        [0, 1.18, 0],
+        [0, 0, 1.18]
+      ];
+      ctx.save();
+      ctx.lineWidth = 0.85;
+      ctx.strokeStyle = hexToRgba('#9AD7EA', 0.26);
+      ctx.setLineDash([2, 4]);
+      axes.forEach(([ax, ay, az]) => {
+        const x1 = ax * cosY - az * sinY;
+        const z1 = ax * sinY + az * cosY;
+        const y2 = ay * cosX - z1 * sinX;
+        const z2 = ay * sinX + z1 * cosX;
+        const p1 = 3.3 / (3.3 + z2);
+        const mx1 = (-ax) * cosY - (-az) * sinY;
+        const mz1 = (-ax) * sinY + (-az) * cosY;
+        const my2 = (-ay) * cosX - mz1 * sinX;
+        const mz2 = (-ay) * sinX + mz1 * cosX;
+        const p2 = 3.3 / (3.3 + mz2);
+        ctx.beginPath();
+        ctx.moveTo(originX + x1 * scale * p1, originY + y2 * scale * p1);
+        ctx.lineTo(originX + mx1 * scale * p2, originY + my2 * scale * p2);
+        ctx.stroke();
+      });
       ctx.restore();
 
       const transformed = shape.verts.map(([x, y, z]) => {
@@ -633,11 +718,31 @@
         ctx.stroke();
       });
 
-      // Vertex lattice nodes
+      // Central atomic coordination nucleus glow
+      const corePulse = 3.2 + Math.sin(ts * 0.004) * 1.1;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(w * 0.5, h * 0.5, corePulse * 2.1, 0, Math.PI * 2);
+      ctx.fillStyle = hexToRgba(state.color, 0.28);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(w * 0.5, h * 0.5, corePulse, 0, Math.PI * 2);
+      ctx.fillStyle = state.color;
+      ctx.fill();
+      ctx.restore();
+
+      // Vertex lattice nodes with front-depth halos
       ctx.globalAlpha = 1;
       transformed.forEach((p) => {
+        const isFront = p.z3 < 0;
+        if (isFront) {
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, 6.2, 0, Math.PI * 2);
+          ctx.fillStyle = hexToRgba(state.color, 0.25);
+          ctx.fill();
+        }
         ctx.beginPath();
-        ctx.arc(p.sx, p.sy, p.z3 < 0 ? 3.8 : 2.1, 0, Math.PI * 2);
+        ctx.arc(p.sx, p.sy, isFront ? 3.5 : 2.0, 0, Math.PI * 2);
         ctx.fillStyle = isLightMode() ? '#0B1016' : '#F3F6FA';
         ctx.fill();
       });
@@ -1341,6 +1446,456 @@
     };
   }
 
+  /* ------------------------------------------------------------------------
+     11. MINERALS HERO 3D TRANSPARENT CRYSTAL SPHERE WITH 6 ORBITING STONES
+     ------------------------------------------------------------------------ */
+  function initMineralOrbitSphere3D(canvas, options = {}) {
+    if (!canvas) return null;
+
+    const STONES = [
+      {
+        src: 'assets/images/yellow.png',
+        name: 'Auric Heliodor Quartz',
+        formula: 'Au // HYDROTHERMAL MATRIX',
+        accent: '#FFD470',
+        tiltX: 0.28,
+        tiltZ: -0.32,
+        speed: 0.56,
+        phase: 0.2
+      },
+      {
+        src: 'assets/images/purple.png',
+        name: 'Royal Fluorite Amethyst',
+        formula: 'CaF₂ · SiO₂ // CRYSTAL GEODE',
+        accent: '#C084FC',
+        tiltX: 0.28,
+        tiltZ: -0.32,
+        speed: 0.56,
+        phase: 0.2 + Math.PI
+      },
+      {
+        src: 'assets/images/red.png',
+        name: 'Crystalline Cuprite Vein',
+        formula: 'Cu₂O // OXIDE RUBY ORE',
+        accent: '#F87171',
+        tiltX: 1.04,
+        tiltZ: 0.58,
+        speed: 0.48,
+        phase: 1.15
+      },
+      {
+        src: 'assets/images/green.png',
+        name: 'Emerald Beryl Pegmatite',
+        formula: 'Be₃Al₂(SiO₃)₆ // HEXAGONAL',
+        accent: '#4ADE80',
+        tiltX: 1.04,
+        tiltZ: 0.58,
+        speed: 0.48,
+        phase: 1.15 + Math.PI
+      },
+      {
+        src: 'assets/images/orange.png',
+        name: 'Spessartite Amber Garnet',
+        formula: 'Mn₃Al₂(SiO₄)₃ // MAGMATIC',
+        accent: '#FB923C',
+        tiltX: -0.94,
+        tiltZ: 0.72,
+        speed: 0.52,
+        phase: 2.3
+      },
+      {
+        src: 'assets/images/blue.png',
+        name: 'Deep Cobalt Azurite',
+        formula: 'Cu₃(CO₃)₂(OH)₂ // MONOCLINIC',
+        accent: '#60A5FA',
+        tiltX: -0.94,
+        tiltZ: 0.72,
+        speed: 0.52,
+        phase: 2.3 + Math.PI
+      }
+    ];
+
+    const loadedImgs = STONES.map((st) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = st.src;
+      return img;
+    });
+
+    const state = {
+      rotY: 0.35,
+      rotX: 0.26,
+      vx: 0,
+      vy: 0,
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      hoverX: -9999,
+      hoverY: -9999,
+      focusedIdx: 0,
+      manualUntil: 0,
+      lastReportedIdx: -1
+    };
+
+    const orbitPlanes = [
+      { tiltX: 0.28, tiltZ: -0.32, accent: '#E8AC3F' },
+      { tiltX: 1.04, tiltZ: 0.58, accent: '#9AD7EA' },
+      { tiltX: -0.94, tiltZ: 0.72, accent: '#CF7248' }
+    ];
+
+    function rotateVec(x, y, z, rx, ry) {
+      // Yaw around Y
+      const cy = Math.cos(ry);
+      const sy = Math.sin(ry);
+      const x1 = x * cy + z * sy;
+      const z1 = -x * sy + z * cy;
+      // Pitch around X
+      const cx = Math.cos(rx);
+      const sx = Math.sin(rx);
+      const y2 = y * cx - z1 * sx;
+      const z2 = y * sx + z1 * cx;
+      return { x: x1, y: y2, z: z2 };
+    }
+
+    function orbitPoint(tiltX, tiltZ, angle) {
+      const lx = Math.cos(angle);
+      const lz = Math.sin(angle);
+      // Tilt around X then Z
+      const y1 = -lz * Math.sin(tiltX);
+      const z1 = lz * Math.cos(tiltX);
+      const x2 = lx * Math.cos(tiltZ) - y1 * Math.sin(tiltZ);
+      const y2 = lx * Math.sin(tiltZ) + y1 * Math.cos(tiltZ);
+      return rotateVec(x2, y2, z1, state.rotX, state.rotY);
+    }
+
+    let cachedHits = [];
+
+    canvas.style.cursor = 'grab';
+    canvas.addEventListener('pointerdown', (e) => {
+      state.dragging = true;
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+      canvas.style.cursor = 'grabbing';
+      canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      state.hoverX = e.clientX - rect.left;
+      state.hoverY = e.clientY - rect.top;
+      if (!state.dragging) return;
+      const dx = e.clientX - state.lastX;
+      const dy = e.clientY - state.lastY;
+      state.vx = dx * 0.011;
+      state.vy = dy * 0.008;
+      state.rotY += state.vx;
+      state.rotX = Math.max(-0.9, Math.min(0.9, state.rotX + state.vy));
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      state.dragging = false;
+      canvas.style.cursor = 'grab';
+      const rect = canvas.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      for (const hit of cachedHits) {
+        if (Math.hypot(px - hit.sx, py - hit.sy) <= hit.r + 12) {
+          state.focusedIdx = hit.idx;
+          state.manualUntil = performance.now() + 6500;
+          if (typeof options.onFocusChange === 'function') {
+            options.onFocusChange(STONES[hit.idx], hit.idx);
+          }
+          break;
+        }
+      }
+    });
+
+    canvas.addEventListener('pointerleave', () => {
+      state.hoverX = -9999;
+      state.hoverY = -9999;
+      state.dragging = false;
+      canvas.style.cursor = 'grab';
+    });
+
+    function drawSphereGrid(ctx, cx, cy, R, frontPass) {
+      ctx.lineWidth = frontPass ? 1.05 : 0.75;
+      // Longitude rings
+      for (let i = 0; i < 6; i++) {
+        const lon = (i * Math.PI) / 6;
+        let drawing = false;
+        ctx.beginPath();
+        for (let s = 0; s <= 48; s++) {
+          const lat = (s / 48) * Math.PI * 2;
+          const vx = Math.cos(lat) * Math.sin(lon);
+          const vy = Math.sin(lat);
+          const vz = Math.cos(lat) * Math.cos(lon);
+          const p = rotateVec(vx, vy, vz, state.rotX, state.rotY);
+          const isFront = p.z >= 0;
+          if (isFront === frontPass) {
+            const sx = cx + p.x * R;
+            const sy = cy - p.y * R;
+            if (!drawing) { ctx.moveTo(sx, sy); drawing = true; }
+            else ctx.lineTo(sx, sy);
+          } else {
+            drawing = false;
+          }
+        }
+        ctx.strokeStyle = frontPass ? 'rgba(154, 215, 234, 0.24)' : 'rgba(154, 215, 234, 0.08)';
+        ctx.stroke();
+      }
+
+      // Latitude parallels
+      [-0.56, 0, 0.56].forEach((lat, idx) => {
+        const cr = Math.cos(lat);
+        const py = Math.sin(lat);
+        let drawing = false;
+        ctx.beginPath();
+        for (let s = 0; s <= 56; s++) {
+          const lon = (s / 56) * Math.PI * 2;
+          const p = rotateVec(cr * Math.sin(lon), py, cr * Math.cos(lon), state.rotX, state.rotY);
+          if ((p.z >= 0) === frontPass) {
+            const sx = cx + p.x * R;
+            const sy = cy - p.y * R;
+            if (!drawing) { ctx.moveTo(sx, sy); drawing = true; }
+            else ctx.lineTo(sx, sy);
+          } else {
+            drawing = false;
+          }
+        }
+        if (idx === 1) {
+          ctx.strokeStyle = frontPass ? 'rgba(232, 172, 63, 0.36)' : 'rgba(232, 172, 63, 0.11)';
+        } else {
+          ctx.strokeStyle = frontPass ? 'rgba(255, 255, 255, 0.17)' : 'rgba(255, 255, 255, 0.06)';
+        }
+        ctx.stroke();
+      });
+    }
+
+    function drawOrbitRings(ctx, cx, cy, orbitR, frontPass) {
+      orbitPlanes.forEach((pl) => {
+        let drawing = false;
+        ctx.beginPath();
+        ctx.setLineDash(frontPass ? [6, 5] : [3, 6]);
+        for (let s = 0; s <= 72; s++) {
+          const a = (s / 72) * Math.PI * 2;
+          const p = orbitPoint(pl.tiltX, pl.tiltZ, a);
+          if ((p.z >= 0) === frontPass) {
+            const persp = 1 + p.z * 0.12;
+            const sx = cx + p.x * orbitR * persp;
+            const sy = cy - p.y * orbitR * persp;
+            if (!drawing) { ctx.moveTo(sx, sy); drawing = true; }
+            else ctx.lineTo(sx, sy);
+          } else {
+            drawing = false;
+          }
+        }
+        ctx.lineWidth = frontPass ? 1.15 : 0.75;
+        ctx.strokeStyle = hexToRgba(pl.accent, frontPass ? 0.42 : 0.14);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      });
+    }
+
+    const controller = attachVisibleLoop(canvas, (ctx, w, h, ts) => {
+      const t = ts * 0.001;
+      ctx.clearRect(0, 0, w, h);
+
+      if (!state.dragging && !prefersReducedMotion()) {
+        if (Math.abs(state.vx) > 0.0006 || Math.abs(state.vy) > 0.0006) {
+          state.rotY += state.vx;
+          state.rotX = Math.max(-0.9, Math.min(0.9, state.rotX + state.vy));
+          state.vx *= 0.92;
+          state.vy *= 0.92;
+        } else {
+          state.rotY += 0.0038;
+        }
+      }
+
+      const minDim = Math.min(w, h);
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const R = minDim * 0.285;
+      const orbitR = R * 1.34;
+      const stoneBaseSize = minDim * 0.122; // Compact, jewel-scaled stone size
+
+      const activeStone = STONES[state.focusedIdx] || STONES[0];
+
+      // 1. Subtle Ambient Sphere Glow Backdrop
+      const outerHalo = ctx.createRadialGradient(cx, cy, R * 0.15, cx, cy, orbitR * 1.15);
+      outerHalo.addColorStop(0, hexToRgba(activeStone.accent, 0.14));
+      outerHalo.addColorStop(0.55, 'rgba(154, 215, 234, 0.05)');
+      outerHalo.addColorStop(1, 'transparent');
+      ctx.fillStyle = outerHalo;
+      ctx.beginPath();
+      ctx.arc(cx, cy, orbitR * 1.15, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Compute 3D projected positions for all 6 stones
+      const motionMul = prefersReducedMotion() ? 0 : 1;
+      const projected = STONES.map((st, idx) => {
+        const ang = st.phase + t * st.speed * motionMul;
+        const v = orbitPoint(st.tiltX, st.tiltZ, ang);
+        const persp = 1 + v.z * 0.14;
+        const sx = cx + v.x * orbitR * persp;
+        const sy = cy - v.y * orbitR * persp;
+        const scale = 0.76 + (v.z + 1) * 0.22; // 0.76 behind -> 1.20 foreground
+        const size = stoneBaseSize * scale;
+        return { st, idx, sx, sy, z: v.z, size, img: loadedImgs[idx], rot: t * (idx % 2 === 0 ? 0.35 : -0.3) * motionMul };
+      });
+
+      // Track closest foreground stone if user isn't pinning manually
+      if (ts > state.manualUntil) {
+        let frontBest = 0;
+        let maxZ = -2;
+        projected.forEach((p) => {
+          if (p.z > maxZ) { maxZ = p.z; frontBest = p.idx; }
+        });
+        state.focusedIdx = frontBest;
+      }
+
+      if (state.focusedIdx !== state.lastReportedIdx) {
+        state.lastReportedIdx = state.focusedIdx;
+        if (typeof options.onFocusChange === 'function') {
+          options.onFocusChange(STONES[state.focusedIdx], state.focusedIdx);
+        }
+      }
+
+      // 2. Back hemisphere grid & back orbital paths
+      drawOrbitRings(ctx, cx, cy, orbitR, false);
+      drawSphereGrid(ctx, cx, cy, R, false);
+
+      const drawStone = (item, frontPass) => {
+        const isFocused = item.idx === state.focusedIdx;
+        const isHovered = Math.hypot(state.hoverX - item.sx, state.hoverY - item.sy) <= item.size * 0.65;
+        const depthAlpha = frontPass ? 0.98 : Math.max(0.48, 0.74 + item.z * 0.24);
+
+        ctx.save();
+        ctx.globalAlpha = depthAlpha;
+
+        // Soft laser tether from nucleus to focused or front stones
+        if (isFocused || isHovered) {
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(item.sx, item.sy);
+          ctx.strokeStyle = hexToRgba(item.st.accent, frontPass ? 0.42 : 0.18);
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        }
+
+        // Glow aura behind stone
+        const glowR = item.size * (isFocused || isHovered ? 0.95 : 0.72);
+        const stGlow = ctx.createRadialGradient(item.sx, item.sy, 1, item.sx, item.sy, glowR);
+        stGlow.addColorStop(0, hexToRgba(item.st.accent, frontPass ? 0.44 : 0.2));
+        stGlow.addColorStop(1, 'transparent');
+        ctx.fillStyle = stGlow;
+        ctx.beginPath();
+        ctx.arc(item.sx, item.sy, glowR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Focus target reticle around active stone
+        if (isFocused || isHovered) {
+          ctx.beginPath();
+          ctx.arc(item.sx, item.sy, item.size * 0.64, 0, Math.PI * 2);
+          ctx.strokeStyle = hexToRgba(item.st.accent, 0.72);
+          ctx.lineWidth = 1.15;
+          ctx.stroke();
+        }
+
+        // Crisp Stone Sprite
+        if (item.img && item.img.complete && item.img.naturalWidth > 0) {
+          ctx.translate(item.sx, item.sy);
+          ctx.rotate(Math.sin(item.rot) * 0.14);
+          ctx.drawImage(item.img, -item.size * 0.5, -item.size * 0.5, item.size, item.size);
+        } else {
+          ctx.beginPath();
+          ctx.arc(item.sx, item.sy, item.size * 0.34, 0, Math.PI * 2);
+          ctx.fillStyle = item.st.accent;
+          ctx.fill();
+        }
+        ctx.restore();
+      };
+
+      // 3. Draw Back Stones (z < 0, behind transparent sphere)
+      const backStones = projected.filter((p) => p.z < 0).sort((a, b) => a.z - b.z);
+      backStones.forEach((item) => drawStone(item, false));
+
+      // 4. Transparent 3D Glass Sphere Surface (back stones shine cleanly through!)
+      ctx.save();
+      const glassGrad = ctx.createRadialGradient(cx - R * 0.28, cy - R * 0.3, R * 0.08, cx, cy, R);
+      glassGrad.addColorStop(0, 'rgba(255, 255, 255, 0.08)');
+      glassGrad.addColorStop(0.55, 'rgba(154, 215, 234, 0.03)');
+      glassGrad.addColorStop(0.86, 'rgba(154, 215, 234, 0.11)');
+      glassGrad.addColorStop(1, 'rgba(232, 172, 63, 0.24)');
+      ctx.fillStyle = glassGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Subtle crystalline diamond core inside sphere center
+      const corePulse = 1 + Math.sin(t * 2.2) * 0.1;
+      const coreR = R * 0.14 * corePulse;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - coreR);
+      ctx.lineTo(cx + coreR * 0.72, cy);
+      ctx.lineTo(cx, cy + coreR);
+      ctx.lineTo(cx - coreR * 0.72, cy);
+      ctx.closePath();
+      ctx.fillStyle = hexToRgba(activeStone.accent, 0.25);
+      ctx.fill();
+      ctx.strokeStyle = hexToRgba(activeStone.accent, 0.85);
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
+
+      // Upper-left glass specular crescent
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * 0.88, Math.PI * 1.12, Math.PI * 1.44);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      // Outer glass rim
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(154, 215, 234, 0.56)';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+
+      // 5. Front hemisphere sphere wireframe & front orbital tracks
+      drawSphereGrid(ctx, cx, cy, R, true);
+      drawOrbitRings(ctx, cx, cy, orbitR, true);
+
+      // 6. Draw Front Stones (z >= 0, passing across the foreground of the sphere)
+      const frontStones = projected.filter((p) => p.z >= 0).sort((a, b) => a.z - b.z);
+      frontStones.forEach((item) => drawStone(item, true));
+
+      cachedHits = [...frontStones, ...backStones].map((p) => ({
+        idx: p.idx,
+        sx: p.sx,
+        sy: p.sy,
+        r: p.size * 0.52
+      }));
+    });
+
+    return {
+      stones: STONES,
+      focusStone: (idx) => {
+        if (idx >= 0 && idx < STONES.length) {
+          state.focusedIdx = idx;
+          state.manualUntil = performance.now() + 7000;
+          state.rotY += 0.45;
+          if (typeof options.onFocusChange === 'function') {
+            options.onFocusChange(STONES[idx], idx);
+          }
+          if (controller) controller.redraw();
+        }
+      }
+    };
+  }
+
   global.TerraMine3D = {
     initSubterraneanHero3D,
     initCrystalPolyhedron3D,
@@ -1351,6 +1906,7 @@
     initAmbientStrataCanvas,
     initStrataSeismicCanvas,
     initLoaderSparksCanvas,
-    initCrustGlobe3D
+    initCrustGlobe3D,
+    initMineralOrbitSphere3D
   };
 })(window);

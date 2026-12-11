@@ -516,6 +516,36 @@
      3. MINERALS PAGE (FILTERS, SEARCH & 3D CRYSTAL INSPECTOR)
      ------------------------------------------------------------------------ */
   function initMineralsPage() {
+    // Minerals Hero: 3D Transparent Sphere with 6 Orbiting Mineral PNG Stones
+    const orbitCanvas = document.querySelector('[data-mineral-orbit-sphere]');
+    const orbitNameEl = document.querySelector('[data-orbit-name]');
+    const orbitFormulaEl = document.querySelector('[data-orbit-formula]');
+    const orbitSwatches = Array.from(document.querySelectorAll('[data-orbit-swatch]'));
+    if (orbitCanvas && global.TerraMine3D && global.TerraMine3D.initMineralOrbitSphere3D) {
+      const orbitCtrl = global.TerraMine3D.initMineralOrbitSphere3D(orbitCanvas, {
+        onFocusChange: (stone, idx) => {
+          if (orbitNameEl && stone) orbitNameEl.textContent = stone.name;
+          if (orbitFormulaEl && stone) {
+            orbitFormulaEl.textContent = stone.formula;
+            orbitFormulaEl.style.color = stone.accent;
+          }
+          orbitSwatches.forEach((sw, si) => {
+            const active = si === idx;
+            sw.classList.toggle('is-active', active);
+            sw.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+        }
+      });
+      if (orbitCtrl) {
+        orbitSwatches.forEach((sw) => {
+          sw.addEventListener('click', () => {
+            const idx = parseInt(sw.dataset.orbitSwatch, 10);
+            if (!Number.isNaN(idx)) orbitCtrl.focusStone(idx);
+          });
+        });
+      }
+    }
+
     const minerals = Data.MINERALS_CATALOG || [];
     const grid = document.querySelector('[data-minerals-grid]');
     if (!grid || !minerals.length) return;
@@ -551,6 +581,24 @@
 
       const insImg = document.querySelector('[data-ins-img]');
       const insZoom = document.querySelector('[data-ins-zoom]');
+      const sysHud = document.querySelector('[data-ins-system-hud]');
+      const mohsBar = document.querySelector('[data-ins-mohs-bar]');
+      const canvasBox = document.querySelector('.tm-crystal-canvas-box');
+      if (canvasBox && min.accent) {
+        canvasBox.style.setProperty('--ore-accent', min.accent);
+      }
+      document.querySelectorAll('[data-lattice-pick]').forEach((btn) => {
+        const active = btn.dataset.latticePick === min.id;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      if (sysHud && min.crystalSystem) {
+        sysHud.textContent = `${min.crystalSystem.toUpperCase()} // 3D`;
+      }
+      if (mohsBar) {
+        const mohsNum = Math.min(10, Math.max(1, parseFloat(min.mohs) || 4));
+        mohsBar.style.width = `${Math.round((mohsNum / 10) * 100)}%`;
+      }
       if (insImg) {
         insImg.src = min.image;
         insImg.alt = `${min.name} specimen plate`;
@@ -565,6 +613,7 @@
     }
 
     function renderGrid() {
+      const countEl = document.querySelector('[data-min-count]');
       let filtered = minerals.filter((m) => {
         const catOk = activeCat === 'all' || m.category === activeCat;
         const q = searchTerm.trim().toLowerCase();
@@ -581,6 +630,8 @@
         filtered = [...filtered].sort((a, b) => parseFloat(b.density) - parseFloat(a.density));
       }
 
+      if (countEl) countEl.textContent = String(filtered.length);
+
       if (!filtered.length) {
         grid.innerHTML = `
           <div class="tm-card" style="grid-column:1/-1; padding:42px; text-align:center;">
@@ -590,11 +641,11 @@
         return;
       }
 
-      grid.innerHTML = filtered.map((m) => {
+      grid.innerHTML = filtered.map((m, idx) => {
         const mohsNum = Math.min(10, Math.max(1, parseFloat(m.mohs) || 4));
         const mohsPct = Math.round((mohsNum / 10) * 100);
         return `
-        <article class="tm-card tm-mineral-card tm-strata-plate" data-tilt-card>
+        <article class="tm-card tm-mineral-card tm-strata-plate" style="--ore-accent:${m.accent}; --stagger:${idx * 45}ms;" data-tilt-card>
           <span class="tm-strata-seam" aria-hidden="true"></span>
           <div class="tm-mineral-thumb">
             <img src="${m.image}" alt="${m.name} mineral specimen" loading="lazy" />
@@ -605,14 +656,18 @@
             </button>
           </div>
           <div class="tm-mineral-body">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div class="tm-mineral-head-row">
               <span class="tm-tag tm-tag--gold">${m.categoryLabel}</span>
-              <span class="tm-mono" style="font-size:0.78rem; color:var(--text-muted);">Mohs ${m.mohs}</span>
+              <span class="tm-mono tm-mineral-mohs">Mohs ${m.mohs}</span>
             </div>
             <div class="tm-mohs-bar" aria-hidden="true"><div class="tm-mohs-fill" style="width:${mohsPct}%;"></div></div>
-            <h3 class="tm-h3" style="margin-top:4px;">${m.name}</h3>
-            <p class="tm-body" style="font-size:0.92rem;">${m.summary}</p>
-            <button type="button" class="tm-btn tm-btn--ghost" style="margin-top:auto;" data-inspect-id="${m.id}">
+            <h3 class="tm-h3">${m.name}</h3>
+            <p class="tm-body" style="font-size:0.89rem; line-height:1.5;">${m.summary}</p>
+            <div class="tm-mineral-meta-strip tm-mono">
+              <span>${m.density}</span>
+              <span>${m.crystalSystem}</span>
+            </div>
+            <button type="button" class="tm-btn tm-btn--ghost tm-mineral-inspect-btn" data-inspect-id="${m.id}">
               Inspect 3D Lattice &rarr;
             </button>
           </div>
@@ -659,6 +714,14 @@
         renderGrid();
       });
     }
+
+    // Quick lattice specimen pills inside 3D Analyzer
+    document.querySelectorAll('[data-lattice-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = minerals.find((m) => m.id === btn.dataset.latticePick);
+        if (target) inspectMineral(target, true);
+      });
+    });
 
     // Crystal 3D controls
     document.querySelectorAll('[data-crystal-ctrl]').forEach((btn) => {
