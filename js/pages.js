@@ -434,7 +434,7 @@
 
     const milestones = Data.ABOUT_MILESTONES || [];
     const btnGroup = document.querySelector('[data-timeline-buttons]');
-    const stage = document.querySelector('.tm-timeline-stage');
+    const stage = document.querySelector('.tm-chronicle-exhibit') || document.querySelector('.tm-timeline-stage');
     if (btnGroup && milestones.length) {
       let activeIdx = milestones.length - 1;
       const progressBar = document.querySelector('[data-chronicle-progress]');
@@ -462,6 +462,13 @@
         if (mv) mv.textContent = m.metric;
         if (ml) ml.textContent = m.metricLabel;
         if (img && m.img) {
+          if (animate) {
+            img.style.opacity = '0.42';
+            const finishFade = () => { img.style.opacity = '1'; };
+            img.addEventListener('load', finishFade, { once: true });
+            img.addEventListener('error', finishFade, { once: true });
+            setTimeout(finishFade, 350);
+          }
           img.src = m.img;
           img.alt = m.title;
         }
@@ -485,7 +492,6 @@
 
       btnGroup.innerHTML = milestones.map((m, i) => `
         <button type="button" role="tab" aria-selected="${i === activeIdx ? 'true' : 'false'}" class="tm-chronicle-node ${i === activeIdx ? 'is-active' : ''}" data-ms-btn="${m.year}">
-          <span class="tm-chronicle-dot" aria-hidden="true"></span>
           <strong>${m.year}</strong>
           <small>${m.short || ''}</small>
         </button>
@@ -504,27 +510,6 @@
       if (nextBtn) nextBtn.addEventListener('click', () => renderMilestone(activeIdx + 1, true));
     }
 
-    // Leadership role filter + visible steward counter
-    const teamFilters = document.querySelectorAll('[data-team-filter]');
-    const teamCards = document.querySelectorAll('[data-team-role]');
-    const teamCount = document.querySelector('[data-team-count]');
-    teamFilters.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        teamFilters.forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        const role = btn.dataset.teamFilter;
-        let visible = 0;
-        teamCards.forEach((card) => {
-          const match = role === 'all' || card.dataset.teamRole === role;
-          card.style.display = match ? '' : 'none';
-          if (match) {
-            visible += 1;
-            triggerSwitch(card);
-          }
-        });
-        if (teamCount) teamCount.textContent = String(visible);
-      });
-    });
   }
 
   /* ------------------------------------------------------------------------
