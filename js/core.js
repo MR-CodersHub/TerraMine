@@ -139,6 +139,26 @@
   function initPageTransitions() {
     const curtain = document.querySelector('.tm-page-curtain');
     if (!curtain) return;
+    const targetLabelEl = curtain.querySelector('[data-curtain-target]');
+    const fxCanvas = curtain.querySelector('[data-curtain-fx]');
+    const reduced = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sparkCtrl =
+      fxCanvas && global.TerraMine3D && global.TerraMine3D.initLoaderSparksCanvas
+        ? global.TerraMine3D.initLoaderSparksCanvas(fxCanvas)
+        : null;
+
+    const ROUTE_NAMES = {
+      'index.html': 'Home',
+      'about.html': 'About',
+      'minerals.html': 'Minerals',
+      'exploration.html': 'Exploration',
+      'operations.html': 'Operations',
+      'equipment.html': 'Equipment',
+      'safety.html': 'Safety',
+      'contact.html': 'Contact Us',
+      'maintenance.html': 'Maintenance',
+      '404.html': '404'
+    };
 
     document.querySelectorAll('a[href]').forEach((anchor) => {
       const href = anchor.getAttribute('href');
@@ -148,15 +168,27 @@
       anchor.addEventListener('click', (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
+        if (targetLabelEl) {
+          const cleanFile = href.split('#')[0].split('?')[0].split('/').pop() || 'index.html';
+          targetLabelEl.textContent = ROUTE_NAMES[cleanFile] || cleanFile.replace('.html', '');
+        }
+        curtain.classList.remove('is-active');
+        void curtain.offsetWidth;
         curtain.classList.add('is-active');
+        if (sparkCtrl && !reduced) {
+          sparkCtrl.setActive(true);
+          sparkCtrl.burst(34);
+          setTimeout(() => sparkCtrl.burst(24), 380);
+        }
         setTimeout(() => {
           global.location.href = href;
-        }, 240);
+        }, reduced ? 40 : 880);
       });
     });
 
     global.addEventListener('pageshow', () => {
       curtain.classList.remove('is-active');
+      if (sparkCtrl) sparkCtrl.setActive(false);
     });
   }
 

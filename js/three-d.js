@@ -1038,6 +1038,166 @@
     };
   }
 
+  /* ------------------------------------------------------------------------
+     9. PAGE TRANSITION PICKAXE IMPACT SPARKS & CRYSTAL DUST PHYSICS CANVAS
+     ------------------------------------------------------------------------ */
+  function initLoaderSparksCanvas(canvas) {
+    if (!canvas) return null;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+
+    let width = 1;
+    let height = 1;
+    let dpr = Math.min(global.devicePixelRatio || 1, 2);
+    let active = false;
+    let rafId = null;
+    let frameTick = 0;
+    const sparks = [];
+    const motes = Array.from({ length: 24 }, () => ({
+      x: 0.52 + Math.random() * 0.44,
+      y: 0.16 + Math.random() * 0.68,
+      r: Math.random() * 1.8 + 0.6,
+      phase: Math.random() * Math.PI * 2,
+      kind: Math.random() > 0.4 ? 'gold' : 'quartz'
+    }));
+    const rings = [];
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      width = Math.max(rect.width, 320);
+      height = Math.max(rect.height, 180);
+      dpr = Math.min(global.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function spawnBurst(count = 26) {
+      resize();
+      const ox = width * 0.705;
+      const oy = height * 0.585;
+      rings.push({ x: ox, y: oy, r: 4, alpha: 0.95 });
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.random() * Math.PI * 1.55) - Math.PI * 0.95;
+        const speed = 2.6 + Math.random() * 7.2;
+        sparks.push({
+          x: ox,
+          y: oy,
+          px: ox,
+          py: oy,
+          vx: Math.cos(ang) * speed - Math.random() * 1.5,
+          vy: Math.sin(ang) * speed - Math.random() * 1.8,
+          life: 1,
+          decay: 0.022 + Math.random() * 0.025,
+          size: 1.2 + Math.random() * 2.0,
+          hot: Math.random() > 0.35
+        });
+      }
+    }
+
+    function renderFrame(ts) {
+      if (!active) {
+        rafId = null;
+        return;
+      }
+      frameTick++;
+      if (frameTick % 7 === 0 && sparks.length < 48) {
+        spawnBurst(8);
+      }
+
+      ctx.clearRect(0, 0, width, height);
+      const t = ts * 0.002;
+      const ox = width * 0.705;
+      const oy = height * 0.585;
+
+      // Ambient crystal shimmer motes along rock vein
+      motes.forEach((m) => {
+        const glow = 0.25 + 0.55 * Math.pow(Math.max(0, Math.sin(t * 2.2 + m.phase)), 2);
+        ctx.beginPath();
+        ctx.arc(m.x * width, m.y * height, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = m.kind === 'gold'
+          ? `rgba(255, 212, 112, ${glow})`
+          : `rgba(154, 215, 234, ${glow})`;
+        ctx.fill();
+      });
+
+      // Expanding seismic strike shockwaves
+      for (let i = rings.length - 1; i >= 0; i--) {
+        const rg = rings[i];
+        rg.r += 2.6;
+        rg.alpha *= 0.91;
+        if (rg.alpha < 0.04) {
+          rings.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 212, 112, ${rg.alpha})`;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+
+      // Gravity-arc hot metal & ore sparks
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.px = s.x;
+        s.py = s.y;
+        s.vx *= 0.97;
+        s.vy += 0.24;
+        s.x += s.vx;
+        s.y += s.vy;
+        s.life -= s.decay;
+        if (s.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.moveTo(s.px, s.py);
+        ctx.lineTo(s.x, s.y);
+        ctx.strokeStyle = s.hot
+          ? `rgba(255, 244, 200, ${s.life})`
+          : `rgba(232, 172, 63, ${s.life})`;
+        ctx.lineWidth = s.size;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      }
+
+      // Core hot spark point flare
+      const flareGrad = ctx.createRadialGradient(ox, oy, 1, ox, oy, 26);
+      flareGrad.addColorStop(0, 'rgba(255, 250, 224, 0.88)');
+      flareGrad.addColorStop(0.45, 'rgba(232, 172, 63, 0.42)');
+      flareGrad.addColorStop(1, 'transparent');
+      ctx.fillStyle = flareGrad;
+      ctx.beginPath();
+      ctx.arc(ox, oy, 26, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (!prefersReducedMotion()) {
+        rafId = requestAnimationFrame(renderFrame);
+      }
+    }
+
+    return {
+      burst: (count) => spawnBurst(count),
+      setActive: (nextState) => {
+        active = Boolean(nextState);
+        if (active) {
+          resize();
+          if (!rafId && !prefersReducedMotion()) {
+            rafId = requestAnimationFrame(renderFrame);
+          }
+        } else {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          sparks.length = 0;
+          rings.length = 0;
+        }
+      }
+    };
+  }
+
   global.TerraMine3D = {
     initSubterraneanHero3D,
     initCrystalPolyhedron3D,
@@ -1046,6 +1206,7 @@
     initBoreholeLaserCanvas,
     initSeismicScope,
     initAmbientStrataCanvas,
-    initStrataSeismicCanvas
+    initStrataSeismicCanvas,
+    initLoaderSparksCanvas
   };
 })(window);
