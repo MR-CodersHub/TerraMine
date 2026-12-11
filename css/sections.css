@@ -5031,17 +5031,18 @@ body[data-page="minerals"] .tm-header:not(.is-scrolled) {
 }
 
 .tm-cyl-item.is-adjacent {
-  opacity: 0.72;
-  filter: saturate(0.84) brightness(0.78);
+  opacity: 0.42;
+  filter: blur(3.5px) brightness(0.52) saturate(0.72);
 }
 
 .tm-cyl-item.is-adjacent:hover {
-  opacity: 0.94;
+  opacity: 0.72;
+  filter: blur(1.2px) brightness(0.76) saturate(0.88);
 }
 
 .tm-cyl-item.is-rear {
-  opacity: 0.18;
-  filter: brightness(0.45) blur(0.6px);
+  opacity: 0.12;
+  filter: blur(5.5px) brightness(0.32) saturate(0.6);
   pointer-events: none;
 }
 
@@ -5120,6 +5121,7 @@ body[data-page="minerals"] .tm-header:not(.is-scrolled) {
 
 .tm-cyl-arrow--prev {
   left: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
 }
 
 .tm-cyl-arrow--next {

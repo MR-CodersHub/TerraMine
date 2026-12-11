@@ -807,6 +807,22 @@
         }
       }
 
+      let autoVaultTimer = null;
+      let isVaultPaused = false;
+      let isVaultVisible = true;
+      const reducedMotionVault = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const startVaultAuto = () => {
+        if (autoVaultTimer) clearInterval(autoVaultTimer);
+        if (reducedMotionVault) return;
+        autoVaultTimer = setInterval(() => {
+          if (!isVaultPaused && isVaultVisible && !document.hidden) {
+            continuousStep += 1;
+            renderVault(true);
+          }
+        }, 4200);
+      };
+
       const stepToShortest = (targetIdx) => {
         const currentMod = ((continuousStep % total) + total) % total;
         let diff = targetIdx - currentMod;
@@ -814,12 +830,14 @@
         if (diff < -total / 2) diff += total;
         continuousStep += diff;
         renderVault(true);
+        startVaultAuto();
       };
 
       if (vaultPrev) {
         vaultPrev.addEventListener('click', () => {
           continuousStep -= 1;
           renderVault(true);
+          startVaultAuto();
         });
       }
 
@@ -827,6 +845,7 @@
         vaultNext.addEventListener('click', () => {
           continuousStep += 1;
           renderVault(true);
+          startVaultAuto();
         });
       }
 
@@ -856,23 +875,41 @@
           if (Math.abs(dx) > 42) {
             continuousStep += dx < 0 ? 1 : -1;
             renderVault(true);
+            startVaultAuto();
           }
         });
         vaultSection.addEventListener('keydown', (e) => {
           if (e.key === 'ArrowRight') {
             continuousStep += 1;
             renderVault(true);
+            startVaultAuto();
           } else if (e.key === 'ArrowLeft') {
             continuousStep -= 1;
             renderVault(true);
+            startVaultAuto();
           }
         });
+      }
+
+      vaultSection.addEventListener('mouseenter', () => { isVaultPaused = true; });
+      vaultSection.addEventListener('mouseleave', () => { isVaultPaused = false; });
+      vaultSection.addEventListener('focusin', () => { isVaultPaused = true; });
+      vaultSection.addEventListener('focusout', (e) => {
+        if (!vaultSection.contains(e.relatedTarget)) isVaultPaused = false;
+      });
+
+      if ('IntersectionObserver' in global) {
+        const vaultIo = new IntersectionObserver((entries) => {
+          isVaultVisible = Boolean(entries[0] && entries[0].isIntersecting);
+        }, { threshold: 0.15 });
+        vaultIo.observe(vaultSection);
       }
 
       cylItems.forEach((item, idx) => {
         item.style.setProperty('--cyl-angle', `${idx * stepDeg}deg`);
       });
       renderVault(false);
+      startVaultAuto();
     }
   }
 
