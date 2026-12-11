@@ -172,87 +172,296 @@
   <main id="main-content">
 
     <!-- SECTION 1: TERRAMINE BRAND INTRODUCTION -->
-    <section class="tm-section tm-section--hero" id="brand-intro">
+    <section class="tm-section tm-section--hero tm-about-hero" id="brand-intro">
       <div class="tm-hero-backdrop" aria-hidden="true">
-        <img src="assets/images/about-basalt-monolith.jpg" alt="" />
-        <div class="tm-hero-scrim"></div>
+        <img src="assets/images/about-hero-bg.jpg" alt="Stratified volcanic basalt cliffs and illuminated subterranean geological research portal at dusk" />
+        <div class="tm-about-scrim"></div>
       </div>
+      <div class="tm-lidar-sweep" aria-hidden="true"></div>
       <canvas class="tm-hero-canvas tm-ambient-canvas" aria-hidden="true"></canvas>
 
       <div class="tm-container">
-        <div style="max-width:860px;">
-          <div class="tm-eyebrow tm-hero-animate">01 // MONOLITH HERITAGE — EST. 1998</div>
-          <h1 class="tm-h1 tm-hero-animate tm-hero-animate-1">
-            Forged in <span class="tm-text-molten">Geological Time</span>, Engineered for Clean Decarbonization
-          </h1>
-          <p class="tm-lead tm-hero-animate tm-hero-animate-2" style="margin-top:22px;">
-            TerraMine Deep Crust Resources bridges pure structural Earth science and industrial-scale resource delivery. We extract what clean energy demands while leaving watersheds and mountain terrains stronger than we found them.
-          </p>
-          <div class="tm-stat-strip tm-hero-animate tm-hero-animate-3" style="max-width:720px; margin-top:34px;">
+        <div class="tm-about-hero-grid">
+          <div class="tm-about-editorial">
             <div>
-              <div class="tm-stat-num" data-count="4">0</div>
-              <div class="tm-stat-label">Continental Technical Hubs</div>
+              <div class="tm-eyebrow tm-hero-animate">MONOLITH HERITAGE &mdash; EST. 1998</div>
+              <h1 class="tm-about-h1 tm-hero-animate tm-hero-animate-1">
+                Forged in <span class="tm-text-molten">Geological Time</span>, Engineered for Clean Decarbonization
+              </h1>
+              <p class="tm-about-lead tm-hero-animate tm-hero-animate-2">
+                TerraMine Deep Crust Resources bridges pure structural Earth science and industrial resource delivery &mdash; extracting what clean energy demands while strengthening mountain watersheds.
+              </p>
+              <div class="tm-btn-row tm-hero-animate tm-hero-animate-3" style="margin-top:20px;">
+                <a class="tm-btn tm-btn--primary tm-btn--octa" href="#philosophy">Our Philosophy &rarr;</a>
+                <a class="tm-btn tm-btn--outline" href="#expertise">Decade Chronicle</a>
+              </div>
             </div>
-            <div>
-              <div class="tm-stat-num" data-count="1840" data-suffix="m">0</div>
-              <div class="tm-stat-label">Median Active Ore Horizon</div>
-            </div>
-            <div>
-              <div class="tm-stat-num" data-count="100" data-suffix="%">0</div>
-              <div class="tm-stat-label">Blockchain Ore Provenance</div>
+
+            <div class="tm-about-stat-grid tm-hero-animate tm-hero-animate-4">
+              <div class="tm-about-stat-card" style="--stat-accent:#E8AC3F; --bar-pct:84%;">
+                <div class="tm-about-stat-head">
+                  <span class="tm-about-stat-num" data-count="4">0</span>
+                  <div class="tm-about-stat-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12H21M12 3A14 14 0 0 1 12 21A14 14 0 0 1 12 3Z"/></svg>
+                  </div>
+                </div>
+                <div class="tm-about-stat-label">Continental Basins</div>
+                <div class="tm-about-stat-bar"><div class="tm-about-stat-fill"></div></div>
+              </div>
+
+              <div class="tm-about-stat-card" style="--stat-accent:#9AD7EA; --bar-pct:92%;">
+                <div class="tm-about-stat-head">
+                  <span class="tm-about-stat-num" data-count="1840" data-suffix="m">0</span>
+                  <div class="tm-about-stat-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L16 6V17L12 22L8 17V6L12 2Z"/><line x1="8" y1="10" x2="16" y2="10"/></svg>
+                  </div>
+                </div>
+                <div class="tm-about-stat-label">Median Ore Horizon</div>
+                <div class="tm-about-stat-bar"><div class="tm-about-stat-fill"></div></div>
+              </div>
+
+              <div class="tm-about-stat-card" style="--stat-accent:#E38457; --bar-pct:100%;">
+                <div class="tm-about-stat-head">
+                  <span class="tm-about-stat-num" data-count="100" data-suffix="%">0</span>
+                  <div class="tm-about-stat-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12,2 21,8 18,21 6,21 3,8"/><polyline points="9,13 11.2,15.2 15.5,10.5"/></svg>
+                  </div>
+                </div>
+                <div class="tm-about-stat-label">Ore Traceability</div>
+                <div class="tm-about-stat-bar"><div class="tm-about-stat-fill"></div></div>
+              </div>
             </div>
           </div>
+
+          <aside class="tm-about-dossier-card tm-strata-plate tm-hero-animate tm-hero-animate-2" aria-label="TerraMine Company Identity &amp; Operating Basins">
+            <span class="tm-strata-seam" aria-hidden="true"></span>
+            <div class="tm-dossier-header">
+              <div>
+                <div class="tm-dossier-title">WHO WE ARE // EST. 1998</div>
+                <div class="tm-dossier-sub">Applied Earth Science &amp; Clean Mining</div>
+              </div>
+              <span class="tm-dossier-live">
+                <i class="tm-dot" aria-hidden="true"></i>
+                <span>4 BASINS LIVE</span>
+              </span>
+            </div>
+
+            <!-- Animated Clean-Extraction Engineering Circuit Diagram -->
+            <div class="tm-dossier-circuit" aria-label="Integrated clean mining methodology circuit">
+              <div class="tm-circuit-node">
+                <span>MUON 3D</span>
+                <small>MAP</small>
+              </div>
+              <svg class="tm-circuit-arrow" viewBox="0 0 32 12" fill="none" aria-hidden="true">
+                <line class="tm-flow-dash" x1="1" y1="6" x2="29" y2="6" stroke="#E8AC3F" stroke-width="1.6" />
+                <polyline points="24,2 29,6 24,10" stroke="#FFD470" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <div class="tm-circuit-node tm-circuit-node--quartz">
+                <span>ELECTRIC LHD</span>
+                <small>EXTRACT</small>
+              </div>
+              <svg class="tm-circuit-arrow" viewBox="0 0 32 12" fill="none" aria-hidden="true">
+                <line class="tm-flow-dash" x1="1" y1="6" x2="29" y2="6" stroke="#9AD7EA" stroke-width="1.6" />
+                <polyline points="24,2 29,6 24,10" stroke="#9AD7EA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <div class="tm-circuit-node tm-circuit-node--copper">
+                <span>DRY-STACK</span>
+                <small>RECLAIM</small>
+              </div>
+            </div>
+
+            <div class="tm-dossier-pillars">
+              <div class="tm-dossier-row">
+                <div class="tm-dossier-row-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4V8M12 16V20M4 12H8M16 12H20"/><circle cx="12" cy="12" r="2.2"/></svg>
+                </div>
+                <div class="tm-dossier-row-copy">
+                  <strong>Muon Tomography First</strong>
+                  <span>3D subsurface density imaging before tunneling</span>
+                </div>
+                <span class="tm-dossier-chip">0.4M VOXEL</span>
+              </div>
+
+              <div class="tm-dossier-row">
+                <div class="tm-dossier-row-icon tm-dossier-icon--quartz" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="9" width="12" height="7" rx="1.5"/><polygon points="15,10 21,8 21,16 15,16"/><circle cx="7" cy="18" r="1.5"/><circle cx="12" cy="18" r="1.5"/></svg>
+                </div>
+                <div class="tm-dossier-row-copy">
+                  <strong>Autonomous Electric Fleet</strong>
+                  <span>Tele-remote battery haulers from surface control</span>
+                </div>
+                <span class="tm-dossier-chip tm-dossier-chip--quartz">ZERO DIESEL</span>
+              </div>
+
+              <div class="tm-dossier-row">
+                <div class="tm-dossier-row-icon tm-dossier-icon--copper" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3C12 3 6 10 6 14.5C6 17.8 8.7 20.5 12 20.5C15.3 20.5 18 17.8 18 14.5C18 10 12 3 12 3Z"/><path d="M9.5 15.5C9.8 17 11 18 12.5 18"/></svg>
+                </div>
+                <div class="tm-dossier-row-copy">
+                  <strong>Closed-Loop Water &amp; Restoration</strong>
+                  <span>Membrane filtration plus native biodiversity return</span>
+                </div>
+                <span class="tm-dossier-chip tm-dossier-chip--copper">94.6% H₂O</span>
+              </div>
+            </div>
+
+            <div class="tm-basin-box">
+              <div class="tm-basin-stage">
+                <div class="tm-basin-radar" aria-hidden="true">
+                  <svg viewBox="0 0 56 56" fill="none">
+                    <circle class="tm-radar-spin" cx="28" cy="28" r="23" stroke="#E8AC3F" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="6 4" />
+                    <circle cx="28" cy="28" r="14" stroke="#9AD7EA" stroke-opacity="0.55" stroke-width="1" />
+                    <line x1="28" y1="3" x2="28" y2="53" stroke="rgba(255,255,255,0.16)" stroke-width="0.9" />
+                    <line x1="3" y1="28" x2="53" y2="28" stroke="rgba(255,255,255,0.16)" stroke-width="0.9" />
+                    <circle class="tm-basin-ping" cx="28" cy="28" r="4" fill="#FFD470" />
+                  </svg>
+                </div>
+                <div class="tm-basin-meta">
+                  <div class="tm-basin-top">
+                    <span class="tm-mono" style="font-size:0.72rem; font-weight:700; color:#FFD470;" data-basin-title>Zurich Headquarters</span>
+                    <span class="tm-mono" style="font-size:0.66rem; color:#9AD7EA;" data-basin-depth>FOUNDED 1998 // HQ</span>
+                  </div>
+                  <p class="tm-basin-desc" data-basin-desc>Global geoscience laboratories, ICP-MS trace assay, and cosmic-ray tomography modeling.</p>
+                  <div class="tm-basin-bar-wrap">
+                    <div class="tm-basin-bar-fill" data-basin-fill style="width:98%;"></div>
+                  </div>
+                </div>
+              </div>
+              <canvas class="tm-seismic-canvas" aria-label="Active geological basin seismic pulse"></canvas>
+              <div class="tm-basin-tabs" role="tablist" aria-label="Operating Basins">
+                <button type="button" role="tab" aria-selected="true" class="tm-basin-tab is-active" data-basin-btn data-b-title="Zurich Headquarters" data-b-depth="FOUNDED 1998 // HQ" data-b-fill="98%" data-b-desc="Global geoscience laboratories, ICP-MS trace assay, and cosmic-ray tomography modeling.">Zurich</button>
+                <button type="button" role="tab" aria-selected="false" class="tm-basin-tab" data-basin-btn data-b-title="Perth Basin" data-b-depth="-1,420M // LITHIUM" data-b-fill="88%" data-b-desc="Hard-rock spodumene pegmatite extraction and clean battery-grade refinement.">Perth</button>
+                <button type="button" role="tab" aria-selected="false" class="tm-basin-tab" data-basin-btn data-b-title="Santiago Andes" data-b-depth="-1,680M // COPPER" data-b-fill="92%" data-b-desc="Primary porphyry chalcopyrite veins processed via zero-cyanide bio-leaching.">Santiago</button>
+                <button type="button" role="tab" aria-selected="false" class="tm-basin-tab" data-basin-btn data-b-title="Sudbury Shield" data-b-depth="-1,840M // NICKEL" data-b-fill="95%" data-b-desc="Deep magmatic sulfide corridors operated by 18-ton autonomous electric haulers.">Sudbury</button>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: COMPANY VISION & MINING PHILOSOPHY (STICKY MANIFESTO) -->
+    <!-- SECTION 2: COMPANY VISION & MINING PHILOSOPHY -->
     <section class="tm-section tm-section--alt" id="philosophy">
       <div class="tm-container">
-        <div class="tm-sticky-manifesto">
-          <div class="tm-sticky-col">
-            <div class="tm-eyebrow">02 // VISION &amp; PHILOSOPHY</div>
+        <div class="tm-section-head tm-section-head--aligned tm-reveal">
+          <div class="tm-head-primary">
+            <div class="tm-eyebrow">VISION &amp; PHILOSOPHY</div>
             <h2 class="tm-h2">Minimum Footprint. Maximum Scientific Clarity.</h2>
-            <p class="tm-body" style="margin-top:16px;">
-              Conventional open-cast mining stripped landscapes before geologists truly understood the geometry below. TerraMine inverts that sequence: deep tomography, directional drilling, and precision stoping keep surface impact strictly localized.
+          </div>
+          <div class="tm-head-aside">
+            <div class="tm-head-index">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <polygon points="12,5 15,12 12,19 9,12" />
+              </svg>
+              <span>CORE DOCTRINE // ZERO-WET-TAILINGS</span>
+            </div>
+            <p class="tm-head-sub">
+              Conventional open-cast mining stripped landscapes before geologists mapped the geometry below. TerraMine inverts that sequence with deep imaging, directional precision, and closed hydrology.
             </p>
-            <div class="tm-media-frame tm-strata-plate tm-reveal tm-reveal--clip" style="margin-top:26px; aspect-ratio:16 / 10;">
+          </div>
+        </div>
+
+        <div class="tm-sticky-manifesto">
+          <div class="tm-sticky-col tm-reveal tm-reveal--left">
+            <div class="tm-core-frame tm-strata-plate tm-philosophy-frame">
               <span class="tm-strata-seam" aria-hidden="true"></span>
+              <div class="tm-scanbeam-wrap" aria-hidden="true"><div class="tm-core-scanbeam"></div></div>
+              <div class="tm-core-hud-tag">
+                <span class="tm-dot"></span>
+                <span>FIELD SPECTROSCOPY // SWIR SCAN</span>
+              </div>
+              <div class="tm-depth-rail" aria-hidden="true">
+                <span>0m</span>
+                <span>-450m</span>
+                <span>-900m</span>
+                <span>-1,350m</span>
+                <span>-1,840m</span>
+              </div>
               <img src="assets/images/about-geologist-strata.jpg" alt="Field geologists inspecting stratified rock layers with handheld spectrometer at dusk" loading="lazy" />
               <div class="tm-media-overlay"></div>
               <button type="button" class="tm-zoom-trigger" data-zoom-src="assets/images/about-geologist-strata.jpg" data-zoom-caption="Structural Field Spectroscopy at Dawn Shift" aria-label="Zoom field geologists photo">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
               </button>
             </div>
+
+            <div class="tm-about-quote-slab">
+              <div class="tm-tool-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M12 2L16 6V16L12 22L8 16V6L12 2Z" />
+                  <line x1="8" y1="10" x2="16" y2="10" />
+                  <line x1="8" y1="14" x2="16" y2="14" />
+                </svg>
+              </div>
+              <div>
+                <div class="tm-assay-title">SUBSURFACE PRECISION MANDATE</div>
+                <p class="tm-body" style="font-size:0.88rem; margin-top:4px;">Model 100% of ore vein geometry in 3D before cutting a single underground stope.</p>
+              </div>
+            </div>
           </div>
 
           <div class="tm-pillar-list">
-            <article class="tm-pillar-card tm-reveal">
-              <div class="tm-pillar-num">P // 01</div>
-              <div>
+            <article class="tm-card tm-pillar-card tm-strata-plate tm-reveal" style="--ore-accent: #E8AC3F; --bar-pct: 99%;" data-tilt-card>
+              <span class="tm-strata-seam" aria-hidden="true"></span>
+              <div class="tm-tool-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4V8M12 16V20M4 12H8M16 12H20"/><circle cx="12" cy="12" r="2.2"/></svg>
+              </div>
+              <div class="tm-pillar-body">
+                <div class="tm-pillar-top">
+                  <span class="tm-tag tm-tag--gold">MUON IMAGING</span>
+                  <span class="tm-mono tm-pillar-kpi">0.4M VOXEL PRECISION</span>
+                </div>
                 <h3 class="tm-h3">Tomography Before Excavation</h3>
-                <p class="tm-body" style="margin-top:8px;">Every concession receives 3D muon density imaging and multi-azimuth seismic modeling so drift tunnels hit ore bodies with sub-meter deviation.</p>
+                <p class="tm-body" style="margin-top:8px;">Every concession receives 3D cosmic-ray muon density imaging and multi-azimuth seismic modeling so drift tunnels intersect veins with sub-meter deviation.</p>
+                <div class="tm-plaque-bar"><div class="tm-plaque-bar-fill"></div></div>
               </div>
             </article>
-            <article class="tm-pillar-card tm-reveal tm-reveal-delay-1">
-              <div class="tm-pillar-num">P // 02</div>
-              <div>
+
+            <article class="tm-card tm-pillar-card tm-strata-plate tm-reveal tm-reveal-delay-1" style="--ore-accent: #9AD7EA; --bar-pct: 100%;" data-tilt-card>
+              <span class="tm-strata-seam" aria-hidden="true"></span>
+              <div class="tm-tool-badge tm-tool-badge--quartz" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="16" height="12" rx="2"/><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg>
+              </div>
+              <div class="tm-pillar-body">
+                <div class="tm-pillar-top">
+                  <span class="tm-tag tm-tag--quartz">DRY-STACK CIRCUIT</span>
+                  <span class="tm-mono tm-pillar-kpi">ZERO WET TAILINGS</span>
+                </div>
                 <h3 class="tm-h3">Zero-Wet-Tailings Mandate</h3>
-                <p class="tm-body" style="margin-top:8px;">High-pressure filter presses produce dry structural cake returned immediately underground as cemented paste backfill.</p>
+                <p class="tm-body" style="margin-top:8px;">High-pressure membrane filter presses produce compacted dry structural cake returned immediately underground as cemented paste backfill.</p>
+                <div class="tm-plaque-bar"><div class="tm-plaque-bar-fill"></div></div>
               </div>
             </article>
-            <article class="tm-pillar-card tm-reveal tm-reveal-delay-2">
-              <div class="tm-pillar-num">P // 03</div>
-              <div>
+
+            <article class="tm-card tm-pillar-card tm-strata-plate tm-reveal tm-reveal-delay-2" style="--ore-accent: #CF7248; --bar-pct: 92%;" data-tilt-card>
+              <span class="tm-strata-seam" aria-hidden="true"></span>
+              <div class="tm-tool-badge tm-tool-badge--copper" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="9" width="12" height="7" rx="1.5"/><polygon points="15,10 21,8 21,16 15,16"/><circle cx="7" cy="18" r="1.5"/><circle cx="12" cy="18" r="1.5"/></svg>
+              </div>
+              <div class="tm-pillar-body">
+                <div class="tm-pillar-top">
+                  <span class="tm-tag tm-tag--copper">AUTONOMOUS FLEET</span>
+                  <span class="tm-mono tm-pillar-kpi">-44% VENTILATION ENERGY</span>
+                </div>
                 <h3 class="tm-h3">Electrified Subterranean Mobility</h3>
-                <p class="tm-body" style="margin-top:8px;">Replacing diesel underground trucks with solid-state battery LHDs slashes ventilation energy demand by 44% and eliminates particulate exhaust.</p>
+                <p class="tm-body" style="margin-top:8px;">Replacing diesel underground trucks with solid-state battery LHDs cuts ventilation load by 44% and eliminates subterranean particulate exhaust.</p>
+                <div class="tm-plaque-bar"><div class="tm-plaque-bar-fill"></div></div>
               </div>
             </article>
-            <article class="tm-pillar-card tm-reveal tm-reveal-delay-3">
-              <div class="tm-pillar-num">P // 04</div>
-              <div>
+
+            <article class="tm-card tm-pillar-card tm-strata-plate tm-reveal tm-reveal-delay-3" style="--ore-accent: #7CD4B2; --bar-pct: 95%;" data-tilt-card>
+              <span class="tm-strata-seam" aria-hidden="true"></span>
+              <div class="tm-tool-badge tm-tool-badge--quartz" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3C12 3 6 10 6 14.5C6 17.8 8.7 20.5 12 20.5C15.3 20.5 18 17.8 18 14.5C18 10 12 3 12 3Z"/><path d="M9.5 15.5C9.8 17 11 18 12.5 18"/></svg>
+              </div>
+              <div class="tm-pillar-body">
+                <div class="tm-pillar-top">
+                  <span class="tm-tag tm-tag--gold">AQUIFER STEWARDSHIP</span>
+                  <span class="tm-mono tm-pillar-kpi">94.6% H₂O RECOVERY</span>
+                </div>
                 <h3 class="tm-h3">Indigenous &amp; Watershed Co-Stewardship</h3>
-                <p class="tm-body" style="margin-top:8px;">Independent water sensors stream live aquifer chemistry publicly while indigenous land stewards co-govern post-closure reforestation.</p>
+                <p class="tm-body" style="margin-top:8px;">Independent water sensors publish continuous aquifer chemistry publicly while indigenous land stewards co-govern post-closure reforestation.</p>
+                <div class="tm-plaque-bar"><div class="tm-plaque-bar-fill"></div></div>
               </div>
             </article>
           </div>
@@ -260,36 +469,73 @@
       </div>
     </section>
 
-    <!-- SECTION 3: OPERATIONAL EXPERTISE & EXPERIENCE (INTERACTIVE TIMELINE) -->
+    <!-- SECTION 3: DECADE CHRONICLE (INTERACTIVE CORE TIMELINE) -->
     <section class="tm-section tm-section--strata" id="expertise">
       <div class="tm-container">
-        <div class="tm-section-head">
-          <div>
-            <div class="tm-eyebrow">03 // DECADE CHRONICLE</div>
+        <div class="tm-section-head tm-section-head--aligned tm-reveal">
+          <div class="tm-head-primary">
+            <div class="tm-eyebrow">DECADE CHRONICLE</div>
             <h2 class="tm-h2">28 Years Advancing Deep Crust Engineering</h2>
           </div>
-          <p class="tm-body">
-            Select a milestone year to trace how TerraMine evolved from borehole geophysics pioneers into an integrated low-carbon critical minerals producer.
-          </p>
+          <div class="tm-head-aside">
+            <div class="tm-head-index">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <polyline points="2,13 7,13 10,6 14,18 17,11 22,11" />
+              </svg>
+              <span>CHRONOLOGY // 1998 — 2026</span>
+            </div>
+            <p class="tm-head-sub">
+              Select a benchmark era along our borehole timeline to trace how TerraMine grew from geophysics pioneers into an integrated critical minerals producer.
+            </p>
+          </div>
         </div>
 
-        <div class="tm-timeline-controls" data-timeline-buttons role="tablist" aria-label="TerraMine Historical Milestones"></div>
+        <div class="tm-chronicle-rail-wrap tm-reveal">
+          <div class="tm-chronicle-track" aria-hidden="true">
+            <div class="tm-chronicle-track-fill" data-chronicle-progress style="width:100%;"></div>
+          </div>
+          <div class="tm-timeline-controls" data-timeline-buttons role="tablist" aria-label="TerraMine Historical Milestones"></div>
+        </div>
 
-        <div class="tm-timeline-stage tm-reveal">
-          <div>
-            <span class="tm-tag tm-tag--gold" data-ms-year>2026</span>
-            <h3 class="tm-h2" style="margin-top:16px;" data-ms-title>Planetary Critical Minerals &amp; Bio-Reclamation</h3>
-            <p class="tm-lead" style="margin-top:14px;" data-ms-desc></p>
-            <div style="margin-top:24px; padding-top:20px; border-top:1px solid var(--border-subtle); display:flex; align-items:baseline; gap:18px;">
-              <div class="tm-stat-num" data-ms-metric>94.6%</div>
-              <div class="tm-stat-label" style="margin-top:0;" data-ms-metric-label>Water Recycled Across Sites</div>
+        <div class="tm-timeline-stage tm-strata-plate tm-reveal">
+          <span class="tm-strata-seam" aria-hidden="true"></span>
+          <div class="tm-timeline-copy">
+            <div class="tm-timeline-toprow">
+              <div class="tm-timeline-badges">
+                <span class="tm-tag tm-tag--gold" data-ms-year>2026</span>
+                <span class="tm-tag tm-tag--quartz" data-ms-phase>ERA V // BIO-RECLAMATION</span>
+              </div>
+              <div class="tm-timeline-step-btns">
+                <button type="button" class="tm-step-btn" data-ms-prev aria-label="Previous milestone">&larr;</button>
+                <button type="button" class="tm-step-btn" data-ms-next aria-label="Next milestone">&rarr;</button>
+              </div>
+            </div>
+
+            <h3 class="tm-h2" style="margin-top:14px;" data-ms-title>Planetary Critical Minerals &amp; Bio-Reclamation</h3>
+            <p class="tm-lead" style="margin-top:12px;" data-ms-desc></p>
+
+            <div class="tm-chronicle-foot">
+              <div class="tm-chronicle-metric-box">
+                <div class="tm-stat-num" data-ms-metric>94.6%</div>
+                <div class="tm-stat-label" style="margin-top:4px;" data-ms-metric-label>Water Recycled Across Sites</div>
+              </div>
+              <div class="tm-chronicle-wave">
+                <span class="tm-mono" style="font-size:0.68rem; color:var(--accent-gold); letter-spacing:0.08em;">EPOCH LOG SIGNATURE</span>
+                <canvas class="tm-seismic-canvas" aria-label="Milestone historical telemetry pulse"></canvas>
+              </div>
             </div>
           </div>
 
-          <div class="tm-media-frame" style="aspect-ratio:16 / 10;">
-            <img src="assets/images/about-deep-drift-shaft.jpg" alt="Underground drift mine shaft with laser guidance and steel ventilation ducts" loading="lazy" />
+          <div class="tm-core-frame tm-strata-plate tm-timeline-media">
+            <span class="tm-strata-seam" aria-hidden="true"></span>
+            <div class="tm-scanbeam-wrap" aria-hidden="true"><div class="tm-core-scanbeam"></div></div>
+            <div class="tm-core-hud-tag">
+              <span class="tm-dot"></span>
+              <span>ARCHIVE BENCHMARK // <strong data-ms-hud-year style="color:#FFD470;">2026</strong></span>
+            </div>
+            <img data-ms-img src="assets/images/home-reclamation-valley.jpg" alt="TerraMine milestone achievement photography" loading="lazy" />
             <div class="tm-media-overlay"></div>
-            <button type="button" class="tm-zoom-trigger" data-zoom-src="assets/images/about-deep-drift-shaft.jpg" data-zoom-caption="Deep Crust Haulage Drift &amp; Laser Alignment Axis" aria-label="Zoom deep drift shaft photo">
+            <button type="button" class="tm-zoom-trigger" data-ms-zoom data-zoom-src="assets/images/home-reclamation-valley.jpg" data-zoom-caption="2026 — Planetary Critical Minerals &amp; Bio-Reclamation" aria-label="Zoom milestone photo">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
             </button>
           </div>
@@ -297,136 +543,339 @@
       </div>
     </section>
 
-    <!-- SECTION 4: GEOLOGICAL & TECHNICAL CAPABILITIES -->
+    <!-- SECTION 4: SCIENTIFIC INFRASTRUCTURE -->
     <section class="tm-section tm-section--alt" id="technical-capabilities">
       <div class="tm-container">
-        <div class="tm-home-hero-grid">
-          <div class="tm-media-frame tm-reveal" style="aspect-ratio:16 / 11;">
-            <img src="assets/images/about-assay-microscope.jpg" alt="Geological assay laboratory with laser spectrometer and rock thin-section optics" loading="lazy" />
-            <div class="tm-media-overlay"></div>
-            <button type="button" class="tm-zoom-trigger" data-zoom-src="assets/images/about-assay-microscope.jpg" data-zoom-caption="Zurich &amp; Perth ICP-MS Trace Mineral Assay Lab" aria-label="Zoom laboratory photo">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-            </button>
-          </div>
-
-          <div class="tm-reveal tm-reveal-delay-1">
-            <div class="tm-eyebrow">04 // SCIENTIFIC INFRASTRUCTURE</div>
+        <div class="tm-section-head tm-section-head--aligned tm-reveal">
+          <div class="tm-head-primary">
+            <div class="tm-eyebrow">SCIENTIFIC INFRASTRUCTURE</div>
             <h2 class="tm-h2">Analytical Precision at Atomic Part-Per-Billion Scale</h2>
-            <p class="tm-body" style="margin-top:16px;">
-              Our certified assay laboratories combine laser-ablation ICP-MS, automated QEMSCAN mineral liberation analysis, and real-time hyperspectral core scanning.
+          </div>
+          <div class="tm-head-aside">
+            <div class="tm-head-index">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <polygon points="12,2 20,7 20,17 12,22 4,17 4,7" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <span>ZURICH &amp; PERTH ASSAY LABS</span>
+            </div>
+            <p class="tm-head-sub">
+              Our accredited laboratories pair laser-ablation ICP-MS, automated QEMSCAN liberation, and continuous short-wave infrared drill-core imaging.
             </p>
-            <div class="tm-spec-pair" style="margin-top:26px;">
-              <div class="tm-spec-cell">
-                <div class="tm-mono" style="font-size:0.78rem; color:var(--accent-gold);">TRACE ASSAY</div>
-                <strong style="display:block; margin-top:6px;">0.05 ppb Au Detection</strong>
+          </div>
+        </div>
+
+        <div class="tm-infra-grid">
+          <div class="tm-infra-stage tm-reveal tm-reveal--left">
+            <div class="tm-core-frame tm-strata-plate tm-infra-frame">
+              <span class="tm-strata-seam" aria-hidden="true"></span>
+              <div class="tm-scanbeam-wrap" aria-hidden="true"><div class="tm-core-scanbeam"></div></div>
+              <div class="tm-core-hud-tag">
+                <span class="tm-dot"></span>
+                <span>ICP-MS // LASER ABLATION LAB</span>
               </div>
-              <div class="tm-spec-cell">
-                <div class="tm-mono" style="font-size:0.78rem; color:var(--accent-quartz);">CORE LOGGING</div>
-                <strong style="display:block; margin-top:6px;">SWIR + VNIR Spectral Scan</strong>
+              <img src="assets/images/about-assay-microscope.jpg" alt="Geological assay laboratory with laser spectrometer and rock thin-section optics" loading="lazy" />
+              <div class="tm-media-overlay"></div>
+              <button type="button" class="tm-zoom-trigger" data-zoom-src="assets/images/about-assay-microscope.jpg" data-zoom-caption="Zurich &amp; Perth ICP-MS Trace Mineral Assay Lab" aria-label="Zoom laboratory photo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              </button>
+            </div>
+
+            <!-- Live Animated Elemental Emission Spectroscopy Readout -->
+            <div class="tm-spectra-card">
+              <div class="tm-spectra-head">
+                <span class="tm-mono" style="font-size:0.72rem; color:var(--accent-gold); letter-spacing:0.1em;">OPTICAL EMISSION SPECTROMETRY</span>
+                <span class="tm-tag tm-tag--quartz">0.05 PPB FLOOR</span>
               </div>
-              <div class="tm-spec-cell">
-                <div class="tm-mono" style="font-size:0.78rem; color:var(--accent-copper-bright);">METALLURGY</div>
-                <strong style="display:block; margin-top:6px;">Glycine Bio-Leach Pilot</strong>
-              </div>
-              <div class="tm-spec-cell">
-                <div class="tm-mono" style="font-size:0.78rem; color:var(--accent-gold);">GEOTECH</div>
-                <strong style="display:block; margin-top:6px;">Fiber Acoustic Sensing</strong>
+              <div class="tm-spectra-bars" aria-label="Animated elemental wavelength signatures">
+                <div class="tm-spectra-row">
+                  <span class="tm-mono">Au 242.8nm</span>
+                  <div class="tm-spectra-track"><div class="tm-spectra-fill" style="--spec-w:92%; --spec-delay:0s; --spec-clr:#E8AC3F;"></div></div>
+                  <strong class="tm-mono">99.8%</strong>
+                </div>
+                <div class="tm-spectra-row">
+                  <span class="tm-mono">Cu 324.7nm</span>
+                  <div class="tm-spectra-track"><div class="tm-spectra-fill" style="--spec-w:84%; --spec-delay:0.4s; --spec-clr:#E38457;"></div></div>
+                  <strong class="tm-mono">63.3%</strong>
+                </div>
+                <div class="tm-spectra-row">
+                  <span class="tm-mono">Li 670.8nm</span>
+                  <div class="tm-spectra-track"><div class="tm-spectra-fill" style="--spec-w:78%; --spec-delay:0.8s; --spec-clr:#9AD7EA;"></div></div>
+                  <strong class="tm-mono">8.03%</strong>
+                </div>
               </div>
             </div>
+          </div>
+
+          <div class="tm-infra-cards">
+            <article class="tm-card tm-infra-card tm-strata-plate tm-reveal" style="--ore-accent:#E8AC3F; --bar-pct:96%;" data-tilt-card>
+              <span class="tm-strata-seam" aria-hidden="true"></span>
+              <div class="tm-infra-card-top">
+                <div class="tm-tool-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="3" x2="12" y2="9"/><line x1="12" y1="15" x2="12" y2="21"/></svg>
+                </div>
+                <span class="tm-tag tm-tag--gold">TRACE ASSAY</span>
+              </div>
+              <h3 class="tm-h3">0.05 ppb Au Detection</h3>
+              <p class="tm-body" style="font-size:0.9rem;">Quadrupole plasma mass spectrometry resolves microscopic precious metal concentrations inside deep host silicates.</p>
+              <div class="tm-plaque-bar"><div class="tm-plaque-bar-fill"></div></div>
+            </article>
+
+            <article class="tm-card tm-infra-card tm-strata-plate tm-reveal tm-reveal-delay-1" style="--ore-accent:#9AD7EA; --bar-pct:92%;" data-tilt-card>
+              <span class="tm-strata-seam" aria-hidden="true"></span>
+              <div class="tm-infra-card-top">
+                <div class="tm-tool-badge tm-tool-badge--quartz" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="8" y1="5" x2="8" y2="19"/><line x1="16" y1="5" x2="16" y2="19"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+                </div>
+                <span class="tm-tag tm-tag--quartz">CORE LOGGING</span>
+              </div>
+              <h3 class="tm-h3">SWIR + VNIR Spectral Scan</h3>
+              <p class="tm-body" style="font-size:0.9rem;">Automated continuous hyperspectral core imaging logs up to 1,200 meters of cylindrical rock per shift without destruction.</p>
+              <div class="tm-plaque-bar"><div class="tm-plaque-bar-fill"></div></div>
+            </article>
+
+            <article class="tm-card tm-infra-card tm-strata-plate tm-reveal tm-reveal-delay-2" style="--ore-accent:#CF7248; --bar-pct:98%;" data-tilt-card>
+              <span class="tm-strata-seam" aria-hidden="true"></span>
+              <div class="tm-infra-card-top">
+                <div class="tm-tool-badge tm-tool-badge--copper" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3H15V9L20 19A2 2 0 0 1 18.2 21H5.8A2 2 0 0 1 4 19L9 9V3Z"/><line x1="6.5" y1="15" x2="17.5" y2="15"/></svg>
+                </div>
+                <span class="tm-tag tm-tag--copper">METALLURGY</span>
+              </div>
+              <h3 class="tm-h3">Glycine Bio-Leach Pilot</h3>
+              <p class="tm-body" style="font-size:0.9rem;">Biodegradable organic amino-acid lixiviants selectively dissolve copper and gold ore at 98.4% recovery with zero cyanide.</p>
+              <div class="tm-plaque-bar"><div class="tm-plaque-bar-fill"></div></div>
+            </article>
+
+            <article class="tm-card tm-infra-card tm-strata-plate tm-reveal tm-reveal-delay-3" style="--ore-accent:#E8AC3F; --bar-pct:90%;" data-tilt-card>
+              <span class="tm-strata-seam" aria-hidden="true"></span>
+              <div class="tm-infra-card-top">
+                <div class="tm-tool-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="2,12 6,12 9,5 13,19 16,10 19,12 22,12"/></svg>
+                </div>
+                <span class="tm-tag tm-tag--gold">GEOTECHNICS</span>
+              </div>
+              <h3 class="tm-h3">Fiber Acoustic Sensing</h3>
+              <p class="tm-body" style="font-size:0.9rem;">Distributed downhole optical strain fibers detect sub-millimeter wall movement across every main haulage tunnel in real time.</p>
+              <div class="tm-plaque-bar"><div class="tm-plaque-bar-fill"></div></div>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5: LEADERSHIP & PROFESSIONAL TEAM -->
+    <!-- SECTION 5: SCIENTIFIC & EXECUTIVE STEWARDS -->
     <section class="tm-section" id="leadership">
       <div class="tm-container">
-        <div class="tm-section-head">
-          <div>
-            <div class="tm-eyebrow">05 // SCIENTIFIC &amp; EXECUTIVE STEWARDS</div>
+        <div class="tm-section-head tm-section-head--aligned tm-reveal">
+          <div class="tm-head-primary">
+            <div class="tm-eyebrow">SCIENTIFIC &amp; EXECUTIVE STEWARDS</div>
             <h2 class="tm-h2">Leadership Anchored in Earth Science</h2>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button type="button" class="tm-btn tm-btn--ghost is-active" data-team-filter="all">All</button>
+          <div class="tm-head-aside">
+            <div class="tm-head-index">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 20C4 16 7.6 13.5 12 13.5C16.4 13.5 20 16 20 20" />
+              </svg>
+              <span>DIRECTORATE // FIELD TO REFINERY</span>
+            </div>
+            <p class="tm-head-sub">
+              Multidisciplinary structural geologists, subterranean robotics architects, and hydrologists directly governing active extraction corridors.
+            </p>
+          </div>
+        </div>
+
+        <div class="tm-team-toolbar tm-reveal">
+          <div class="tm-team-filters" role="group" aria-label="Filter Leadership By Discipline">
+            <button type="button" class="tm-btn tm-btn--ghost is-active" data-team-filter="all">All Stewards</button>
             <button type="button" class="tm-btn tm-btn--ghost" data-team-filter="geology">Geology</button>
             <button type="button" class="tm-btn tm-btn--ghost" data-team-filter="robotics">Robotics</button>
             <button type="button" class="tm-btn tm-btn--ghost" data-team-filter="esg">ESG</button>
             <button type="button" class="tm-btn tm-btn--ghost" data-team-filter="metallurgy">Metallurgy</button>
           </div>
+          <div class="tm-team-count tm-mono">
+            <span class="tm-dot" aria-hidden="true"></span>
+            <span>DISPLAYING <strong data-team-count>4</strong> / 4 DIRECTORS</span>
+          </div>
         </div>
 
         <div class="tm-team-grid">
-          <article class="tm-card tm-team-card tm-reveal" data-team-role="geology">
+          <article class="tm-card tm-team-card tm-strata-plate tm-reveal" data-team-role="geology" style="--ore-accent:#E8AC3F;" data-tilt-card>
+            <span class="tm-strata-seam" aria-hidden="true"></span>
             <div class="tm-team-photo">
               <img src="https://images.pexels.com/photos/7937675/pexels-photo-7937675.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Dr. Astrid Lindqvist — Chief Structural Geologist" loading="lazy" />
               <div class="tm-media-overlay"></div>
+              <span class="tm-team-hub">ZURICH HQ</span>
+              <div class="tm-team-emblem tm-tool-badge" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12,2 20,7 20,17 12,22 4,17 4,7"/></svg>
+              </div>
             </div>
-            <div style="padding:20px 22px;">
-              <span class="tm-tag tm-tag--gold">GEOLOGY</span>
-              <h3 class="tm-h3" style="margin-top:10px;">Dr. Astrid Lindqvist</h3>
-              <p class="tm-mono" style="font-size:0.76rem; color:var(--text-muted); margin-top:4px;">Chief Structural Geologist · ETH Zurich</p>
-              <p class="tm-body" style="font-size:0.88rem; margin-top:10px;">22 years mapping Archean gold belts and pioneering cosmic-ray muon density modeling.</p>
+            <div class="tm-team-body">
+              <div class="tm-team-meta">
+                <span class="tm-tag tm-tag--gold">GEOLOGY</span>
+                <span class="tm-mono">22 YRS EXP</span>
+              </div>
+              <h3 class="tm-h3">Dr. Astrid Lindqvist</h3>
+              <p class="tm-mono tm-team-role-sub">Chief Structural Geologist &middot; ETH Zurich</p>
+              <p class="tm-body" style="font-size:0.88rem; margin-top:8px;">Pioneered deep Archean basalt belt mapping and cosmic-ray muon inversion modeling.</p>
+              <div class="tm-team-focus">
+                <span class="tm-mono">FOCUS // Muon Density Tomography</span>
+              </div>
             </div>
           </article>
 
-          <article class="tm-card tm-team-card tm-reveal tm-reveal-delay-1" data-team-role="robotics">
+          <article class="tm-card tm-team-card tm-strata-plate tm-reveal tm-reveal-delay-1" data-team-role="robotics" style="--ore-accent:#9AD7EA;" data-tilt-card>
+            <span class="tm-strata-seam" aria-hidden="true"></span>
             <div class="tm-team-photo">
               <img src="https://images.pexels.com/photos/32845660/pexels-photo-32845660.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Henrik Vermeer — Director of Subterranean Robotics" loading="lazy" />
               <div class="tm-media-overlay"></div>
+              <span class="tm-team-hub">SUDBURY SHIELD</span>
+              <div class="tm-team-emblem tm-tool-badge tm-tool-badge--quartz" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="7" width="16" height="11" rx="2"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/></svg>
+              </div>
             </div>
-            <div style="padding:20px 22px;">
-              <span class="tm-tag tm-tag--quartz">ROBOTICS</span>
-              <h3 class="tm-h3" style="margin-top:10px;">Henrik Vermeer</h3>
-              <p class="tm-mono" style="font-size:0.76rem; color:var(--text-muted); margin-top:4px;">Director of Subterranean Robotics</p>
-              <p class="tm-body" style="font-size:0.88rem; margin-top:10px;">Leads zero-entry electric LHD fleet autonomy and underground mesh telemetry systems.</p>
+            <div class="tm-team-body">
+              <div class="tm-team-meta">
+                <span class="tm-tag tm-tag--quartz">ROBOTICS</span>
+                <span class="tm-mono">&lt;12MS MESH</span>
+              </div>
+              <h3 class="tm-h3">Henrik Vermeer</h3>
+              <p class="tm-mono tm-team-role-sub">Director of Subterranean Robotics</p>
+              <p class="tm-body" style="font-size:0.88rem; margin-top:8px;">Leads zero-entry electric LHD fleet autonomy and underground optical telemetry arrays.</p>
+              <div class="tm-team-focus">
+                <span class="tm-mono">FOCUS // Autonomous Electric Haulage</span>
+              </div>
             </div>
           </article>
 
-          <article class="tm-card tm-team-card tm-reveal tm-reveal-delay-2" data-team-role="esg">
+          <article class="tm-card tm-team-card tm-strata-plate tm-reveal tm-reveal-delay-2" data-team-role="esg" style="--ore-accent:#CF7248;" data-tilt-card>
+            <span class="tm-strata-seam" aria-hidden="true"></span>
             <div class="tm-team-photo">
               <img src="https://images.pexels.com/photos/8961126/pexels-photo-8961126.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Camila Mendoza — VP of Environmental Reclamation" loading="lazy" />
               <div class="tm-media-overlay"></div>
+              <span class="tm-team-hub">SANTIAGO ANDES</span>
+              <div class="tm-team-emblem tm-tool-badge tm-tool-badge--copper" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3C12 3 6 10 6 14.5C6 17.8 8.7 20.5 12 20.5C15.3 20.5 18 17.8 18 14.5C18 10 12 3 12 3Z"/></svg>
+              </div>
             </div>
-            <div style="padding:20px 22px;">
-              <span class="tm-tag tm-tag--copper">ESG &amp; HYDROLOGY</span>
-              <h3 class="tm-h3" style="margin-top:10px;">Camila Mendoza</h3>
-              <p class="tm-mono" style="font-size:0.76rem; color:var(--text-muted); margin-top:4px;">VP Environmental Reclamation</p>
-              <p class="tm-body" style="font-size:0.88rem; margin-top:10px;">Oversees closed-loop aquifer restoration and alpine biodiversity re-establishment.</p>
+            <div class="tm-team-body">
+              <div class="tm-team-meta">
+                <span class="tm-tag tm-tag--copper">ESG &amp; HYDROLOGY</span>
+                <span class="tm-mono">94.6% H₂O</span>
+              </div>
+              <h3 class="tm-h3">Camila Mendoza</h3>
+              <p class="tm-mono tm-team-role-sub">VP Environmental Reclamation</p>
+              <p class="tm-body" style="font-size:0.88rem; margin-top:8px;">Oversees closed-loop aquifer restoration and alpine biodiversity re-establishment.</p>
+              <div class="tm-team-focus">
+                <span class="tm-mono">FOCUS // Closed Aquifer Stewardship</span>
+              </div>
             </div>
           </article>
 
-          <article class="tm-card tm-team-card tm-reveal tm-reveal-delay-3" data-team-role="metallurgy">
+          <article class="tm-card tm-team-card tm-strata-plate tm-reveal tm-reveal-delay-3" data-team-role="metallurgy" style="--ore-accent:#FFD470;" data-tilt-card>
+            <span class="tm-strata-seam" aria-hidden="true"></span>
             <div class="tm-team-photo">
               <img src="https://images.pexels.com/photos/28101526/pexels-photo-28101526.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Dr. Kenji Takahashi — Head of Hydrometallurgy" loading="lazy" />
               <div class="tm-media-overlay"></div>
+              <span class="tm-team-hub">PERTH BASIN</span>
+              <div class="tm-team-emblem tm-tool-badge" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3H15V9L20 19A2 2 0 0 1 18.2 21H5.8A2 2 0 0 1 4 19L9 9V3Z"/></svg>
+              </div>
             </div>
-            <div style="padding:20px 22px;">
-              <span class="tm-tag tm-tag--gold">METALLURGY</span>
-              <h3 class="tm-h3" style="margin-top:10px;">Dr. Kenji Takahashi</h3>
-              <p class="tm-mono" style="font-size:0.76rem; color:var(--text-muted); margin-top:4px;">Head of Assay &amp; Hydrometallurgy</p>
-              <p class="tm-body" style="font-size:0.88rem; margin-top:10px;">Architect of TerraMine&rsquo;s cyanide-free bio-leach circuits and 99.99% lithium refining.</p>
+            <div class="tm-team-body">
+              <div class="tm-team-meta">
+                <span class="tm-tag tm-tag--gold">METALLURGY</span>
+                <span class="tm-mono">99.99% PURE</span>
+              </div>
+              <h3 class="tm-h3">Dr. Kenji Takahashi</h3>
+              <p class="tm-mono tm-team-role-sub">Head of Assay &amp; Hydrometallurgy</p>
+              <p class="tm-body" style="font-size:0.88rem; margin-top:8px;">Architect of TerraMine&rsquo;s cyanide-free bio-leach circuits and 99.99% lithium refining.</p>
+              <div class="tm-team-focus">
+                <span class="tm-mono">FOCUS // Zero-Cyanide Bio-Leaching</span>
+              </div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 6: STRATEGIC PARTNERSHIPS & BUSINESS CTA -->
+    <!-- SECTION 6: GLOBAL CORRIDORS & STRATEGIC ALLIANCES -->
     <section class="tm-section tm-section--alt" id="strategic-partnerships">
       <div class="tm-container">
         <div class="tm-portal-cta tm-reveal">
           <div class="tm-portal-cta-bg">
-            <img src="https://images.unsplash.com/photo-1760788034060-ae63b878cd23?auto=format&fit=crop&w=1400&q=80" alt="Dark volcanic basalt formations representing TerraMine global corridors" loading="lazy" />
+            <img src="assets/images/about-basalt-monolith.jpg" alt="Dark volcanic basalt formations representing TerraMine global corridors" loading="lazy" />
           </div>
-          <div class="tm-portal-cta-inner">
-            <div class="tm-eyebrow">06 // GLOBAL CORRIDORS</div>
-            <h2 class="tm-h2">Forge a Sovereign or Industrial Resource Alliance</h2>
-            <p class="tm-lead" style="margin-top:14px;">
-              Collaborate with our geological and metallurgical teams across Zurich, Perth, Santiago, and Sudbury on joint concessions and verified clean-supply contracts.
-            </p>
-            <div class="tm-btn-row" style="margin-top:26px;">
-              <a class="tm-btn tm-btn--primary" href="contact.html" data-magnetic>Connect With Executive Desk &rarr;</a>
-              <a class="tm-btn tm-btn--outline" href="safety.html">Review ESG Standards</a>
+
+          <div class="tm-portal-grid">
+            <div>
+              <div class="tm-eyebrow">GLOBAL CORRIDORS</div>
+              <h2 class="tm-h2">Forge a Sovereign or Industrial Resource Alliance</h2>
+              <p class="tm-lead" style="margin-top:16px;">
+                Collaborate with our geological and metallurgical teams across Zurich, Perth, Santiago, and Sudbury on joint concessions and verified clean-supply contracts.
+              </p>
+              <div class="tm-btn-row" style="margin-top:26px;">
+                <a class="tm-btn tm-btn--primary tm-btn--octa" href="contact.html" data-magnetic>Connect With Executive Desk &rarr;</a>
+                <a class="tm-btn tm-btn--outline" href="safety.html">Review ESG Standards</a>
+              </div>
+            </div>
+
+            <div class="tm-portal-schematic">
+              <div class="tm-portal-svg-frame">
+                <svg viewBox="0 0 380 86" width="100%" height="86" fill="none" aria-label="Global operational basin telemetry interconnect network">
+                  <path d="M18 46 Q95 16 176 42 T344 38" stroke="rgba(154,215,234,0.22)" stroke-width="1.2" />
+                  <path class="tm-flow-dash" d="M36 52 C110 18, 170 22, 238 46" stroke="#E8AC3F" stroke-width="1.6" />
+                  <path class="tm-flow-dash" d="M238 46 C276 62, 310 54, 346 32" stroke="#9AD7EA" stroke-width="1.6" />
+                  <circle cx="36" cy="52" r="5" fill="#0B0E14" stroke="#E8AC3F" stroke-width="1.8" />
+                  <circle cx="36" cy="52" r="2" fill="#FFD470" />
+                  <circle cx="144" cy="28" r="5" fill="#0B0E14" stroke="#9AD7EA" stroke-width="1.8" />
+                  <circle cx="144" cy="28" r="2" fill="#9AD7EA" />
+                  <circle cx="238" cy="46" r="5" fill="#0B0E14" stroke="#CF7248" stroke-width="1.8" />
+                  <circle cx="238" cy="46" r="2" fill="#F49E72" />
+                  <circle cx="346" cy="32" r="5" fill="#0B0E14" stroke="#FFD470" stroke-width="1.8" />
+                  <circle cx="346" cy="32" r="2" fill="#FFD470" />
+                  <text x="16" y="74" fill="#FFD470" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600">ZURICH HQ</text>
+                  <text x="116" y="16" fill="#9AD7EA" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600">SUDBURY Ni</text>
+                  <text x="206" y="74" fill="#F49E72" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600">SANTIAGO Cu</text>
+                  <text x="304" y="16" fill="#FFD470" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600">PERTH Li</text>
+                </svg>
+              </div>
+
+              <div class="tm-alliance-list">
+                <div class="tm-alliance-row">
+                  <div class="tm-tool-badge" style="width:36px; height:36px;" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12,2 20,7 20,17 12,22 4,17 4,7"/><circle cx="12" cy="12" r="2.5"/></svg>
+                  </div>
+                  <div>
+                    <strong>Sovereign Mineral Joint Ventures</strong>
+                    <span>Continental Fault Surveys &amp; Muon Access</span>
+                  </div>
+                  <span class="tm-tag tm-tag--gold">TIER-1</span>
+                </div>
+
+                <div class="tm-alliance-row">
+                  <div class="tm-tool-badge tm-tool-badge--quartz" style="width:36px; height:36px;" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="7" width="14" height="12" rx="2"/><line x1="9" y1="3" x2="9" y2="7"/><line x1="15" y1="3" x2="15" y2="7"/><line x1="9" y1="13" x2="15" y2="13"/></svg>
+                  </div>
+                  <div>
+                    <strong>Battery &amp; Cathode Offtake Allocation</strong>
+                    <span>Zero-Cyanide Li₂O &amp; 99.99% Cu Supply</span>
+                  </div>
+                  <span class="tm-tag tm-tag--quartz">5-10 YR</span>
+                </div>
+
+                <div class="tm-alliance-row">
+                  <div class="tm-tool-badge tm-tool-badge--copper" style="width:36px; height:36px;" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3C12 3 6 10 6 14.5C6 17.8 8.7 20.5 12 20.5C15.3 20.5 18 17.8 18 14.5C18 10 12 3 12 3Z"/></svg>
+                  </div>
+                  <div>
+                    <strong>Aquifer &amp; Re-Greening Co-Governance</strong>
+                    <span>Live ISO 14001 Watershed Telemetry</span>
+                  </div>
+                  <span class="tm-tag tm-tag--copper">94.6% H₂O</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>

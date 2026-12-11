@@ -602,6 +602,7 @@ main {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  overflow: hidden;
 }
 .tm-section--hero::before {
   display: none;

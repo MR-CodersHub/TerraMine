@@ -1198,6 +1198,149 @@
     };
   }
 
+  /* ------------------------------------------------------------------------
+     10. ABOUT HERO INTERACTIVE 3D GEODESIC CRUST & CONTINENTAL HUB GLOBE
+     ------------------------------------------------------------------------ */
+  function initCrustGlobe3D(canvas) {
+    if (!canvas) return null;
+    const hubs = {
+      zurich: { lat: 0.82, lon: 0.15, accent: '#E8AC3F', label: '47.37°N 8.54°E' },
+      perth: { lat: -0.55, lon: 2.02, accent: '#CF7248', label: '31.95°S 115.86°E' },
+      santiago: { lat: -0.58, lon: -1.23, accent: '#9AD7EA', label: '33.45°S 70.66°W' },
+      sudbury: { lat: 0.81, lon: -1.41, accent: '#7CD4B2', label: '46.49°N 81.00°W' }
+    };
+
+    const state = {
+      rotY: 0.4,
+      targetRotY: 0.4,
+      rotX: 0.32,
+      vx: 0,
+      dragging: false,
+      lastX: 0,
+      accent: '#E8AC3F',
+      lat: 0.82,
+      lon: 0.15
+    };
+
+    canvas.style.cursor = 'grab';
+    canvas.addEventListener('pointerdown', (e) => {
+      state.dragging = true;
+      state.lastX = e.clientX;
+      canvas.style.cursor = 'grabbing';
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!state.dragging) return;
+      const dx = e.clientX - state.lastX;
+      state.vx = dx * 0.014;
+      state.rotY += state.vx;
+      state.lastX = e.clientX;
+    });
+    canvas.addEventListener('pointerup', () => {
+      state.dragging = false;
+      canvas.style.cursor = 'grab';
+    });
+
+    const controller = attachVisibleLoop(canvas, (ctx, w, h, ts) => {
+      const t = ts * 0.0014;
+      ctx.clearRect(0, 0, w, h);
+
+      if (!state.dragging && !prefersReducedMotion()) {
+        if (Math.abs(state.vx) > 0.0008) {
+          state.rotY += state.vx;
+          state.vx *= 0.92;
+        } else {
+          state.rotY += 0.0065;
+        }
+      }
+
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const r = Math.min(w, h) * 0.37;
+
+      // Inner tectonic atmosphere halo
+      const glow = ctx.createRadialGradient(cx, cy, r * 0.2, cx, cy, r * 1.38);
+      glow.addColorStop(0, hexToRgba(state.accent, 0.24));
+      glow.addColorStop(0.65, 'rgba(154, 215, 234, 0.06)');
+      glow.addColorStop(1, 'transparent');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 1.38, 0, Math.PI * 2);
+      ctx.fill();
+
+      const cosX = Math.cos(state.rotX);
+      const sinX = Math.sin(state.rotX);
+      const project = (lat, lon) => {
+        const phi = lon + state.rotY;
+        const x = Math.cos(lat) * Math.sin(phi);
+        const y0 = Math.sin(lat);
+        const z0 = Math.cos(lat) * Math.cos(phi);
+        const y = y0 * cosX - z0 * sinX;
+        const z = y0 * sinX + z0 * cosX;
+        return { sx: cx + x * r, sy: cy - y * r, z };
+      };
+
+      // Longitude & Latitude crust lines
+      ctx.lineWidth = 0.85;
+      for (let i = 0; i < 6; i++) {
+        const lon = (i * Math.PI) / 3;
+        ctx.beginPath();
+        for (let s = 0; s <= 32; s++) {
+          const lat = -Math.PI * 0.5 + (s / 32) * Math.PI;
+          const p = project(lat, lon);
+          if (s === 0) ctx.moveTo(p.sx, p.sy);
+          else ctx.lineTo(p.sx, p.sy);
+        }
+        ctx.strokeStyle = 'rgba(154, 215, 234, 0.24)';
+        ctx.stroke();
+      }
+      [-0.55, 0, 0.55].forEach((lat, idx) => {
+        ctx.beginPath();
+        for (let s = 0; s <= 36; s++) {
+          const lon = (s / 36) * Math.PI * 2;
+          const p = project(lat, lon);
+          if (s === 0) ctx.moveTo(p.sx, p.sy);
+          else ctx.lineTo(p.sx, p.sy);
+        }
+        ctx.strokeStyle = idx === 1 ? hexToRgba(state.accent, 0.55) : 'rgba(255, 255, 255, 0.16)';
+        ctx.stroke();
+      });
+
+      // Sphere outer bezel ring
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = hexToRgba(state.accent, 0.65);
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Active Continental Hub Pulse Beacon
+      const hp = project(state.lat, state.lon);
+      if (hp.z > -0.25) {
+        const ringPulse = (t * 0.85) % 1;
+        ctx.beginPath();
+        ctx.arc(hp.sx, hp.sy, 4 + ringPulse * 14, 0, Math.PI * 2);
+        ctx.strokeStyle = hexToRgba(state.accent, (1 - ringPulse) * 0.85);
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(hp.sx, hp.sy, 3.6, 0, Math.PI * 2);
+        ctx.fillStyle = state.accent;
+        ctx.fill();
+      }
+    });
+
+    return {
+      setHub: (key) => {
+        const cfg = hubs[key] || hubs.zurich;
+        state.accent = cfg.accent;
+        state.lat = cfg.lat;
+        state.lon = cfg.lon;
+        if (controller) controller.redraw();
+      }
+    };
+  }
+
   global.TerraMine3D = {
     initSubterraneanHero3D,
     initCrystalPolyhedron3D,
@@ -1207,6 +1350,7 @@
     initSeismicScope,
     initAmbientStrataCanvas,
     initStrataSeismicCanvas,
-    initLoaderSparksCanvas
+    initLoaderSparksCanvas,
+    initCrustGlobe3D
   };
 })(window);

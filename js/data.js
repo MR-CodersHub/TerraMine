@@ -336,38 +336,53 @@
   const ABOUT_MILESTONES = [
     {
       year: '1998',
+      short: 'Borehole Coring',
+      phase: 'ERA I // BOREHOLE GEOPHYSICS',
       title: 'Deep Borehole Discovery in Archean Basalt',
       metric: '-1,150m',
       metricLabel: 'First Deep Core Intercept',
+      img: 'assets/images/about-basalt-monolith.jpg',
       desc: 'Founded by structural geologists in Zurich and Perth, TerraMine pioneered ultra-deep directional diamond coring across fractured volcanic cratons.'
     },
     {
       year: '2006',
+      short: 'Water Loop',
+      phase: 'ERA II // CLOSED HYDROLOGY',
       title: 'Closed-Loop Water & Zero-Cyanide Processing',
       metric: '88%',
       metricLabel: 'Early Water Recovery',
+      img: 'assets/images/strata-gossan.jpg',
       desc: 'Commissioned our first closed-loop dry-stack filtration circuit and glycine-assisted bio-leaching pilot plant, eliminating wet tailings dams.'
     },
     {
       year: '2014',
+      short: 'Muon 3D',
+      phase: 'ERA III // MUON TOMOGRAPHY',
       title: '3D Muon Tomography & Hyperspectral Fleet',
       metric: '0.4m',
       metricLabel: 'Subsurface Voxel Resolution',
+      img: 'assets/images/about-assay-microscope.jpg',
       desc: 'Integrated cosmic-ray muon density imaging with drone LiDAR, slashing exploratory surface disturbance footprints by 64%.'
     },
     {
       year: '2020',
+      short: 'Electric Fleet',
+      phase: 'ERA IV // AUTONOMOUS DRIFT',
       title: 'Zero-Emission Electric Subterranean Drift',
       metric: '100%',
       metricLabel: 'Diesel-Free Underground',
+      img: 'assets/images/about-deep-drift-shaft.jpg',
       desc: 'Transitioned primary underground extraction stopes to battery-electric LHD loaders and autonomous jumbo drill rigs with automated ventilation on demand.'
     },
     {
       year: '2026',
+      short: 'Bio-Reclaim',
+      phase: 'ERA V // BIO-RECLAMATION',
       title: 'Planetary Critical Minerals & Bio-Reclamation',
       metric: '94.6%',
       metricLabel: 'Water Recycled Across Sites',
-      desc: 'Operating five low-carbon critical mineral corridors powering global solid-state battery, renewable grid, and aerospace photonics supply chains.'
+      img: 'assets/images/home-reclamation-valley.jpg',
+      desc: 'Operating critical mineral corridors across continental basins powering solid-state battery, renewable grid, and aerospace photonics supply chains.'
     }
   ];
 

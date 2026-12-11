@@ -376,55 +376,153 @@
      2. ABOUT PAGE INTERACTIONS
      ------------------------------------------------------------------------ */
   function initAboutPage() {
+    // About Hero: Interactive Operating Basin Switcher inside Heritage Dossier
+    const basinBtns = Array.from(document.querySelectorAll('[data-basin-btn]'));
+    const basinTitle = document.querySelector('[data-basin-title]');
+    const basinDepth = document.querySelector('[data-basin-depth]');
+    const basinDesc = document.querySelector('[data-basin-desc]');
+    const basinFill = document.querySelector('[data-basin-fill]');
+    const reduced = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (basinBtns.length) {
+      let bIdx = 0;
+      let bTimer = null;
+
+      const selectBasin = (idx) => {
+        bIdx = ((idx % basinBtns.length) + basinBtns.length) % basinBtns.length;
+        const btn = basinBtns[bIdx];
+        basinBtns.forEach((b) => {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected', 'true');
+        if (basinTitle && btn.dataset.bTitle) {
+          basinTitle.textContent = btn.dataset.bTitle;
+          triggerSwitch(basinTitle);
+        }
+        if (basinDepth && btn.dataset.bDepth) {
+          basinDepth.textContent = btn.dataset.bDepth;
+        }
+        if (basinFill && btn.dataset.bFill) {
+          basinFill.style.width = btn.dataset.bFill;
+        }
+        if (basinDesc && btn.dataset.bDesc) {
+          basinDesc.textContent = btn.dataset.bDesc;
+          triggerSwitch(basinDesc);
+        }
+      };
+
+      const startCycle = () => {
+        if (bTimer) clearInterval(bTimer);
+        if (reduced || basinBtns.length < 2) return;
+        bTimer = setInterval(() => {
+          selectBasin(bIdx + 1);
+        }, 4400);
+      };
+
+      basinBtns.forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+          selectBasin(i);
+          startCycle();
+        });
+      });
+
+      selectBasin(0);
+      startCycle();
+    }
+
     const milestones = Data.ABOUT_MILESTONES || [];
     const btnGroup = document.querySelector('[data-timeline-buttons]');
     const stage = document.querySelector('.tm-timeline-stage');
     if (btnGroup && milestones.length) {
-      const renderMilestone = (m, animate = false) => {
+      let activeIdx = milestones.length - 1;
+      const progressBar = document.querySelector('[data-chronicle-progress]');
+      const prevBtn = document.querySelector('[data-ms-prev]');
+      const nextBtn = document.querySelector('[data-ms-next]');
+
+      const renderMilestone = (idx, animate = false) => {
+        activeIdx = ((idx % milestones.length) + milestones.length) % milestones.length;
+        const m = milestones[activeIdx];
         const y = document.querySelector('[data-ms-year]');
+        const ph = document.querySelector('[data-ms-phase]');
+        const hy = document.querySelector('[data-ms-hud-year]');
         const t = document.querySelector('[data-ms-title]');
         const d = document.querySelector('[data-ms-desc]');
         const mv = document.querySelector('[data-ms-metric]');
         const ml = document.querySelector('[data-ms-metric-label]');
+        const img = document.querySelector('[data-ms-img]');
+        const zoom = document.querySelector('[data-ms-zoom]');
+
         if (y) y.textContent = m.year;
+        if (ph && m.phase) ph.textContent = m.phase;
+        if (hy) hy.textContent = m.year;
         if (t) t.textContent = m.title;
         if (d) d.textContent = m.desc;
         if (mv) mv.textContent = m.metric;
         if (ml) ml.textContent = m.metricLabel;
+        if (img && m.img) {
+          img.src = m.img;
+          img.alt = m.title;
+        }
+        if (zoom && m.img) {
+          zoom.dataset.zoomSrc = m.img;
+          zoom.dataset.zoomCaption = `${m.year} — ${m.title}`;
+        }
+        if (progressBar && milestones.length > 1) {
+          const pct = Math.max(8, Math.round((activeIdx / (milestones.length - 1)) * 100));
+          progressBar.style.width = `${pct}%`;
+        }
+
+        btnGroup.querySelectorAll('[data-ms-btn]').forEach((b, bi) => {
+          const isAct = bi === activeIdx;
+          b.classList.toggle('is-active', isAct);
+          b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+
         if (animate && stage) triggerSwitch(stage);
       };
 
       btnGroup.innerHTML = milestones.map((m, i) => `
-        <button type="button" class="tm-btn tm-btn--ghost ${i === 4 ? 'is-active' : ''}" data-ms-btn="${m.year}">
-          ${m.year}
+        <button type="button" role="tab" aria-selected="${i === activeIdx ? 'true' : 'false'}" class="tm-chronicle-node ${i === activeIdx ? 'is-active' : ''}" data-ms-btn="${m.year}">
+          <span class="tm-chronicle-dot" aria-hidden="true"></span>
+          <strong>${m.year}</strong>
+          <small>${m.short || ''}</small>
         </button>
       `).join('');
 
-      renderMilestone(milestones[4], false);
+      renderMilestone(activeIdx, false);
 
       btnGroup.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-ms-btn]');
         if (!btn) return;
-        btnGroup.querySelectorAll('[data-ms-btn]').forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        const m = milestones.find((item) => item.year === btn.dataset.msBtn);
-        if (m) renderMilestone(m, true);
+        const idx = milestones.findIndex((item) => item.year === btn.dataset.msBtn);
+        if (idx >= 0) renderMilestone(idx, true);
       });
+
+      if (prevBtn) prevBtn.addEventListener('click', () => renderMilestone(activeIdx - 1, true));
+      if (nextBtn) nextBtn.addEventListener('click', () => renderMilestone(activeIdx + 1, true));
     }
 
-    // Leadership role filter
+    // Leadership role filter + visible steward counter
     const teamFilters = document.querySelectorAll('[data-team-filter]');
     const teamCards = document.querySelectorAll('[data-team-role]');
+    const teamCount = document.querySelector('[data-team-count]');
     teamFilters.forEach((btn) => {
       btn.addEventListener('click', () => {
         teamFilters.forEach((b) => b.classList.remove('is-active'));
         btn.classList.add('is-active');
         const role = btn.dataset.teamFilter;
+        let visible = 0;
         teamCards.forEach((card) => {
           const match = role === 'all' || card.dataset.teamRole === role;
           card.style.display = match ? '' : 'none';
-          if (match) triggerSwitch(card);
+          if (match) {
+            visible += 1;
+            triggerSwitch(card);
+          }
         });
+        if (teamCount) teamCount.textContent = String(visible);
       });
     });
   }
