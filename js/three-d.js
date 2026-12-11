@@ -2550,11 +2550,335 @@
     };
   }
 
+  /* ------------------------------------------------------------------------
+     9. OPERATIONS 3D VERTICAL SHAFT HOIST & PRODUCTION CIRCUIT CANVAS
+     ------------------------------------------------------------------------ */
+  function initOpsHoistCircuit3D(canvas) {
+    if (!canvas) return null;
+
+    const state = {
+      yaw: 0.44,
+      pitch: 0.34,
+      targetYaw: 0.44,
+      targetPitch: 0.34,
+      stage: 2, // 0: Stope (-2450m), 1: Crusher (-1950m), 2: Dual Skip Hoist, 3: Electrowin Surface
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      manualUntil: 0
+    };
+
+    const stageMeta = [
+      { y: 0.72, accent: '#E38457', tag: '-2,450M STOPE' },
+      { y: 0.24, accent: '#9AD7EA', tag: '-1,950M CRUSHER' },
+      { y: -0.24, accent: '#E8AC3F', tag: '24-MW SKIP SHAFT' },
+      { y: -0.78, accent: '#67E29B', tag: '0M ELECTROWIN' }
+    ];
+
+    const orePackets = Array.from({ length: 18 }, (_, i) => ({
+      offset: (i / 18),
+      lane: (i % 2 === 0 ? -0.14 : 0.14),
+      size: 1.8 + (i % 3) * 0.65
+    }));
+
+    function project3D(x, y, z, yaw, pitch, scale, cx, cy) {
+      const cosY = Math.cos(yaw);
+      const sinY = Math.sin(yaw);
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+
+      const cosP = Math.cos(pitch);
+      const sinP = Math.sin(pitch);
+      const y2 = y * cosP - z1 * sinP;
+      const z2 = y * sinP + z1 * cosP;
+
+      const camDist = 4.4;
+      const p = camDist / (camDist + z2);
+      return { x: cx + x1 * scale * p, y: cy + y2 * scale * p, z: z2, p };
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      state.dragging = true;
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+      state.manualUntil = performance.now() + 4500;
+      if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!state.dragging) return;
+      const dx = e.clientX - state.lastX;
+      const dy = e.clientY - state.lastY;
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+      state.targetYaw += dx * 0.011;
+      state.targetPitch = Math.max(-0.22, Math.min(0.75, state.targetPitch + dy * 0.009));
+      state.manualUntil = performance.now() + 4500;
+    });
+
+    const endDrag = () => { state.dragging = false; };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+
+    const drawRing = (ctx, proj, radius, yLevel, segments, color, lw, spin = 0) => {
+      ctx.beginPath();
+      for (let i = 0; i <= segments; i++) {
+        const a = (i / segments) * Math.PI * 2 + spin;
+        const pt = proj(Math.cos(a) * radius, yLevel, Math.sin(a) * radius);
+        if (i === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lw;
+      ctx.stroke();
+    };
+
+    const drawCuboid = (ctx, proj, cx3, cy3, cz3, hw, hh, hd, stroke, fill, lw) => {
+      const verts = [
+        [cx3 - hw, cy3 - hh, cz3 - hd], [cx3 + hw, cy3 - hh, cz3 - hd],
+        [cx3 + hw, cy3 + hh, cz3 - hd], [cx3 - hw, cy3 + hh, cz3 - hd],
+        [cx3 - hw, cy3 - hh, cz3 + hd], [cx3 + hw, cy3 - hh, cz3 + hd],
+        [cx3 + hw, cy3 + hh, cz3 + hd], [cx3 - hw, cy3 + hh, cz3 + hd]
+      ].map((v) => proj(v[0], v[1], v[2]));
+
+      const edges = [
+        [0, 1], [1, 2], [2, 3], [3, 0],
+        [4, 5], [5, 6], [6, 7], [7, 4],
+        [0, 4], [1, 5], [2, 6], [3, 7]
+      ];
+
+      if (fill) {
+        ctx.fillStyle = fill;
+        ctx.beginPath();
+        [0, 1, 2, 3].forEach((idx, k) => (k === 0 ? ctx.moveTo(verts[idx].x, verts[idx].y) : ctx.lineTo(verts[idx].x, verts[idx].y)));
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        [4, 5, 6, 7].forEach((idx, k) => (k === 0 ? ctx.moveTo(verts[idx].x, verts[idx].y) : ctx.lineTo(verts[idx].x, verts[idx].y)));
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = lw;
+      edges.forEach(([a, b]) => {
+        ctx.beginPath();
+        ctx.moveTo(verts[a].x, verts[a].y);
+        ctx.lineTo(verts[b].x, verts[b].y);
+        ctx.stroke();
+      });
+    };
+
+    const controller = attachVisibleLoop(canvas, (ctx, w, h, ts) => {
+      ctx.clearRect(0, 0, w, h);
+      const t = prefersReducedMotion() ? 0.4 : ts * 0.001;
+      if (!state.dragging && ts > state.manualUntil) {
+        state.targetYaw = 0.42 + Math.sin(t * 0.45) * 0.24;
+      }
+      state.yaw += (state.targetYaw - state.yaw) * 0.08;
+      state.pitch += (state.targetPitch - state.pitch) * 0.08;
+
+      const cx = w * 0.5;
+      const cy = h * 0.51;
+      const scale = Math.min(w * 0.24, h * 0.34);
+      const proj = (x, y, z) => project3D(x, y, z, state.yaw, state.pitch, scale, cx, cy);
+      const activeCfg = stageMeta[state.stage] || stageMeta[2];
+
+      // Radial stage ambient aura
+      const auraCenter = proj(0, activeCfg.y, 0);
+      const aura = ctx.createRadialGradient(auraCenter.x, auraCenter.y, 4, auraCenter.x, auraCenter.y, scale * 1.45);
+      aura.addColorStop(0, hexToRgba(activeCfg.accent, 0.22));
+      aura.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = aura;
+      ctx.fillRect(0, 0, w, h);
+
+      // Horizontal geological strata rings along the vertical shaft
+      [
+        { y: -0.78, r: 0.92, s: 8, c: 'rgba(103, 226, 155, 0.34)' },
+        { y: -0.24, r: 0.72, s: 4, c: 'rgba(232, 172, 63, 0.24)' },
+        { y: 0.24, r: 0.84, s: 8, c: 'rgba(154, 215, 234, 0.34)' },
+        { y: 0.72, r: 1.02, s: 6, c: 'rgba(227, 132, 87, 0.34)' }
+      ].forEach((lvl, idx) => {
+        const isSel = idx === state.stage;
+        drawRing(
+          ctx,
+          proj,
+          lvl.r,
+          lvl.y,
+          lvl.s,
+          isSel ? hexToRgba(activeCfg.accent, 0.88) : lvl.c,
+          isSel ? 1.8 : 1.0,
+          idx === 3 ? t * 0.35 : (idx === 1 ? -t * 0.5 : 0)
+        );
+      });
+
+      // Vertical dual-shaft 3D structural guide tower
+      const railCorners = [[-0.28, -0.22], [0.28, -0.22], [0.28, 0.22], [-0.28, 0.22]];
+      railCorners.forEach(([rx, rz]) => {
+        const topP = proj(rx, -0.92, rz);
+        const botP = proj(rx, 0.84, rz);
+        ctx.beginPath();
+        ctx.moveTo(topP.x, topP.y);
+        ctx.lineTo(botP.x, botP.y);
+        ctx.strokeStyle = 'rgba(154, 215, 234, 0.38)';
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+      });
+
+      // Shaft collar cross-ties
+      [-0.86, -0.45, 0.0, 0.45, 0.82].forEach((sy) => {
+        drawCuboid(ctx, proj, 0, sy, 0, 0.28, 0.015, 0.22, 'rgba(210, 228, 240, 0.22)', null, 0.8);
+      });
+
+      // -2,450m Stope Crosscut Vein Gallery (Stage 0)
+      drawCuboid(
+        ctx,
+        proj,
+        -0.54,
+        0.72,
+        0.1,
+        0.38,
+        0.11,
+        0.22,
+        state.stage === 0 ? '#E38457' : 'rgba(227, 132, 87, 0.5)',
+        state.stage === 0 ? 'rgba(227, 132, 87, 0.16)' : 'rgba(227, 132, 87, 0.06)',
+        state.stage === 0 ? 1.5 : 1.0
+      );
+
+      // -1,950m Subterranean Gyratory Crusher Rotor (Stage 1)
+      drawRing(
+        ctx,
+        proj,
+        0.44,
+        0.22,
+        10,
+        state.stage === 1 ? '#9AD7EA' : 'rgba(154, 215, 234, 0.5)',
+        state.stage === 1 ? 1.6 : 1.0,
+        t * 1.4
+      );
+      drawRing(
+        ctx,
+        proj,
+        0.24,
+        0.29,
+        6,
+        state.stage === 1 ? '#FFD470' : 'rgba(232, 172, 63, 0.45)',
+        1.2,
+        -t * 2.1
+      );
+
+      // Surface Headframe Pulley Sheave Wheels (y = -0.94)
+      [-0.14, 0.14].forEach((sx, idx) => {
+        const sheavePt = proj(sx, -0.96, 0);
+        const rPx = 9.5 * sheavePt.p;
+        ctx.beginPath();
+        ctx.arc(sheavePt.x, sheavePt.y, rPx, 0, Math.PI * 2);
+        ctx.strokeStyle = state.stage === 2 ? '#FFD470' : 'rgba(232, 172, 63, 0.72)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        const spokeAng = t * (idx === 0 ? 3.2 : -3.2);
+        for (let s = 0; s < 3; s++) {
+          const a = spokeAng + (s * Math.PI) / 3;
+          ctx.beginPath();
+          ctx.moveTo(sheavePt.x - Math.cos(a) * rPx, sheavePt.y - Math.sin(a) * rPx);
+          ctx.lineTo(sheavePt.x + Math.cos(a) * rPx, sheavePt.y + Math.sin(a) * rPx);
+          ctx.strokeStyle = 'rgba(255, 212, 112, 0.5)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      });
+
+      // Dual Counter-Balanced Skip Cages + Hoist Ropes (Stage 2)
+      const skipSwing = Math.sin(t * 1.25) * 0.62;
+      const skips = [
+        { x: -0.14, y: skipSwing, loaded: Math.cos(t * 1.25) <= 0 },
+        { x: 0.14, y: -skipSwing, loaded: Math.cos(t * 1.25) > 0 }
+      ];
+      skips.forEach((sk) => {
+        const ropeTop = proj(sk.x, -0.94, 0);
+        const cageTop = proj(sk.x, sk.y - 0.1, 0);
+        ctx.beginPath();
+        ctx.moveTo(ropeTop.x, ropeTop.y);
+        ctx.lineTo(cageTop.x, cageTop.y);
+        ctx.strokeStyle = sk.loaded ? 'rgba(255, 212, 112, 0.75)' : 'rgba(154, 215, 234, 0.42)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        drawCuboid(
+          ctx,
+          proj,
+          sk.x,
+          sk.y,
+          0,
+          0.1,
+          0.11,
+          0.12,
+          sk.loaded ? '#FFD470' : '#9AD7EA',
+          sk.loaded ? 'rgba(232, 172, 63, 0.34)' : 'rgba(154, 215, 234, 0.14)',
+          1.45
+        );
+      });
+
+      // Kinetic Ascending Ore Telemetry Particles along shaft
+      orePackets.forEach((pkt) => {
+        const cycle = (pkt.offset + t * 0.32) % 1;
+        const py = 0.76 - cycle * 1.56;
+        const pt = proj(pkt.lane * 0.65, py, Math.sin(cycle * 9 + pkt.offset * 6) * 0.08);
+        ctx.fillStyle = py < -0.5 ? '#67E29B' : (py > 0.25 ? '#E38457' : '#FFD470');
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pkt.size * pt.p, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Surface Electrowinning Busbar Tank Spokes (Stage 3)
+      if (state.stage === 3) {
+        for (let b = 0; b < 6; b++) {
+          const ang = (b / 6) * Math.PI * 2 + t * 0.45;
+          const p0 = proj(0, -0.78, 0);
+          const p1 = proj(Math.cos(ang) * 0.9, -0.78, Math.sin(ang) * 0.9);
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+          ctx.strokeStyle = 'rgba(103, 226, 155, 0.55)';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+      }
+
+      // Active Focus Target Horizon Label inside 3D Viewport
+      const focusPt = proj(0.96, activeCfg.y, 0);
+      ctx.font = '700 9.5px "IBM Plex Mono", monospace';
+      const labelTxt = activeCfg.tag;
+      const tw = ctx.measureText(labelTxt).width;
+      const bx = Math.min(w - tw - 16, Math.max(10, focusPt.x - tw * 0.4));
+      const by = Math.max(28, Math.min(h - 14, focusPt.y));
+      ctx.fillStyle = 'rgba(5, 8, 15, 0.86)';
+      ctx.fillRect(bx - 5, by - 10, tw + 10, 15);
+      ctx.strokeStyle = hexToRgba(activeCfg.accent, 0.75);
+      ctx.lineWidth = 1;
+      ctx.strokeRect(bx - 5, by - 10, tw + 10, 15);
+      ctx.fillStyle = activeCfg.accent;
+      ctx.fillText(labelTxt, bx, by + 1);
+    });
+
+    return {
+      setStage: (nextStage) => {
+        const s = Math.max(0, Math.min(stageMeta.length - 1, nextStage | 0));
+        state.stage = s;
+        state.targetYaw = 0.4 + (s - 1.5) * 0.28;
+        state.targetPitch = 0.24 + s * 0.08;
+        state.manualUntil = performance.now() + 2600;
+        if (controller) controller.redraw();
+      }
+    };
+  }
+
   global.TerraMine3D = {
     initSubterraneanHero3D,
     initCrystalPolyhedron3D,
     initSubsurfaceVoxel3D,
     initExplorationAtlasGlobe3D,
+    initOpsHoistCircuit3D,
     initTopoLidarCanvas,
     initVoidChasmCanvas,
     initBoreholeLaserCanvas,

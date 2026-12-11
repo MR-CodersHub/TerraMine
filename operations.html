@@ -172,56 +172,125 @@
   <main id="main-content">
 
     <!-- SECTION 1: MINING OPERATIONS CINEMATIC INTRODUCTION -->
-    <section class="tm-section tm-section--hero" id="ops-hero">
+    <section class="tm-section tm-section--hero tm-ops-hero" id="ops-hero">
       <div class="tm-hero-backdrop" aria-hidden="true">
-        <img src="https://images.unsplash.com/photo-1766934697091-9c2c803b05d6?auto=format&fit=crop&w=1400&q=80" alt="" />
-        <div class="tm-hero-scrim"></div>
+        <img src="https://images.unsplash.com/photo-1766934697091-9c2c803b05d6?auto=format&fit=crop&w=1400&q=80" alt="Illuminated deep subterranean mine haulage corridor and vertical shaft operations drift" />
+        <div class="tm-ops-scrim"></div>
       </div>
+      <div class="tm-lidar-sweep" aria-hidden="true"></div>
       <canvas class="tm-hero-canvas tm-ambient-canvas" aria-hidden="true"></canvas>
 
       <div class="tm-container">
-        <div class="tm-home-hero-grid">
-          <div>
-            <div class="tm-eyebrow tm-hero-animate">01 // CONTINUOUS PRODUCTION CIRCUITS</div>
-            <h1 class="tm-h1 tm-hero-animate tm-hero-animate-1">
-              Subterranean Flow From <span class="tm-text-molten">Stope to Cathode</span>
-            </h1>
-            <p class="tm-lead tm-hero-animate tm-hero-animate-2" style="margin-top:20px;">
-              Integrated vertical hoisting, underground primary crushing, and closed-circuit hydrometallurgy transform fractured basalt ore into 99.99% refined metals without waste-dam discharge.
-            </p>
-            <div class="tm-btn-row tm-hero-animate tm-hero-animate-3" style="margin-top:28px;">
-              <a class="tm-btn tm-btn--primary" href="#extraction-process" data-magnetic>Inspect Extraction Stages &darr;</a>
-              <a class="tm-btn tm-btn--outline" href="#infra-slider">Tour Facilities</a>
+        <div class="tm-ops-hero-grid">
+          <div class="tm-ops-editorial">
+            <div>
+              <div class="tm-eyebrow tm-hero-animate">CONTINUOUS PRODUCTION CIRCUITS</div>
+              <h1 class="tm-ops-h1 tm-hero-animate tm-hero-animate-1">
+                Subterranean Flow From <span class="tm-text-molten">Stope to Cathode</span>
+              </h1>
+              <p class="tm-ops-lead tm-hero-animate tm-hero-animate-2">
+                Integrated vertical hoisting, underground primary crushing, and closed-circuit hydrometallurgy transform fractured basalt ore into 99.99% refined metals without waste-dam discharge.
+              </p>
+              <div class="tm-btn-row tm-hero-animate tm-hero-animate-3" style="margin-top:20px;">
+                <a class="tm-btn tm-btn--primary tm-btn--octa" href="#extraction-process" data-magnetic>Inspect Extraction Stages &darr;</a>
+                <a class="tm-btn tm-btn--outline" href="#infra-slider">Tour Facilities</a>
+              </div>
+            </div>
+
+            <div class="tm-ops-stat-grid tm-hero-animate tm-hero-animate-4">
+              <div class="tm-ops-stat-card" style="--stat-accent:#E8AC3F; --bar-pct:94%;">
+                <div class="tm-ops-stat-head">
+                  <span class="tm-ops-stat-num">2,450<small>m</small></span>
+                  <div class="tm-ops-stat-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2V22M6 6H18M6 18H18"/><rect x="9" y="8" width="6" height="8" rx="1"/></svg>
+                  </div>
+                </div>
+                <div class="tm-ops-stat-label">Hoist Shaft Rating</div>
+                <div class="tm-ops-stat-bar"><div class="tm-ops-stat-fill"></div></div>
+              </div>
+
+              <div class="tm-ops-stat-card" style="--stat-accent:#9AD7EA; --bar-pct:90%;">
+                <div class="tm-ops-stat-head">
+                  <span class="tm-ops-stat-num">4,200<small>t/h</small></span>
+                  <div class="tm-ops-stat-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7"/><circle cx="12" cy="12" r="3.5"/></svg>
+                  </div>
+                </div>
+                <div class="tm-ops-stat-label">Mill Throughput</div>
+                <div class="tm-ops-stat-bar"><div class="tm-ops-stat-fill"></div></div>
+              </div>
+
+              <div class="tm-ops-stat-card" style="--stat-accent:#E38457; --bar-pct:100%;">
+                <div class="tm-ops-stat-head">
+                  <span class="tm-ops-stat-num">99.99<small>%</small></span>
+                  <div class="tm-ops-stat-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12,2 20,8 17,21 7,21 4,8"/><polyline points="9,12.5 11.4,15 15.5,10"/></svg>
+                  </div>
+                </div>
+                <div class="tm-ops-stat-label">LME Cathode Purity</div>
+                <div class="tm-ops-stat-bar"><div class="tm-ops-stat-fill"></div></div>
+              </div>
             </div>
           </div>
 
-          <div class="tm-telemetry-card tm-strata-plate tm-hero-animate tm-hero-animate-2">
+          <aside class="tm-ops-circuit-deck tm-strata-plate tm-hero-animate tm-hero-animate-2" aria-label="Interactive 3D Subterranean Skip-Hoist &amp; Production Console">
             <span class="tm-strata-seam" aria-hidden="true"></span>
-            <span class="tm-tag tm-tag--gold" style="margin-bottom:16px;">VERTICAL SHAFT METRICS</span>
-            <div class="tm-telemetry-row">
-              <span class="tm-telemetry-label">Hoist Depth Rating</span>
-              <span class="tm-telemetry-val">2,450 Meters</span>
-            </div>
-            <div class="tm-telemetry-row">
-              <span class="tm-telemetry-label">Mill Throughput</span>
-              <span class="tm-telemetry-val tm-text-quartz">4,200 t/hr</span>
-            </div>
-            <div class="tm-telemetry-row">
-              <span class="tm-telemetry-label">Recovery Yield</span>
-              <span class="tm-telemetry-val" style="color:var(--accent-gold);">96.8% Cu / 97.4% Au</span>
-            </div>
-            <div class="tm-telemetry-row">
-              <span class="tm-telemetry-label">Paste Backfill Ratio</span>
-              <span class="tm-telemetry-val">100% Stope Void Fill</span>
-            </div>
-            <div class="tm-seismic-scope">
-              <div class="tm-seismic-head">
-                <span>HOIST &amp; CRUSHER VIBRATION</span>
-                <span>NOMINAL // 96.4% UPTIME</span>
+            <div class="tm-ops-deck-header">
+              <div>
+                <div class="tm-ops-deck-title">VERTICAL SHAFT &amp; MILL CONSOLE</div>
+                <div class="tm-ops-deck-sub">Real-Time Skip-to-Cathode Telemetry</div>
               </div>
-              <canvas class="tm-seismic-canvas" aria-hidden="true"></canvas>
+              <span class="tm-voxel-live">
+                <span class="tm-diamond-dot" aria-hidden="true"></span>
+                <span>96.4% CIRCUIT LIVE</span>
+              </span>
             </div>
-          </div>
+
+            <div class="tm-ops-viewport">
+              <div class="tm-ops-scan-bar" aria-hidden="true"></div>
+              <canvas id="ops-circuit-canvas" class="tm-ops-canvas" aria-label="Interactive 3D vertical skip hoist and gyratory crusher visualization"></canvas>
+              <span class="tm-mono tm-voxel-hud-tl">DRAG TO ORBIT 3D SHAFT</span>
+              <span class="tm-mono tm-voxel-hud-tr" data-ops-hero-depth>24-MW SKIP // 18 M/S</span>
+            </div>
+
+            <div class="tm-ops-readout" data-ops-hero-readout>
+              <div class="tm-ops-readout-top">
+                <strong data-ops-hero-title>Dual-Skip Production Hoist</strong>
+                <span class="tm-mono tm-ops-metric-pill" data-ops-hero-metric>4,200 T/HR PEAK</span>
+              </div>
+              <p class="tm-ops-desc" data-ops-hero-desc>Balanced 24-MW electric friction hoists elevate sulfide ore skips 2,450 meters vertically with regenerative drive braking recovery.</p>
+              <div class="tm-ops-drive-strip">
+                <div class="tm-ops-drive-bars" aria-hidden="true">
+                  <span class="tm-drive-bar"></span><span class="tm-drive-bar"></span><span class="tm-drive-bar"></span><span class="tm-drive-bar"></span><span class="tm-drive-bar"></span>
+                  <span class="tm-drive-bar"></span><span class="tm-drive-bar"></span><span class="tm-drive-bar"></span><span class="tm-drive-bar"></span><span class="tm-drive-bar"></span>
+                </div>
+                <span class="tm-mono tm-ops-drive-note">100% PASTE BACKFILL // ZERO WASTE DAM</span>
+              </div>
+            </div>
+
+            <div class="tm-ops-tabs" role="tablist" aria-label="Inspect Vertical Extraction Horizon">
+              <button type="button" role="tab" aria-selected="false" class="tm-ops-tab" data-ops-hero-tab="0"
+                data-o-title="Autonomous Electric Stope Mucking"
+                data-o-depth="-2,450M ORE STOPE"
+                data-o-metric="96.8% Cu // 97.4% Au"
+                data-o-desc="Precision electronic micro-blasting and zero-entry battery LHD haulers feed primary sulfide rock into rock-breaker pockets with &lt;4.5% dilution.">01 STOPE</button>
+              <button type="button" role="tab" aria-selected="false" class="tm-ops-tab" data-ops-hero-tab="1"
+                data-o-title="Subterranean Gyratory Crusher"
+                data-o-depth="-1,950M CRUSH CHAMBER"
+                data-o-metric="&lt; 120MM SIZING"
+                data-o-desc="Acoustic-lined underground crushing chambers reduce run-of-mine sulfide blocks below 120mm before surge bunker skip loading.">02 CRUSHER</button>
+              <button type="button" role="tab" aria-selected="true" class="tm-ops-tab is-active" data-ops-hero-tab="2"
+                data-o-title="Dual-Skip Production Hoist"
+                data-o-depth="24-MW SKIP // 18 M/S"
+                data-o-metric="4,200 T/HR PEAK"
+                data-o-desc="Balanced 24-MW electric friction hoists elevate sulfide ore skips 2,450 meters vertically with regenerative drive braking recovery.">03 HOIST</button>
+              <button type="button" role="tab" aria-selected="false" class="tm-ops-tab" data-ops-hero-tab="3"
+                data-o-title="Closed-Circuit Electrowinning"
+                data-o-depth="0M HYDRO REFINERY"
+                data-o-metric="99.99% LME GRADE"
+                data-o-desc="Closed hydrometallurgical tanks refine cathode copper while dry-tailings cemented paste pumps cleanly back into mined stopes.">04 REFINERY</button>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -229,52 +298,172 @@
     <!-- SECTION 2: MINERAL EXTRACTION PROCESSES (INTERACTIVE PIPELINE) -->
     <section class="tm-section tm-section--alt" id="extraction-process">
       <div class="tm-container">
-        <div class="tm-section-head">
+        <div class="tm-ops-head tm-reveal">
           <div>
-            <div class="tm-eyebrow">02 // SUBSURFACE EXTRACTION SEQUENCE</div>
+            <div class="tm-eyebrow">SUBSURFACE EXTRACTION SEQUENCE</div>
             <h2 class="tm-h2">Interactive Blast-to-Hoist Extraction Pipeline</h2>
           </div>
-          <p class="tm-body">Select each operational phase below to examine how precision micro-blasting and autonomous electric loading minimize dilution.</p>
+          <p class="tm-ops-sub">
+            Select an operational phase below to examine how millisecond micro-blasting, zero-entry electric loading, and cemented paste backfill eliminate dilution.
+          </p>
         </div>
 
-        <div class="tm-tabs-layout">
-          <div class="tm-tab-buttons" role="tablist" aria-label="Extraction Stages">
-            <button type="button" class="tm-tab-btn is-active" data-ops-stage="blast">01 · Micro-Seismic Precision Blast</button>
-            <button type="button" class="tm-tab-btn" data-ops-stage="lhd">02 · Autonomous Electric LHD</button>
-            <button type="button" class="tm-tab-btn" data-ops-stage="crush">03 · Underground Jaw Crushing</button>
-            <button type="button" class="tm-tab-btn" data-ops-stage="backfill">04 · Structural Paste Backfill</button>
+        <div class="tm-extract-console tm-strata-plate tm-reveal">
+          <span class="tm-strata-seam" aria-hidden="true"></span>
+          <div class="tm-extract-rail" role="tablist" aria-label="Extraction Stages">
+            <button type="button" class="tm-extract-tab is-active" data-ops-stage="blast" role="tab" aria-selected="true">
+              <span class="tm-tab-meta tm-mono">STAGE 01 · -2,450M FRAGMENTATION</span>
+              <strong>Micro-Seismic Precision Blast</strong>
+            </button>
+            <button type="button" class="tm-extract-tab" data-ops-stage="lhd" role="tab" aria-selected="false">
+              <span class="tm-tab-meta tm-mono">STAGE 02 · -2,180M ZERO-ENTRY</span>
+              <strong>Autonomous Electric LHD</strong>
+            </button>
+            <button type="button" class="tm-extract-tab" data-ops-stage="crush" role="tab" aria-selected="false">
+              <span class="tm-tab-meta tm-mono">STAGE 03 · -1,950M REDUCTION</span>
+              <strong>Underground Jaw Crushing</strong>
+            </button>
+            <button type="button" class="tm-extract-tab" data-ops-stage="backfill" role="tab" aria-selected="false">
+              <span class="tm-tab-meta tm-mono">STAGE 04 · CLOSED STOPE FILL</span>
+              <strong>Structural Paste Backfill</strong>
+            </button>
           </div>
 
-          <div class="tm-card" style="padding:clamp(24px, 3vw, 38px);">
+          <div class="tm-extract-stage">
             <div data-ops-panel="blast">
-              <div class="tm-grid-2">
-                <div>
-                  <span class="tm-tag tm-tag--copper">PHASE 01 · FRAGMENTATION</span>
-                  <h3 class="tm-h3" style="margin-top:12px;">Electronic Delay Micro-Blasting</h3>
-                  <p class="tm-body" style="margin-top:12px;">Programmable millisecond electronic detonators fracture only target sulfide veins while leaving surrounding basalt host walls mechanically intact—cutting waste rock dilution below 4.5%.</p>
+              <div class="tm-extract-grid">
+                <div class="tm-extract-copy">
+                  <div class="tm-extract-badge-row">
+                    <span class="tm-tag tm-tag--copper">PHASE 01 · FRAGMENTATION</span>
+                    <span class="tm-mono tm-extract-live">1MS SYNCHRONIZED DELAY</span>
+                  </div>
+                  <h3>Electronic Delay Micro-Blasting</h3>
+                  <p>Programmable millisecond electronic detonators fracture only target sulfide veins while leaving surrounding basalt host walls mechanically intact—cutting waste rock dilution below 4.5%.</p>
+                  <div class="tm-ops-kpis">
+                    <div class="tm-ops-kpi"><span class="tm-mono">DILUTION CUT</span><strong>&lt; 4.5% Waste</strong></div>
+                    <div class="tm-ops-kpi"><span class="tm-mono">DETONATION</span><strong>1 ms Grid Sync</strong></div>
+                    <div class="tm-ops-kpi"><span class="tm-mono">HOST STABILITY</span><strong>98.4% Intact</strong></div>
+                  </div>
+                  <div class="tm-extract-meter">
+                    <div class="tm-extract-meter-top tm-mono">
+                      <span><i class="tm-signal-dot" aria-hidden="true"></i>SEISMIC ENVELOPE CONTROL</span>
+                      <strong>99.2% TARGET LOCK</strong>
+                    </div>
+                    <div class="tm-ops-bar-track"><span class="tm-ops-bar-fill" style="--fill-w:99%;"></span></div>
+                  </div>
                 </div>
-                <div class="tm-media-frame" style="aspect-ratio:16 / 10;">
-                  <img src="https://images.unsplash.com/photo-1766934697274-4338376696d2?auto=format&fit=crop&w=1200&q=80" alt="Historic to modern portal shaft entrance into subterranean drifts" loading="lazy" />
+                <div class="tm-extract-media tm-strata-plate">
+                  <img src="https://images.unsplash.com/photo-1782067171058-14513a280146?auto=format&fit=crop&w=1200&q=85" alt="Subterranean gallery rock wall excavation corridor during controlled blasting preparation" loading="lazy" />
+                  <div class="tm-media-overlay"></div>
+                  <div class="tm-ops-stage-scan" aria-hidden="true"></div>
+                  <span class="tm-recon-badge tm-mono">STOPE LEVEL // -2,450M BLASTING</span>
+                  <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.unsplash.com/photo-1782067171058-14513a280146?auto=format&fit=crop&w=1200&q=85" data-zoom-caption="Subterranean Extraction Gallery (-2,450m Precision Face)" aria-label="Zoom subterranean gallery excavation photo">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                  </button>
                 </div>
               </div>
             </div>
 
             <div data-ops-panel="lhd" hidden>
-              <span class="tm-tag tm-tag--gold">PHASE 02 · HAULAGE</span>
-              <h3 class="tm-h3" style="margin-top:12px;">Zero-Entry Battery Load-Haul-Dump</h3>
-              <p class="tm-body" style="margin-top:12px;">Immediately after automated gas clearing, 18.5-ton battery LHDs navigate via LiDAR SLAM through dark drifts, delivering ore into vertical ore passes without exposing human operators to unstable stope brows.</p>
+              <div class="tm-extract-grid">
+                <div class="tm-extract-copy">
+                  <div class="tm-extract-badge-row">
+                    <span class="tm-tag tm-tag--gold">PHASE 02 · HAULAGE</span>
+                    <span class="tm-mono tm-extract-live">LIDAR SLAM TELE-REMOTE</span>
+                  </div>
+                  <h3>Zero-Entry Battery Load-Haul-Dump</h3>
+                  <p>Immediately after automated gas clearing, 18.5-ton battery LHDs navigate via LiDAR SLAM through dark drifts, delivering ore into vertical ore passes without exposing human operators to unstable stope brows.</p>
+                  <div class="tm-ops-kpis">
+                    <div class="tm-ops-kpi"><span class="tm-mono">PAYLOAD CLASS</span><strong>18.5 Ton LFP</strong></div>
+                    <div class="tm-ops-kpi"><span class="tm-mono">VENT REDUCTION</span><strong>-44% Airflow</strong></div>
+                    <div class="tm-ops-kpi"><span class="tm-mono">DIESEL EMISSION</span><strong>0.0 g/km</strong></div>
+                  </div>
+                  <div class="tm-extract-meter">
+                    <div class="tm-extract-meter-top tm-mono">
+                      <span><i class="tm-signal-dot" aria-hidden="true"></i>AUTONOMOUS SLAM NAVIGATION</span>
+                      <strong>±2.0 CM PATH</strong>
+                    </div>
+                    <div class="tm-ops-bar-track"><span class="tm-ops-bar-fill" style="--fill-w:95%;"></span></div>
+                  </div>
+                </div>
+                <div class="tm-extract-media tm-strata-plate">
+                  <img src="https://images.unsplash.com/photo-1758143011530-e5b46487c4cc?auto=format&fit=crop&w=1200&q=85" alt="Heavy mining loader machinery operating across active bench ore extraction zone" loading="lazy" />
+                  <div class="tm-media-overlay"></div>
+                  <div class="tm-ops-stage-scan" aria-hidden="true"></div>
+                  <span class="tm-recon-badge tm-mono">ELECTRIC FLEET // ZERO-ENTRY MUCKING</span>
+                  <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.unsplash.com/photo-1758143011530-e5b46487c4cc?auto=format&fit=crop&w=1200&q=85" data-zoom-caption="Heavy Ore Loader Handling Fractured Sulfide Rock" aria-label="Zoom electric loader photo">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                  </button>
+                </div>
+              </div>
             </div>
 
             <div data-ops-panel="crush" hidden>
-              <span class="tm-tag tm-tag--quartz">PHASE 03 · PRIMARY REDUCTION</span>
-              <h3 class="tm-h3" style="margin-top:12px;">Subterranean Gyratory Crushers at -1,950m</h3>
-              <p class="tm-body" style="margin-top:12px;">Ore is reduced below 120mm inside acoustic-lined underground chambers before ascending the 24-MW skip hoist shaft at 18 meters per second.</p>
+              <div class="tm-extract-grid">
+                <div class="tm-extract-copy">
+                  <div class="tm-extract-badge-row">
+                    <span class="tm-tag tm-tag--quartz">PHASE 03 · PRIMARY REDUCTION</span>
+                    <span class="tm-mono tm-extract-live">ACOUSTIC CHAMBER -1,950M</span>
+                  </div>
+                  <h3>Subterranean Gyratory Crushers at -1,950m</h3>
+                  <p>Ore is reduced below 120mm inside acoustic-lined underground chambers before ascending the 24-MW dual-compartment skip hoist shaft smoothly at 18 meters per second.</p>
+                  <div class="tm-ops-kpis">
+                    <div class="tm-ops-kpi"><span class="tm-mono">CRUSH SETTING</span><strong>&lt; 120mm Jaw</strong></div>
+                    <div class="tm-ops-kpi"><span class="tm-mono">SKIP VELOCITY</span><strong>18 m/sec Up</strong></div>
+                    <div class="tm-ops-kpi"><span class="tm-mono">HOIST POWER</span><strong>24 MW Drive</strong></div>
+                  </div>
+                  <div class="tm-extract-meter">
+                    <div class="tm-extract-meter-top tm-mono">
+                      <span><i class="tm-signal-dot" aria-hidden="true"></i>PRIMARY POCKET FEED FLUX</span>
+                      <strong>4,200 T/HR PEAK</strong>
+                    </div>
+                    <div class="tm-ops-bar-track"><span class="tm-ops-bar-fill" style="--fill-w:92%;"></span></div>
+                  </div>
+                </div>
+                <div class="tm-extract-media tm-strata-plate">
+                  <img src="https://images.unsplash.com/photo-1711012604128-8339024a3e12?auto=format&fit=crop&w=1200&q=85" alt="Industrial mineral aggregate sizing plant and primary crushing feed bay" loading="lazy" />
+                  <div class="tm-media-overlay"></div>
+                  <div class="tm-ops-stage-scan" aria-hidden="true"></div>
+                  <span class="tm-recon-badge tm-mono">CRUSHING BAY // -1,950M POCKET</span>
+                  <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.unsplash.com/photo-1711012604128-8339024a3e12?auto=format&fit=crop&w=1200&q=85" data-zoom-caption="Primary Reduction Sizing &amp; Skip Surge Feed" aria-label="Zoom crushing facility photo">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                  </button>
+                </div>
+              </div>
             </div>
 
             <div data-ops-panel="backfill" hidden>
-              <span class="tm-tag tm-tag--gold">PHASE 04 · STABILIZATION</span>
-              <h3 class="tm-h3" style="margin-top:12px;">Cemented Dry-Tailings Paste Return</h3>
-              <p class="tm-body" style="margin-top:12px;">De-watered processing fines mix with low-carbon pozzolanic binder and flow back into excavated voids, locking regional rock pressure and eliminating surface tailings piles.</p>
+              <div class="tm-extract-grid">
+                <div class="tm-extract-copy">
+                  <div class="tm-extract-badge-row">
+                    <span class="tm-tag tm-tag--gold">PHASE 04 · STABILIZATION</span>
+                    <span class="tm-mono tm-extract-live">100% VOID RETURNED</span>
+                  </div>
+                  <h3>Cemented Dry-Tailings Paste Return</h3>
+                  <p>De-watered processing fines mix with low-carbon pozzolanic binder and flow back into excavated voids, locking regional rock pressure cleanly and eliminating surface tailings dams.</p>
+                  <div class="tm-ops-kpis">
+                    <div class="tm-ops-kpi"><span class="tm-mono">VOID RECOVERY</span><strong>100% Fill</strong></div>
+                    <div class="tm-ops-kpi"><span class="tm-mono">TAILINGS PILES</span><strong>Zero Surface</strong></div>
+                    <div class="tm-ops-kpi"><span class="tm-mono">H₂O RETURN</span><strong>94.6% Loop</strong></div>
+                  </div>
+                  <div class="tm-extract-meter">
+                    <div class="tm-extract-meter-top tm-mono">
+                      <span><i class="tm-signal-dot" aria-hidden="true"></i>POZZOLANIC PASTE CURE DENSITY</span>
+                      <strong>3.2 MPA LOCKED</strong>
+                    </div>
+                    <div class="tm-ops-bar-track"><span class="tm-ops-bar-fill" style="--fill-w:97%;"></span></div>
+                  </div>
+                </div>
+                <div class="tm-extract-media tm-strata-plate">
+                  <img src="https://images.unsplash.com/photo-1793078299304-5e20a437a2b3?auto=format&fit=crop&w=1200&q=85" alt="High-pressure steel backfill slurry distribution lines mounted on concrete stope bulkhead" loading="lazy" />
+                  <div class="tm-media-overlay"></div>
+                  <div class="tm-ops-stage-scan" aria-hidden="true"></div>
+                  <span class="tm-recon-badge tm-mono">CLOSED STOPE // PASTE RETURN LINE</span>
+                  <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.unsplash.com/photo-1793078299304-5e20a437a2b3?auto=format&fit=crop&w=1200&q=85" data-zoom-caption="Cemented Paste Backfill Distribution Manifold" aria-label="Zoom paste backfill line photo">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -284,37 +473,115 @@
     <!-- SECTION 3: PROCESSING & REFINEMENT CAPABILITIES -->
     <section class="tm-section tm-section--strata" id="processing">
       <div class="tm-container">
-        <div class="tm-section-head">
+        <div class="tm-ops-head tm-reveal">
           <div>
-            <div class="tm-eyebrow">03 // HYDROMETALLURGICAL FLOWSHEET</div>
+            <div class="tm-eyebrow">HYDROMETALLURGICAL FLOWSHEET</div>
             <h2 class="tm-h2">Closed-Circuit Ore Refinement</h2>
           </div>
-          <p class="tm-body">Four automated surface processing stages elevate run-of-mine rock into certified London Metal Exchange Grade-A cathodes and battery precursors.</p>
+          <p class="tm-ops-sub">
+            Four automated surface processing stages elevate run-of-mine rock into certified London Metal Exchange Grade-A cathodes and battery precursors.
+          </p>
         </div>
 
-        <div class="tm-flow-grid">
-          <article class="tm-card tm-reveal" style="padding:24px;">
-            <span class="tm-tag tm-tag--quartz">STAGE 01</span>
-            <h3 class="tm-h3" style="margin-top:14px;">HPGR &amp; SAG Milling</h3>
-            <p class="tm-body" style="margin-top:10px; font-size:0.9rem;">High-pressure grinding rolls micro-crack mineral grain boundaries using 28% less kWh per ton than conventional ball mills.</p>
-          </article>
-          <article class="tm-card tm-reveal tm-reveal-delay-1" style="padding:24px;">
-            <span class="tm-tag tm-tag--copper">STAGE 02</span>
-            <h3 class="tm-h3" style="margin-top:14px;">Sensor-Sorted Flotation</h3>
-            <p class="tm-body" style="margin-top:10px; font-size:0.9rem;">Laser XRT ore sorting rejects barren basalt early while column flotation cells concentrate copper-gold sulfides.</p>
-          </article>
-          <article class="tm-card tm-reveal tm-reveal-delay-2" style="padding:24px;">
-            <span class="tm-tag tm-tag--gold">STAGE 03</span>
-            <h3 class="tm-h3" style="margin-top:14px;">Bio-Leach Hydrometallurgy</h3>
-            <p class="tm-body" style="margin-top:10px; font-size:0.9rem;">Biodegradable glycine lixiviants dissolve precious and battery metals selectively with zero sodium cyanide usage.</p>
-          </article>
-          <article class="tm-card tm-reveal tm-reveal-delay-3" style="padding:24px; padding-bottom:20px;">
-            <div class="tm-media-frame" style="aspect-ratio:16 / 9; margin-bottom:14px;">
-              <img src="https://images.pexels.com/photos/6804260/pexels-photo-6804260.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Molten refined precious and industrial metal pour in metallurgical smelter" loading="lazy" />
-            </div>
-            <h3 class="tm-h3">99.99% Electrowinning</h3>
-            <p class="tm-body" style="margin-top:6px; font-size:0.9rem;">Hydro-powered electrolytic cells cast serialized ingots and copper cathodes.</p>
-          </article>
+        <div class="tm-hydro-wrap">
+          <div class="tm-hydro-bus" aria-hidden="true"><span class="tm-hydro-pulse"></span></div>
+          <div class="tm-hydro-grid">
+            <article class="tm-hydro-card tm-strata-plate tm-reveal" style="--hydro-accent:#9AD7EA;">
+              <span class="tm-strata-seam" aria-hidden="true"></span>
+              <div class="tm-hydro-top">
+                <span class="tm-hydro-hex tm-mono">01</span>
+                <span class="tm-hydro-pill tm-mono">-28% KWH</span>
+              </div>
+              <div class="tm-hydro-media">
+                <img src="https://images.unsplash.com/photo-1563229708-55d0a600b01d?auto=format&fit=crop&w=1200&q=85" alt="High-pressure grinding rolls and industrial comminution turbine drums" loading="lazy" />
+                <div class="tm-media-overlay"></div>
+                <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.unsplash.com/photo-1563229708-55d0a600b01d?auto=format&fit=crop&w=1200&q=85" data-zoom-caption="Stage 01 — HPGR &amp; SAG Comminution Line" aria-label="Zoom HPGR milling image">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                </button>
+              </div>
+              <div class="tm-hydro-body">
+                <h3>HPGR &amp; SAG Milling</h3>
+                <p>High-pressure grinding rolls micro-crack mineral grain boundaries cleanly using 28% less kWh per ton than conventional ball mills.</p>
+                <div class="tm-hydro-gauge"><span class="tm-hydro-gauge-fill" style="--gw:92%;"></span></div>
+                <div class="tm-hydro-foot tm-mono"><span>OUTPUT: &lt; 75 MICRON</span><strong>COMMINUTION</strong></div>
+              </div>
+            </article>
+
+            <article class="tm-hydro-card tm-strata-plate tm-reveal tm-reveal-delay-1" style="--hydro-accent:#E38457;">
+              <span class="tm-strata-seam" aria-hidden="true"></span>
+              <div class="tm-hydro-top">
+                <span class="tm-hydro-hex tm-mono">02</span>
+                <span class="tm-hydro-pill tm-mono">XRT LASER SORT</span>
+              </div>
+              <div class="tm-hydro-media">
+                <img src="https://images.unsplash.com/photo-1748002897584-af9200c9b181?auto=format&fit=crop&w=1200&q=85" alt="Spectral analytical separation cell validating sensor-sorted sulfide flotation concentrate" loading="lazy" />
+                <div class="tm-media-overlay"></div>
+                <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.unsplash.com/photo-1748002897584-af9200c9b181?auto=format&fit=crop&w=1200&q=85" data-zoom-caption="Stage 02 — Sensor-Sorted Flotation Assay" aria-label="Zoom flotation cell image">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                </button>
+              </div>
+              <div class="tm-hydro-body">
+                <h3>Sensor-Sorted Flotation</h3>
+                <p>Dual-energy XRT ore sorting rejects barren basalt host early while aerated column cells concentrate copper-gold sulfides.</p>
+                <div class="tm-hydro-gauge"><span class="tm-hydro-gauge-fill" style="--gw:96%;"></span></div>
+                <div class="tm-hydro-foot tm-mono"><span>REJECT: BARREN SILICA</span><strong>CONCENTRATION</strong></div>
+              </div>
+            </article>
+
+            <article class="tm-hydro-card tm-strata-plate tm-reveal tm-reveal-delay-2" style="--hydro-accent:#E8AC3F;">
+              <span class="tm-strata-seam" aria-hidden="true"></span>
+              <div class="tm-hydro-top">
+                <span class="tm-hydro-hex tm-mono">03</span>
+                <span class="tm-hydro-pill tm-mono">0% CYANIDE</span>
+              </div>
+              <div class="tm-hydro-media">
+                <img src="https://images.unsplash.com/photo-1747999060057-89b7a533f347?auto=format&fit=crop&w=1200&q=85" alt="Biodegradable organic glycine bio-leach chemical reaction glassware in laboratory" loading="lazy" />
+                <div class="tm-media-overlay"></div>
+                <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.unsplash.com/photo-1747999060057-89b7a533f347?auto=format&fit=crop&w=1200&q=85" data-zoom-caption="Stage 03 — Zero-Cyanide Glycine Leaching" aria-label="Zoom bio-leach laboratory photo">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                </button>
+              </div>
+              <div class="tm-hydro-body">
+                <h3>Bio-Leach Hydrometallurgy</h3>
+                <p>Biodegradable glycine amino-acid lixiviants dissolve precious and battery metals selectively under closed recovery loops.</p>
+                <div class="tm-hydro-gauge"><span class="tm-hydro-gauge-fill" style="--gw:98%;"></span></div>
+                <div class="tm-hydro-foot tm-mono"><span>RECOVERY: 98.4% YIELD</span><strong>EXTRACTION</strong></div>
+              </div>
+            </article>
+
+            <article class="tm-hydro-card tm-strata-plate tm-reveal tm-reveal-delay-3" style="--hydro-accent:#67E29B;">
+              <span class="tm-strata-seam" aria-hidden="true"></span>
+              <div class="tm-hydro-top">
+                <span class="tm-hydro-hex tm-mono">04</span>
+                <span class="tm-hydro-pill tm-mono">LME GRADE-A</span>
+              </div>
+              <div class="tm-hydro-media">
+                <img src="https://images.unsplash.com/photo-1751979127789-9730a5e18459?auto=format&fit=crop&w=1200&q=85" alt="Incandescent refined metal pour and serialized cathode ingot furnace operation" loading="lazy" />
+                <div class="tm-media-overlay"></div>
+                <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.unsplash.com/photo-1751979127789-9730a5e18459?auto=format&fit=crop&w=1200&q=85" data-zoom-caption="Stage 04 — 99.99% Electrolytic Cathode Casting" aria-label="Zoom molten metal refining photo">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                </button>
+              </div>
+              <div class="tm-hydro-body">
+                <h3>99.99% Electrowinning</h3>
+                <p>Hydro-powered electrolytic cells plate serialized high-conductivity copper cathodes and cobalt-nickel hydroxide lots.</p>
+                <div class="tm-hydro-gauge"><span class="tm-hydro-gauge-fill" style="--gw:100%;"></span></div>
+                <div class="tm-hydro-foot tm-mono"><span>PURITY: 99.99% CATHODE</span><strong>REFINING</strong></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="tm-hydro-flow-bar tm-reveal">
+            <span class="tm-mono">RUN-OF-MINE</span>
+            <svg width="26" height="10" viewBox="0 0 26 10" fill="none" aria-hidden="true"><line class="tm-flow-dash" x1="0" y1="5" x2="21" y2="5" stroke="#9AD7EA" stroke-width="1.5"/><polyline points="17,1.5 22,5 17,8.5" stroke="#9AD7EA" stroke-width="1.3"/></svg>
+            <span class="tm-mono">HPGR CRUSH</span>
+            <svg width="26" height="10" viewBox="0 0 26 10" fill="none" aria-hidden="true"><line class="tm-flow-dash" x1="0" y1="5" x2="21" y2="5" stroke="#E38457" stroke-width="1.5"/><polyline points="17,1.5 22,5 17,8.5" stroke="#E38457" stroke-width="1.3"/></svg>
+            <span class="tm-mono">XRT FLOTATION</span>
+            <svg width="26" height="10" viewBox="0 0 26 10" fill="none" aria-hidden="true"><line class="tm-flow-dash" x1="0" y1="5" x2="21" y2="5" stroke="#E8AC3F" stroke-width="1.5"/><polyline points="17,1.5 22,5 17,8.5" stroke="#E8AC3F" stroke-width="1.3"/></svg>
+            <span class="tm-mono">BIO-LEACH OX</span>
+            <svg width="26" height="10" viewBox="0 0 26 10" fill="none" aria-hidden="true"><line class="tm-flow-dash" x1="0" y1="5" x2="21" y2="5" stroke="#67E29B" stroke-width="1.5"/><polyline points="17,1.5 22,5 17,8.5" stroke="#67E29B" stroke-width="1.3"/></svg>
+            <strong class="tm-mono" style="color:var(--accent-gold);">99.99% LME DISPATCH</strong>
+          </div>
         </div>
       </div>
     </section>
@@ -322,33 +589,95 @@
     <!-- SECTION 4: MATERIAL HANDLING AND TRANSPORTATION -->
     <section class="tm-section tm-section--alt" id="material-handling">
       <div class="tm-container">
-        <div class="tm-home-hero-grid">
-          <div class="tm-reveal">
-            <div class="tm-eyebrow">04 // OVERLAND CONVEYOR &amp; LOGISTICS</div>
+        <div class="tm-ops-head tm-reveal">
+          <div>
+            <div class="tm-eyebrow">OVERLAND CONVEYOR &amp; LOGISTICS</div>
             <h2 class="tm-h2">Electrified Material Corridors</h2>
-            <p class="tm-body" style="margin-top:14px;">
-              Enclosed regenerative belt conveyors traverse rugged mountain slopes, feeding electrified rail terminals while generating net downhill braking power back into site microgrids.
-            </p>
-            <div class="tm-stat-strip">
-              <div>
-                <div class="tm-stat-num" data-count="18.4" data-decimals="1" data-suffix=" km">0</div>
-                <div class="tm-stat-label">Enclosed Belt Corridor</div>
+          </div>
+          <p class="tm-ops-sub">
+            Enclosed regenerative belt conveyors traverse alpine ridges seamlessly, feeding electric railheads while returning net downhill braking power directly to site microgrids.
+          </p>
+        </div>
+
+        <div class="tm-corridor-grid">
+          <div class="tm-corridor-dossier tm-reveal">
+            <div class="tm-corridor-stats">
+              <div class="tm-ops-stat-card tm-ops-stat-card--surface" style="--stat-accent:#E8AC3F; --bar-pct:88%;">
+                <div class="tm-ops-stat-head">
+                  <span class="tm-stat-num" data-count="18.4" data-decimals="1" data-suffix=" km">0</span>
+                  <div class="tm-corridor-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 16L9 10L15 14L21 8"/><polyline points="17,8 21,8 21,12"/></svg>
+                  </div>
+                </div>
+                <div class="tm-corridor-label">Enclosed Belt Corridor</div>
+                <div class="tm-plaque-bar"><div class="tm-plaque-bar-fill"></div></div>
               </div>
-              <div>
-                <div class="tm-stat-num" data-count="4.2" data-decimals="1" data-suffix=" MW">0</div>
-                <div class="tm-stat-label">Regen Braking Output</div>
+
+              <div class="tm-ops-stat-card tm-ops-stat-card--surface" style="--stat-accent:#9AD7EA; --bar-pct:94%;">
+                <div class="tm-ops-stat-head">
+                  <span class="tm-stat-num" data-count="4.2" data-decimals="1" data-suffix=" MW">0</span>
+                  <div class="tm-corridor-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13,2 4,14 12,14 11,22 20,10 12,10"/></svg>
+                  </div>
+                </div>
+                <div class="tm-corridor-label">Regen Braking Output</div>
+                <div class="tm-plaque-bar"><div class="tm-plaque-bar-fill"></div></div>
               </div>
-              <div>
-                <div class="tm-stat-num" data-count="99.2" data-decimals="1" data-suffix="%">0</div>
-                <div class="tm-stat-label">Fugitive Dust Capture</div>
+
+              <div class="tm-ops-stat-card tm-ops-stat-card--surface" style="--stat-accent:#E38457; --bar-pct:99%;">
+                <div class="tm-ops-stat-head">
+                  <span class="tm-stat-num" data-count="99.2" data-decimals="1" data-suffix="%">0</span>
+                  <div class="tm-corridor-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L19 5V11C19 16 15.8 19.8 12 21C8.2 19.8 5 16 5 11V5L12 2Z"/></svg>
+                  </div>
+                </div>
+                <div class="tm-corridor-label">Fugitive Dust Capture</div>
+                <div class="tm-plaque-bar"><div class="tm-plaque-bar-fill"></div></div>
+              </div>
+            </div>
+
+            <div class="tm-corridor-profile tm-strata-plate">
+              <span class="tm-strata-seam" aria-hidden="true"></span>
+              <div class="tm-corridor-prof-head">
+                <span class="tm-mono">DOWNHILL REGENERATIVE BELT TELEMETRY</span>
+                <span class="tm-voxel-live"><span class="tm-diamond-dot" aria-hidden="true"></span>+4.2 MW GRID RETURN</span>
+              </div>
+              <div class="tm-corridor-svg-box">
+                <svg viewBox="0 0 460 112" fill="none" aria-label="Overland regenerative conveyor slope profile">
+                  <defs>
+                    <linearGradient id="tmBeltSlope" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#E8AC3F" />
+                      <stop offset="55%" stop-color="#9AD7EA" />
+                      <stop offset="100%" stop-color="#67E29B" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M22 24 L175 44 L330 78 L438 92" stroke="url(#tmBeltSlope)" stroke-width="3" stroke-linecap="round" />
+                  <path d="M22 24 L175 44 L330 78 L438 92" class="tm-flow-dash" stroke="#FFD470" stroke-width="1.5" />
+                  <path d="M22 96 L438 96" stroke="rgba(148,163,184,0.28)" stroke-width="1" stroke-dasharray="4 4" />
+                  <circle cx="22" cy="24" r="5" fill="#E8AC3F" />
+                  <circle cx="175" cy="44" r="4.5" fill="#9AD7EA" />
+                  <circle cx="330" cy="78" r="4.5" fill="#67E29B" />
+                  <circle cx="438" cy="92" r="5" fill="#FFD470" />
+                  <text x="22" y="14" fill="#E8AC3F" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600">PORTAL (+2,180M)</text>
+                  <text x="148" y="34" fill="#9AD7EA" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600">-12&deg; REGEN INCLINE</text>
+                  <text x="348" y="84" text-anchor="end" fill="#67E29B" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600">RAILHEAD TERMINAL</text>
+                </svg>
+              </div>
+              <div class="tm-corridor-specs tm-mono">
+                <span>BELT SPEED: <strong>6.2 M/S</strong></span>
+                <span>HOOD ENCLOSURE: <strong>POSITIVE FILTERED</strong></span>
+                <span>HAUL TRUCKS REPLACED: <strong>48 UNITS</strong></span>
               </div>
             </div>
           </div>
 
-          <div class="tm-media-frame tm-reveal tm-reveal-delay-1" style="aspect-ratio:16 / 10;">
-            <img src="https://images.pexels.com/photos/32507735/pexels-photo-32507735/free-photo-of-aerial-view-of-industrial-mining-site-with-machinery.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Aerial view of industrial mining processing corridor and haulage complex" loading="lazy" />
+          <div class="tm-corridor-media tm-strata-plate tm-reveal tm-reveal-delay-1" data-tilt-card>
+            <span class="tm-strata-seam" aria-hidden="true"></span>
+            <img src="https://images.unsplash.com/photo-1794098343477-f2be5805d83f?auto=format&fit=crop&w=1200&q=85" alt="Electrified industrial railhead freight haulage corridor serving mineral refining facilities" loading="lazy" />
             <div class="tm-media-overlay"></div>
-            <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.pexels.com/photos/32507735/pexels-photo-32507735/free-photo-of-aerial-view-of-industrial-mining-site-with-machinery.jpeg?auto=compress&cs=tinysrgb&w=1200" data-zoom-caption="Regenerative Overland Material Corridor" aria-label="Zoom aerial mining site photo">
+            <div class="tm-ops-stage-scan" aria-hidden="true"></div>
+            <span class="tm-recon-badge tm-mono">REGENERATIVE ELECTRIC CORRIDOR</span>
+            <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.unsplash.com/photo-1794098343477-f2be5805d83f?auto=format&fit=crop&w=1200&q=85" data-zoom-caption="Electrified Overland Mineral Freight &amp; Railhead Terminal" aria-label="Zoom electrified corridor freight image">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
             </button>
           </div>
@@ -359,52 +688,110 @@
     <!-- SECTION 5: OPERATIONAL INFRASTRUCTURE SHOWCASE (SLIDER) -->
     <section class="tm-section" id="infra-slider">
       <div class="tm-container">
-        <div class="tm-section-head">
+        <div class="tm-ops-head tm-reveal">
           <div>
-            <div class="tm-eyebrow">05 // FACILITY ARCHITECTURE</div>
+            <div class="tm-eyebrow">FACILITY ARCHITECTURE</div>
             <h2 class="tm-h2">Operational Infrastructure Tour</h2>
           </div>
-          <div style="display:flex; align-items:center; gap:12px;">
-            <span class="tm-mono" style="font-size:0.86rem; color:var(--accent-gold);" data-slider-indicator>01 / 03</span>
-            <button type="button" class="tm-btn tm-btn--ghost" data-slider-prev aria-label="Previous facility slide">&larr;</button>
-            <button type="button" class="tm-btn tm-btn--ghost" data-slider-next aria-label="Next facility slide">&rarr;</button>
+          <div class="tm-infra-head-right">
+            <p class="tm-ops-sub">Explore the three modular surface complexes powering closed-water hydrometallurgy, hydro-fed induction casting, and alpine microgrids.</p>
+            <div class="tm-infra-controls">
+              <span class="tm-mono tm-infra-counter" data-slider-indicator>01 / 03</span>
+              <button type="button" class="tm-infra-arrow" data-slider-prev aria-label="Previous facility slide">&larr;</button>
+              <button type="button" class="tm-infra-arrow" data-slider-next aria-label="Next facility slide">&rarr;</button>
+            </div>
           </div>
         </div>
 
-        <div class="tm-slider-frame">
+        <div class="tm-infra-showcase tm-strata-plate tm-reveal">
+          <span class="tm-strata-seam" aria-hidden="true"></span>
           <div class="tm-slider-track" data-ops-slider-track>
             <article class="tm-slide">
               <div class="tm-slide-media">
-                <img src="https://images.pexels.com/photos/15970027/pexels-photo-15970027.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Hydrometallurgical solvent extraction and refining plant towers" loading="lazy" />
+                <img src="https://images.unsplash.com/photo-1793651979489-7bea6df54be6?auto=format&fit=crop&w=1200&q=85" alt="Closed-loop hydrometallurgical solvent extraction and stainless steel filtration manifolds" loading="lazy" />
+                <div class="tm-media-overlay"></div>
+                <span class="tm-recon-badge tm-mono">COMPLEX A // ZURICH · PERTH DESIGN</span>
+                <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.unsplash.com/photo-1793651979489-7bea6df54be6?auto=format&fit=crop&w=1200&q=85" data-zoom-caption="Closed-Loop Hydrometallurgical Filtration Array" aria-label="Zoom hydrometallurgical plant photo">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                </button>
               </div>
               <div class="tm-slide-info">
-                <span class="tm-tag tm-tag--quartz">FACILITY 01 // REFINERY</span>
-                <h3 class="tm-h3" style="margin-top:14px;">Closed-Loop Hydrometallurgy Complex</h3>
-                <p class="tm-body" style="margin-top:12px;">Modular stainless steel pressure vessels extract battery-grade nickel, cobalt, and copper hydroxides while recycling 94.6% of all process moisture.</p>
+                <div class="tm-extract-badge-row">
+                  <span class="tm-tag tm-tag--quartz">COMPLEX A · REFINERY</span>
+                  <span class="tm-mono tm-extract-live">94.6% H₂O CLOSED</span>
+                </div>
+                <h3 class="tm-h3">Closed-Loop Hydrometallurgy Complex</h3>
+                <p class="tm-body">Modular stainless steel pressure vessels extract battery-grade nickel, cobalt, and copper hydroxides while membrane presses reclaim 94.6% of all process water.</p>
+                <div class="tm-infra-spec-pair">
+                  <div class="tm-ops-kpi"><span class="tm-mono">PRESSURE REACTORS</span><strong>16 Titanium Lines</strong></div>
+                  <div class="tm-ops-kpi"><span class="tm-mono">EFFLUENT RUNOFF</span><strong>Zero Liquid Discharge</strong></div>
+                </div>
+                <div class="tm-extract-meter">
+                  <div class="tm-extract-meter-top tm-mono"><span>MEMBRANE RECLAIM RATIO</span><strong>94.6% VERIFIED</strong></div>
+                  <div class="tm-ops-bar-track"><span class="tm-ops-bar-fill" style="--fill-w:95%;"></span></div>
+                </div>
               </div>
             </article>
 
             <article class="tm-slide">
               <div class="tm-slide-media">
-                <img src="https://images.pexels.com/photos/6804254/pexels-photo-6804254.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="High-temperature electric induction smelting and metal casting line" loading="lazy" />
+                <img src="https://images.unsplash.com/photo-1697281679321-a9ce55ce0a8f?auto=format&fit=crop&w=1200&q=85" alt="High-temperature hydro-powered electric induction smelting crucible pouring molten alloy" loading="lazy" />
+                <div class="tm-media-overlay"></div>
+                <span class="tm-recon-badge tm-mono">COMPLEX B // HYDRO INDUCTION FOUNDRY</span>
+                <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.unsplash.com/photo-1697281679321-a9ce55ce0a8f?auto=format&fit=crop&w=1200&q=85" data-zoom-caption="Electric Induction Smelting &amp; Alloy Casting" aria-label="Zoom induction casting foundry photo">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                </button>
               </div>
               <div class="tm-slide-info">
-                <span class="tm-tag tm-tag--gold">FACILITY 02 // SMELTING</span>
-                <h3 class="tm-h3" style="margin-top:14px;">Electric Arc &amp; Induction Casting</h3>
-                <p class="tm-body" style="margin-top:12px;">Replacing fossil blast furnaces with hydro-fed electric induction units cuts direct Scope-1 smelting carbon emissions by 79%.</p>
+                <div class="tm-extract-badge-row">
+                  <span class="tm-tag tm-tag--gold">COMPLEX B · SMELTING</span>
+                  <span class="tm-mono tm-extract-live">-79% SCOPE 1 CARBON</span>
+                </div>
+                <h3 class="tm-h3">Electric Arc &amp; Induction Casting</h3>
+                <p class="tm-body">Replacing fossil blast furnaces with hydro-fed electric induction units eliminates coke reductants and cuts direct Scope-1 smelting emissions by 79%.</p>
+                <div class="tm-infra-spec-pair">
+                  <div class="tm-ops-kpi"><span class="tm-mono">FURNACE SOURCE</span><strong>100% Renewable Grid</strong></div>
+                  <div class="tm-ops-kpi"><span class="tm-mono">SLAG RECOVERY</span><strong>Vitreous Road Base</strong></div>
+                </div>
+                <div class="tm-extract-meter">
+                  <div class="tm-extract-meter-top tm-mono"><span>DECARBONIZATION INDEX</span><strong>79% DIRECT REDUCTION</strong></div>
+                  <div class="tm-ops-bar-track"><span class="tm-ops-bar-fill" style="--fill-w:79%;"></span></div>
+                </div>
               </div>
             </article>
 
             <article class="tm-slide">
               <div class="tm-slide-media">
-                <img src="https://images.pexels.com/photos/8853509/pexels-photo-8853509.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Dedicated solar photovoltaic microgrid array powering TerraMine operations" loading="lazy" />
+                <img src="https://images.unsplash.com/photo-1756913455227-fb3b85575fca?auto=format&fit=crop&w=1200&q=85" alt="High-altitude bifacial photovoltaic solar microgrid array supplying mining operations" loading="lazy" />
+                <div class="tm-media-overlay"></div>
+                <span class="tm-recon-badge tm-mono">COMPLEX C // ALPINE SOLAR MICROGRID</span>
+                <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.unsplash.com/photo-1756913455227-fb3b85575fca?auto=format&fit=crop&w=1200&q=85" data-zoom-caption="Bifacial Solar &amp; LFP Microgrid Field" aria-label="Zoom solar microgrid photo">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                </button>
               </div>
               <div class="tm-slide-info">
-                <span class="tm-tag tm-tag--copper">FACILITY 03 // POWER</span>
-                <h3 class="tm-h3" style="margin-top:14px;">Bifacial Solar &amp; Storage Microgrid</h3>
-                <p class="tm-body" style="margin-top:12px;">High-altitude bifacial photovoltaic fields paired with LFP grid batteries supply 82% of peak crushing and hoist demand.</p>
+                <div class="tm-extract-badge-row">
+                  <span class="tm-tag tm-tag--copper">COMPLEX C · POWER</span>
+                  <span class="tm-mono tm-extract-live">82% RENEWABLE LOAD</span>
+                </div>
+                <h3 class="tm-h3">Bifacial Solar &amp; Storage Microgrid</h3>
+                <p class="tm-body">High-altitude bifacial photovoltaic fields paired with LFP grid batteries supply 82% of continuous crushing, underground ventilation, and hoist peak load.</p>
+                <div class="tm-infra-spec-pair">
+                  <div class="tm-ops-kpi"><span class="tm-mono">PEAK OUTPUT</span><strong>115 MW Microgrid</strong></div>
+                  <div class="tm-ops-kpi"><span class="tm-mono">BATTERY BUFFER</span><strong>240 MWh LFP Bank</strong></div>
+                </div>
+                <div class="tm-extract-meter">
+                  <div class="tm-extract-meter-top tm-mono"><span>SELF-GENERATION SHARE</span><strong>82% SITE DEMAND</strong></div>
+                  <div class="tm-ops-bar-track"><span class="tm-ops-bar-fill" style="--fill-w:82%;"></span></div>
+                </div>
               </div>
             </article>
+          </div>
+
+          <div class="tm-infra-jump-bar" role="tablist" aria-label="Jump to Facility Complex">
+            <button type="button" class="tm-infra-jump is-active" data-ops-slide-to="0" role="tab" aria-selected="true">COMPLEX 01 · HYDROMETALLURGY</button>
+            <button type="button" class="tm-infra-jump" data-ops-slide-to="1" role="tab" aria-selected="false">COMPLEX 02 · ELECTRIC ARC CASTING</button>
+            <button type="button" class="tm-infra-jump" data-ops-slide-to="2" role="tab" aria-selected="false">COMPLEX 03 · ALPINE SOLAR MICROGRID</button>
           </div>
         </div>
       </div>
@@ -413,41 +800,115 @@
     <!-- SECTION 6: EFFICIENCY, PRODUCTION CAPABILITIES & FAQ -->
     <section class="tm-section tm-section--alt" id="efficiency">
       <div class="tm-container">
-        <div class="tm-home-hero-grid">
-          <div class="tm-media-frame tm-reveal" style="aspect-ratio:16 / 10;">
-            <img src="https://images.pexels.com/photos/13401910/pexels-photo-13401910.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Central remote operations control room monitoring mill and shaft telemetry" loading="lazy" />
-            <div class="tm-media-overlay"></div>
+        <div class="tm-ops-head tm-reveal">
+          <div>
+            <div class="tm-eyebrow">OPERATIONAL TELEMETRY</div>
+            <h2 class="tm-h2">Real-Time Digital Twin Production Control</h2>
+          </div>
+          <p class="tm-ops-sub">
+            Every crusher, hoist cable, and filtration press streams sub-second thermal and vibration signatures continuously to our central Zurich dispatch operations hub.
+          </p>
+        </div>
+
+        <div class="tm-telemetry-hub-grid">
+          <div class="tm-dispatch-stage tm-strata-plate tm-reveal">
+            <span class="tm-strata-seam" aria-hidden="true"></span>
+            <div class="tm-dispatch-media">
+              <img src="https://images.unsplash.com/photo-1676405034160-a389faf8331d?auto=format&fit=crop&w=1200&q=85" alt="Central industrial remote operations control room monitoring mill and hoist telemetry monitors" loading="lazy" />
+              <div class="tm-media-overlay"></div>
+              <div class="tm-ops-stage-scan" aria-hidden="true"></div>
+              <span class="tm-recon-badge tm-mono">REMOTE OPERATIONS // ZURICH SOC SYNC</span>
+              <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.unsplash.com/photo-1676405034160-a389faf8331d?auto=format&fit=crop&w=1200&q=85" data-zoom-caption="Digital Twin Operations &amp; Mill Telemetry Console" aria-label="Zoom digital twin operations center photo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              </button>
+            </div>
+
+            <div class="tm-dispatch-console">
+              <div class="tm-dispatch-console-head">
+                <span class="tm-mono">LIVE BEARING &amp; CRUSHER ACOUSTIC SCOPE</span>
+                <span class="tm-voxel-live"><span class="tm-diamond-dot" aria-hidden="true"></span>1,200 HZ TELEMETRY</span>
+              </div>
+              <canvas class="tm-seismic-canvas" aria-label="Real-time crushing and hoist acoustic spectrum"></canvas>
+              <div class="tm-ops-kpis">
+                <div class="tm-ops-kpi"><span class="tm-mono">PLANT UPTIME</span><strong>96.4% Annual</strong></div>
+                <div class="tm-ops-kpi"><span class="tm-mono">THERMAL SCAN</span><strong>Sub-Second</strong></div>
+                <div class="tm-ops-kpi"><span class="tm-mono">LOT PASSPORT</span><strong>100% Audited</strong></div>
+              </div>
+            </div>
           </div>
 
-          <div>
-            <div class="tm-eyebrow">06 // OPERATIONAL TELEMETRY</div>
-            <h2 class="tm-h2">Real-Time Digital Twin Production Control</h2>
-            <p class="tm-body" style="margin-top:12px;">Every crusher, hoist cable, and filtration press streams sub-second vibration and acoustic signatures to our central remote dispatch.</p>
+          <div class="tm-ops-faq-col tm-reveal tm-reveal-delay-1">
+            <div class="tm-verify-pills">
+              <div class="tm-verify-pill">
+                <span class="tm-mono">DISPATCH</span>
+                <strong>24/7 Zurich SOC</strong>
+              </div>
+              <div class="tm-verify-pill">
+                <span class="tm-mono">AVAILABILITY</span>
+                <strong>96.4% Uptime</strong>
+              </div>
+              <div class="tm-verify-pill">
+                <span class="tm-mono">PROVENANCE</span>
+                <strong>EU Battery ID</strong>
+              </div>
+            </div>
 
-            <div class="tm-faq-list" data-faq-group style="margin-top:24px;">
-              <div class="tm-faq-item" data-open="true">
-                <button type="button" class="tm-faq-trigger" aria-expanded="true">
-                  What plant availability does predictive telemetry maintain?
+            <div class="tm-faq-list tm-faq-list--upgraded" data-faq-group>
+              <div class="tm-faq-item" data-open="false">
+                <button type="button" class="tm-faq-trigger" aria-expanded="false">
+                  <span class="tm-faq-q-wrap">
+                    <span class="tm-faq-tag tm-mono">PLANT RELIABILITY</span>
+                    <span>What plant availability does predictive telemetry maintain?</span>
+                  </span>
                   <span class="tm-faq-icon">+</span>
                 </button>
-                <div class="tm-faq-panel" style="max-height:180px;">
+                <div class="tm-faq-panel">
                   <div class="tm-faq-content">Continuous bearing thermal spectroscopy and liner ultrasonic wear tracking sustain 96.4% annual mill uptime across continuous 24/7 operating schedules.</div>
                 </div>
               </div>
               <div class="tm-faq-item" data-open="false">
                 <button type="button" class="tm-faq-trigger" aria-expanded="false">
-                  How can industrial partners audit production carbon intensity?
+                  <span class="tm-faq-q-wrap">
+                    <span class="tm-faq-tag tm-mono">CARBON AUDITS</span>
+                    <span>How can industrial partners audit production carbon intensity?</span>
+                  </span>
                   <span class="tm-faq-icon">+</span>
                 </button>
                 <div class="tm-faq-panel">
                   <div class="tm-faq-content">Every batch certificate embeds metered Scope 1, 2, and 3 kWh provenance verified by third-party European battery passport auditors.</div>
                 </div>
               </div>
+              <div class="tm-faq-item" data-open="false">
+                <button type="button" class="tm-faq-trigger" aria-expanded="false">
+                  <span class="tm-faq-q-wrap">
+                    <span class="tm-faq-tag tm-mono">CLOSED WATER</span>
+                    <span>How is zero surface discharge maintained across processing plants?</span>
+                  </span>
+                  <span class="tm-faq-icon">+</span>
+                </button>
+                <div class="tm-faq-panel">
+                  <div class="tm-faq-content">High-pressure membrane filter presses de-water slurries immediately, returning 94.6% of process moisture to flotation tanks and pumping dry paste underground.</div>
+                </div>
+              </div>
             </div>
 
-            <div class="tm-btn-row" style="margin-top:24px;">
-              <a class="tm-btn tm-btn--primary" href="equipment.html" data-magnetic>Inspect Heavy Fleet &rarr;</a>
-              <a class="tm-btn tm-btn--outline" href="contact.html">Schedule Site Audit</a>
+            <div class="tm-dispatch-cta-deck tm-strata-plate">
+              <span class="tm-strata-seam" aria-hidden="true"></span>
+              <div class="tm-dispatch-cta-top">
+                <span class="tm-mono tm-dispatch-cta-tag">FLEET &amp; COMMISSIONING PORTAL</span>
+                <span class="tm-voxel-live"><span class="tm-diamond-dot" aria-hidden="true"></span>DISPATCH READY</span>
+              </div>
+              <div class="tm-dispatch-cta-copy">
+                <strong>Inspect our electric haulers or schedule a facility audit</strong>
+              </div>
+              <div class="tm-dispatch-cta-metrics">
+                <div class="tm-ops-kpi"><span class="tm-mono">ELECTRIC FLEET</span><strong>14 Chargers Live</strong></div>
+                <div class="tm-ops-kpi"><span class="tm-mono">AUDIT TURNAROUND</span><strong>&lt; 4 Hr Dispatch</strong></div>
+              </div>
+              <div class="tm-btn-row">
+                <a class="tm-btn tm-btn--primary tm-btn--octa" href="equipment.html" data-magnetic>Inspect Heavy Fleet &rarr;</a>
+                <a class="tm-btn tm-btn--outline" href="contact.html">Schedule Site Audit</a>
+              </div>
             </div>
           </div>
         </div>

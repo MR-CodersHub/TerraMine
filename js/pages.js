@@ -1102,6 +1102,39 @@
      5. OPERATIONS PAGE (PIPELINE SWITCHER & INFRASTRUCTURE SLIDER)
      ------------------------------------------------------------------------ */
   function initOperationsPage() {
+    const opsCanvas = document.getElementById('ops-circuit-canvas');
+    const opsCtrl = opsCanvas && global.TerraMine3D && global.TerraMine3D.initOpsHoistCircuit3D
+      ? global.TerraMine3D.initOpsHoistCircuit3D(opsCanvas)
+      : null;
+
+    const opsHeroTabs = Array.from(document.querySelectorAll('[data-ops-hero-tab]'));
+    const opsReadout = document.querySelector('[data-ops-hero-readout]');
+    const oTitle = document.querySelector('[data-ops-hero-title]');
+    const oDepth = document.querySelector('[data-ops-hero-depth]');
+    const oMetric = document.querySelector('[data-ops-hero-metric]');
+    const oDesc = document.querySelector('[data-ops-hero-desc]');
+
+    if (opsHeroTabs.length) {
+      opsHeroTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const st = parseInt(btn.dataset.opsHeroTab, 10);
+          opsHeroTabs.forEach((t) => {
+            const active = t === btn;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          if (opsCtrl && !Number.isNaN(st) && typeof opsCtrl.setStage === 'function') {
+            opsCtrl.setStage(st);
+          }
+          if (oTitle) oTitle.textContent = btn.dataset.oTitle || '';
+          if (oDepth) oDepth.textContent = btn.dataset.oDepth || '';
+          if (oMetric) oMetric.textContent = btn.dataset.oMetric || '';
+          if (oDesc) oDesc.textContent = btn.dataset.oDesc || '';
+          if (opsReadout) triggerSwitch(opsReadout);
+        });
+      });
+    }
+
     const stageBtns = document.querySelectorAll('[data-ops-stage]');
     const stagePanels = document.querySelectorAll('[data-ops-panel]');
     stageBtns.forEach((btn) => {
@@ -1122,11 +1155,17 @@
       const prevBtn = document.querySelector('[data-slider-prev]');
       const nextBtn = document.querySelector('[data-slider-next]');
       const indicator = document.querySelector('[data-slider-indicator]');
+      const jumpBtns = Array.from(document.querySelectorAll('[data-ops-slide-to]'));
       let idx = 0;
 
       const updateSlide = () => {
         track.style.transform = `translateX(-${idx * 100}%)`;
         if (indicator) indicator.textContent = `0${idx + 1} / 0${slides.length}`;
+        jumpBtns.forEach((btn, i) => {
+          const active = i === idx;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
       };
 
       if (prevBtn) {
@@ -1141,6 +1180,15 @@
           updateSlide();
         });
       }
+      jumpBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = parseInt(btn.dataset.opsSlideTo, 10);
+          if (!Number.isNaN(target)) {
+            idx = Math.max(0, Math.min(slides.length - 1, target));
+            updateSlide();
+          }
+        });
+      });
       updateSlide();
     }
   }
