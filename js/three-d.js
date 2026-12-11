@@ -767,83 +767,262 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. EXPLORATION TOPOGRAPHIC CONTOUR & LIDAR SCANNER CANVAS
+     3. EXPLORATION 3D SUBSURFACE MUON VOXEL & STRATA TOMOGRAPHY CANVAS
      ------------------------------------------------------------------------ */
-  function initTopoLidarCanvas(canvas) {
+  function initSubsurfaceVoxel3D(canvas) {
     if (!canvas) return null;
-    const echoes = [
-      { ang: 0.9, ring: 4 },
-      { ang: 2.3, ring: 7 },
-      { ang: 4.1, ring: 6 },
-      { ang: 5.4, ring: 9 }
+
+    const state = {
+      yaw: 0.62,
+      pitch: 0.44,
+      targetYaw: 0.62,
+      targetPitch: 0.44,
+      mode: 2, // 0: SWIR, 1: SQUID Magnetics, 2: Muon 3D, 3: Wireline Core
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      manualUntil: 0
+    };
+
+    const modeAccents = ['#FFD470', '#9AD7EA', '#E8AC3F', '#E38457'];
+    const modeSliceY = [-0.55, -0.05, 0.35, 0.68];
+
+    // Scattered 3D target porphyry ore voxels inside deep block [-1..1]^3
+    const oreVoxels = [
+      { x: -0.22, y: 0.28, z: 0.14, s: 0.16, c: 0 },
+      { x: 0.08, y: 0.36, z: -0.18, s: 0.19, c: 2 },
+      { x: 0.28, y: 0.18, z: 0.22, s: 0.15, c: 3 },
+      { x: -0.08, y: 0.48, z: 0.05, s: 0.21, c: 2 },
+      { x: -0.36, y: 0.12, z: -0.14, s: 0.14, c: 1 },
+      { x: 0.16, y: 0.56, z: 0.16, s: 0.16, c: 0 },
+      { x: 0.38, y: 0.38, z: -0.08, s: 0.15, c: 3 },
+      { x: -0.18, y: 0.04, z: 0.34, s: 0.14, c: 1 }
     ];
 
-    return attachVisibleLoop(canvas, (ctx, w, h, ts) => {
+    const muonRays = [
+      { sx: -0.58, sz: -0.45, ex: -0.08, ez: 0.05, phase: 0.1 },
+      { sx: 0.62, sz: -0.38, ex: 0.08, ez: -0.18, phase: 0.36 },
+      { sx: -0.25, sz: 0.64, ex: -0.22, ez: 0.14, phase: 0.62 },
+      { sx: 0.48, sz: 0.54, ex: 0.16, ez: 0.16, phase: 0.84 }
+    ];
+
+    function project3D(x, y, z, yaw, pitch, scale, cx, cy) {
+      const cosY = Math.cos(yaw);
+      const sinY = Math.sin(yaw);
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+
+      const cosP = Math.cos(pitch);
+      const sinP = Math.sin(pitch);
+      const y2 = y * cosP - z1 * sinP;
+      const z2 = y * sinP + z1 * cosP;
+
+      const camDist = 4.2;
+      const p = camDist / (camDist + z2);
+      return {
+        x: cx + x1 * scale * p,
+        y: cy + y2 * scale * p,
+        z: z2
+      };
+    }
+
+    const onDown = (e) => {
+      state.dragging = true;
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+      state.manualUntil = performance.now() + 5000;
+      canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId);
+    };
+
+    const onMove = (e) => {
+      if (!state.dragging) return;
+      const dx = e.clientX - state.lastX;
+      const dy = e.clientY - state.lastY;
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+      state.targetYaw += dx * 0.011;
+      state.targetPitch = Math.max(0.18, Math.min(0.88, state.targetPitch + dy * 0.009));
+      state.manualUntil = performance.now() + 5000;
+    };
+
+    const onUp = () => { state.dragging = false; };
+
+    canvas.addEventListener('pointerdown', onDown);
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointerup', onUp, { passive: true });
+
+    function drawCube(ctx, v, yOff, yaw, pitch, scale, cx, cy, strokeCol, fillCol) {
+      const hs = v.s * 0.5;
+      const corners = [
+        [-hs, -hs, -hs], [hs, -hs, -hs], [hs, hs, -hs], [-hs, hs, -hs],
+        [-hs, -hs, hs], [hs, -hs, hs], [hs, hs, hs], [-hs, hs, hs]
+      ].map(([lx, ly, lz]) =>
+        project3D(v.x + lx, v.y + yOff + ly, v.z + lz, yaw, pitch, scale, cx, cy)
+      );
+
+      ctx.fillStyle = fillCol;
+      ctx.beginPath();
+      ctx.moveTo(corners[0].x, corners[0].y);
+      ctx.lineTo(corners[1].x, corners[1].y);
+      ctx.lineTo(corners[5].x, corners[5].y);
+      ctx.lineTo(corners[4].x, corners[4].y);
+      ctx.closePath();
+      ctx.fill();
+
+      const edges = [
+        [0, 1], [1, 2], [2, 3], [3, 0],
+        [4, 5], [5, 6], [6, 7], [7, 4],
+        [0, 4], [1, 5], [2, 6], [3, 7]
+      ];
+      ctx.strokeStyle = strokeCol;
+      ctx.lineWidth = 1.05;
+      edges.forEach(([a, b]) => {
+        ctx.beginPath();
+        ctx.moveTo(corners[a].x, corners[a].y);
+        ctx.lineTo(corners[b].x, corners[b].y);
+        ctx.stroke();
+      });
+    }
+
+    const controller = attachVisibleLoop(canvas, (ctx, w, h, ts) => {
       const t = ts * 0.001;
-      const pal = getPalette();
       ctx.clearRect(0, 0, w, h);
 
-      const rings = 12;
-      const cx = w * 0.64;
-      const cy = h * 0.5;
-      const scanX = ((t * 150) % (w + 180)) - 90;
+      if (!state.dragging && ts > state.manualUntil) {
+        state.targetYaw += 0.0032;
+      }
+      state.yaw += (state.targetYaw - state.yaw) * 0.09;
+      state.pitch += (state.targetPitch - state.pitch) * 0.09;
 
-      for (let i = 1; i <= rings; i++) {
-        const baseR = i * Math.min(w, h) * 0.052;
+      const scale = Math.min(w * 0.27, h * 0.335);
+      const cx = w * 0.5;
+      const cy = h * 0.49;
+      const accent = modeAccents[state.mode] || '#E8AC3F';
+
+      // Draw outer bounding exploration voxel prism [-0.82..0.82, -0.68..0.72]
+      const bx = 0.82;
+      const byTop = -0.66;
+      const byBot = 0.72;
+      const prismVerts = [
+        [-bx, byTop, -bx], [bx, byTop, -bx], [bx, byTop, bx], [-bx, byTop, bx],
+        [-bx, byBot, -bx], [bx, byBot, -bx], [bx, byBot, bx], [-bx, byBot, bx]
+      ].map(([x, y, z]) => project3D(x, y, z, state.yaw, state.pitch, scale, cx, cy));
+
+      const prismEdges = [
+        [0, 1], [1, 2], [2, 3], [3, 0],
+        [4, 5], [5, 6], [6, 7], [7, 4],
+        [0, 4], [1, 5], [2, 6], [3, 7]
+      ];
+      ctx.strokeStyle = 'rgba(154, 215, 234, 0.24)';
+      ctx.lineWidth = 1;
+      prismEdges.forEach(([a, b]) => {
         ctx.beginPath();
-        const steps = 72;
-        for (let s = 0; s <= steps; s++) {
-          const ang = (s / steps) * Math.PI * 2;
-          const warp =
-            Math.sin(ang * 3 + i * 0.6 + t * 0.4) * 14 +
-            Math.cos(ang * 5 - i * 0.4) * 8;
-          const rx = (baseR * 1.48) + warp;
-          const ry = (baseR * 0.86) + warp * 0.7;
-          const x = cx + Math.cos(ang) * rx;
-          const y = cy + Math.sin(ang) * ry;
-          if (s === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
+        ctx.moveTo(prismVerts[a].x, prismVerts[a].y);
+        ctx.lineTo(prismVerts[b].x, prismVerts[b].y);
+        ctx.stroke();
+      });
+
+      // Topographic surface wireframe crest grid at top of voxel volume
+      const N = 6;
+      ctx.strokeStyle = 'rgba(154, 215, 234, 0.42)';
+      ctx.lineWidth = 0.9;
+      for (let i = 0; i <= N; i++) {
+        const u = -bx + (i / N) * (bx * 2);
+        ctx.beginPath();
+        for (let j = 0; j <= N; j++) {
+          const v = -bx + (j / N) * (bx * 2);
+          const elev = Math.sin(u * 3.1 + t * 0.55) * 0.08 + Math.cos(v * 2.8 - t * 0.35) * 0.06;
+          const pt = project3D(u, byTop + elev, v, state.yaw, state.pitch, scale, cx, cy);
+          if (j === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
         }
-        ctx.closePath();
-        ctx.strokeStyle = i % 3 === 0 ? pal.veinGold : pal.grid;
-        ctx.lineWidth = i % 3 === 0 ? 1.45 : 0.9;
+        ctx.stroke();
+
+        ctx.beginPath();
+        for (let j = 0; j <= N; j++) {
+          const v = -bx + (j / N) * (bx * 2);
+          const elev = Math.sin(v * 3.1 + t * 0.55) * 0.08 + Math.cos(u * 2.8 - t * 0.35) * 0.06;
+          const pt = project3D(v, byTop + elev, u, state.yaw, state.pitch, scale, cx, cy);
+          if (j === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        }
         ctx.stroke();
       }
 
-      // Beacon anomaly echoes triggered by LiDAR sweep
-      echoes.forEach((ec) => {
-        const baseR = ec.ring * Math.min(w, h) * 0.052;
-        const warp = Math.sin(ec.ang * 3 + ec.ring * 0.6 + t * 0.4) * 14 + Math.cos(ec.ang * 5 - ec.ring * 0.4) * 8;
-        const ex = cx + Math.cos(ec.ang) * (baseR * 1.48 + warp);
-        const ey = cy + Math.sin(ec.ang) * (baseR * 0.86 + warp * 0.7);
-        const proximity = Math.max(0, 1 - Math.abs(ex - scanX) / 140);
-        if (proximity > 0.05) {
-          ctx.beginPath();
-          ctx.arc(ex, ey, 4 + proximity * 14, 0, Math.PI * 2);
-          ctx.strokeStyle = pal.veinGold;
-          ctx.globalAlpha = proximity * 0.7;
-          ctx.lineWidth = 1.4;
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.arc(ex, ey, 3.2, 0, Math.PI * 2);
-          ctx.fillStyle = pal.quartz;
-          ctx.globalAlpha = proximity;
-          ctx.fill();
-        }
+      // Active Tomography Depth Slice Plane
+      const activeY = modeSliceY[state.mode] + Math.sin(t * 1.4) * 0.04;
+      const slicePts = [
+        [-bx, activeY, -bx], [bx, activeY, -bx],
+        [bx, activeY, bx], [-bx, activeY, bx]
+      ].map(([x, y, z]) => project3D(x, y, z, state.yaw, state.pitch, scale, cx, cy));
+      ctx.fillStyle = hexToRgba(accent, 0.14);
+      ctx.strokeStyle = hexToRgba(accent, 0.72);
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      slicePts.forEach((p, idx) => {
+        if (idx === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
       });
-      ctx.globalAlpha = 1;
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
 
-      // Sweeping LiDAR beam
-      const beam = ctx.createLinearGradient(scanX - 54, 0, scanX + 4, 0);
-      beam.addColorStop(0, 'transparent');
-      beam.addColorStop(0.86, pal.quartz);
-      beam.addColorStop(1, pal.veinGold);
-      ctx.fillStyle = beam;
-      ctx.globalAlpha = 0.26;
-      ctx.fillRect(scanX - 54, 0, 58, h);
-      ctx.globalAlpha = 1;
+      // Cosmic Muon Ray Trajectories piercing top crest into buried porphyry voxels
+      muonRays.forEach((ray) => {
+        const pTop = project3D(ray.sx, byTop - 0.12, ray.sz, state.yaw, state.pitch, scale, cx, cy);
+        const pEnd = project3D(ray.ex, ray.ex * 0.1 + 0.52, ray.ez, state.yaw, state.pitch, scale, cx, cy);
+        const grad = ctx.createLinearGradient(pTop.x, pTop.y, pEnd.x, pEnd.y);
+        grad.addColorStop(0, 'rgba(154, 215, 234, 0.1)');
+        grad.addColorStop(1, hexToRgba(accent, 0.78));
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.1;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(pTop.x, pTop.y);
+        ctx.lineTo(pEnd.x, pEnd.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Animated muon packet diamond traveling down ray
+        const frac = (t * 0.55 + ray.phase) % 1;
+        const px = pTop.x + (pEnd.x - pTop.x) * frac;
+        const py = pTop.y + (pEnd.y - pTop.y) * frac;
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(-2.2, -2.2, 4.4, 4.4);
+        ctx.restore();
+      });
+
+      // Volumetric 3D Target Ore Voxel Cubes sorted back-to-front
+      const sortedVoxels = [...oreVoxels].map((v) => ({
+        v,
+        p: project3D(v.x, v.y, v.z, state.yaw, state.pitch, scale, cx, cy)
+      })).sort((a, b) => b.p.z - a.p.z);
+
+      sortedVoxels.forEach(({ v }) => {
+        const match = v.c === state.mode || state.mode === 2;
+        const col = match ? accent : '#9AD7EA';
+        drawCube(
+          ctx, v, 0, state.yaw, state.pitch, scale, cx, cy,
+          hexToRgba(col, match ? 0.92 : 0.42),
+          hexToRgba(col, match ? 0.28 : 0.08)
+        );
+      });
     });
+
+    return {
+      setMode: (modeIdx) => {
+        state.mode = Math.max(0, Math.min(3, modeIdx));
+        state.manualUntil = performance.now() + 4000;
+        if (controller) controller.redraw();
+      }
+    };
+  }
+
+  function initTopoLidarCanvas(canvas) {
+    return initSubsurfaceVoxel3D(canvas);
   }
 
   /* ------------------------------------------------------------------------
@@ -1896,9 +2075,486 @@
     };
   }
 
+  /* ------------------------------------------------------------------------
+     12. EXPLORATION PAGE 3D PLANETARY BASIN ATLAS GLOBE
+     ------------------------------------------------------------------------ */
+  function initExplorationAtlasGlobe3D(canvas, projects = [], options = {}) {
+    if (!canvas) return null;
+
+    const DEG = Math.PI / 180;
+    const HUB_ZURICH = { lon: 8.54, lat: 47.37 };
+
+    const PROJ_COORDS = {
+      atacama: { lon: -68.18, lat: -23.86, accent: '#E8AC3F' },
+      pilbara: { lon: 118.42, lat: -22.30, accent: '#FFD470' },
+      sudbury: { lon: -81.14, lat: 46.52, accent: '#9AD7EA' },
+      nordic: { lon: 20.22, lat: 67.85, accent: '#67E29B' },
+      katanga: { lon: 26.18, lat: -10.68, accent: '#E38457' }
+    };
+
+    // High-resolution simplified continental coastline polygons [lonDeg, latDeg]
+    const CONTINENTS = [
+      // North & Central America
+      [[-166, 65], [-162, 71], [-140, 70], [-125, 72], [-102, 74], [-82, 70], [-78, 63], [-82, 55], [-66, 60], [-55, 52], [-64, 44], [-75, 36], [-81, 25], [-88, 29], [-97, 26], [-96, 19], [-88, 21], [-83, 10], [-78, 8], [-85, 11], [-94, 15], [-105, 20], [-112, 31], [-124, 40], [-125, 49], [-136, 58], [-152, 60], [-164, 56]],
+      // South America
+      [[-78, 9], [-72, 12], [-62, 10], [-50, 1], [-35, -6], [-38, -14], [-41, -22], [-48, -28], [-54, -34], [-63, -41], [-66, -48], [-69, -55], [-74, -52], [-75, -43], [-71, -33], [-71, -18], [-81, -5], [-79, 2]],
+      // Europe & Scandinavia
+      [[-9, 37], [-9, 43], [-2, 44], [-5, 48], [2, 51], [8, 54], [6, 61], [15, 68], [28, 71], [44, 68], [58, 68], [56, 52], [44, 44], [32, 46], [28, 41], [23, 37], [16, 40], [13, 45], [5, 43], [-4, 36]],
+      // Africa
+      [[-17, 15], [-13, 28], [-6, 36], [10, 37], [22, 33], [32, 31], [38, 22], [44, 12], [51, 11], [45, 2], [40, -11], [35, -24], [28, -33], [18, -35], [14, -22], [12, -12], [9, 4], [2, 6], [-8, 5], [-16, 11]],
+      // Asia & India & SE Asia
+      [[42, 42], [58, 52], [72, 72], [105, 76], [138, 72], [170, 66], [162, 56], [142, 54], [135, 44], [128, 35], [121, 38], [121, 24], [108, 16], [104, 2], [98, 16], [90, 22], [80, 8], [72, 20], [67, 24], [58, 25], [48, 30], [36, 32], [28, 40]],
+      // Australia
+      [[114, -22], [123, -16], [131, -12], [137, -15], [143, -11], [150, -21], [153, -28], [150, -37], [141, -38], [132, -32], [122, -34], [115, -34]],
+      // Greenland
+      [[-52, 60], [-42, 60], [-22, 71], [-18, 81], [-50, 82], [-70, 77], [-55, 68]]
+    ];
+
+    const stars = Array.from({ length: 64 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 1.2 + 0.4,
+      a: Math.random() * 0.45 + 0.15
+    }));
+
+    const state = {
+      rotY: 1.15,
+      rotX: -0.35,
+      targetRotY: 1.15,
+      targetRotX: -0.35,
+      lockActive: false,
+      dragging: false,
+      dragDist: 0,
+      lastX: 0,
+      lastY: 0,
+      manualUntil: 0,
+      selectedId: projects[0] ? projects[0].id : 'atacama',
+      visibleIds: projects.map((p) => p.id),
+      renderedPins: []
+    };
+
+    const setFocusFromId = (id, snap = false) => {
+      state.selectedId = id;
+      const coord = PROJ_COORDS[id] || PROJ_COORDS.atacama;
+      let wantY = -coord.lon * DEG;
+      const wantX = Math.max(-0.85, Math.min(0.85, coord.lat * DEG * 0.72));
+      // Wrap wantY to shortest angular path from state.rotY
+      let diff = (wantY - state.rotY) % (Math.PI * 2);
+      if (diff > Math.PI) diff -= Math.PI * 2;
+      if (diff < -Math.PI) diff += Math.PI * 2;
+      state.targetRotY = state.rotY + diff;
+      state.targetRotX = wantX;
+      state.lockActive = true;
+      state.manualUntil = performance.now() + 7000;
+      if (snap) {
+        state.rotY = state.targetRotY;
+        state.rotX = state.targetRotX;
+      }
+    };
+
+    if (projects[0]) setFocusFromId(projects[0].id, true);
+
+    canvas.style.cursor = 'grab';
+    canvas.addEventListener('pointerdown', (e) => {
+      state.dragging = true;
+      state.dragDist = 0;
+      state.lockActive = false;
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+      state.manualUntil = performance.now() + 7000;
+      canvas.style.cursor = 'grabbing';
+      canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!state.dragging) return;
+      const dx = e.clientX - state.lastX;
+      const dy = e.clientY - state.lastY;
+      state.dragDist += Math.hypot(dx, dy);
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+      state.rotY += dx * 0.0085;
+      state.rotX = Math.max(-0.95, Math.min(0.95, state.rotX + dy * 0.0065));
+      state.targetRotY = state.rotY;
+      state.targetRotX = state.rotX;
+      state.manualUntil = performance.now() + 7000;
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      const wasClick = state.dragging && state.dragDist < 8;
+      state.dragging = false;
+      canvas.style.cursor = 'grab';
+      if (wasClick) {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        let hit = null;
+        let bestD = 26;
+        state.renderedPins.forEach((p) => {
+          const d = Math.hypot(p.sx - mx, p.sy - my);
+          if (d < bestD) {
+            bestD = d;
+            hit = p.id;
+          }
+        });
+        if (hit && typeof options.onSelect === 'function') {
+          setFocusFromId(hit, false);
+          options.onSelect(hit);
+        }
+      }
+    });
+
+    function toVec(lonDeg, latDeg) {
+      const phi = lonDeg * DEG + state.rotY;
+      const theta = latDeg * DEG;
+      const x = Math.cos(theta) * Math.sin(phi);
+      const y0 = Math.sin(theta);
+      const z0 = Math.cos(theta) * Math.cos(phi);
+      const cosX = Math.cos(state.rotX);
+      const sinX = Math.sin(state.rotX);
+      const y = y0 * cosX + z0 * sinX;
+      const z = -y0 * sinX + z0 * cosX;
+      return { x, y, z };
+    }
+
+    function projectPt(lonDeg, latDeg, alt = 1, r, cx, cy) {
+      const v = toVec(lonDeg, latDeg);
+      return {
+        x: v.x,
+        y: v.y,
+        z: v.z,
+        sx: cx + v.x * r * alt,
+        sy: cy - v.y * r * alt
+      };
+    }
+
+    const controller = attachVisibleLoop(canvas, (ctx, w, h, ts) => {
+      const t = ts * 0.001;
+      ctx.clearRect(0, 0, w, h);
+
+      if (!state.dragging) {
+        if (state.lockActive) {
+          state.rotY += (state.targetRotY - state.rotY) * 0.085;
+          state.rotX += (state.targetRotX - state.rotX) * 0.085;
+          if (Math.abs(state.targetRotY - state.rotY) < 0.003 && Math.abs(state.targetRotX - state.rotX) < 0.003) {
+            state.lockActive = false;
+          }
+        } else if (ts > state.manualUntil && !prefersReducedMotion()) {
+          state.rotY += 0.0024;
+        }
+      }
+
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const r = Math.min(w, h) * 0.38;
+
+      // Subtle deep space starfield
+      stars.forEach((st) => {
+        ctx.fillStyle = `rgba(210, 228, 248, ${st.a})`;
+        ctx.fillRect(st.x * w, st.y * h, st.r, st.r);
+      });
+
+      // Outer atmospheric corona
+      const activeCoord = PROJ_COORDS[state.selectedId] || PROJ_COORDS.atacama;
+      const atmo = ctx.createRadialGradient(cx, cy, r * 0.78, cx, cy, r * 1.38);
+      atmo.addColorStop(0, 'rgba(26, 98, 138, 0.28)');
+      atmo.addColorStop(0.52, hexToRgba(activeCoord.accent, 0.14));
+      atmo.addColorStop(1, 'transparent');
+      ctx.fillStyle = atmo;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 1.38, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Earth ocean sphere core shading
+      const oceanGrad = ctx.createRadialGradient(cx - r * 0.28, cy - r * 0.28, r * 0.08, cx, cy, r);
+      oceanGrad.addColorStop(0, '#18334D');
+      oceanGrad.addColorStop(0.55, '#0C1829');
+      oceanGrad.addColorStop(1, '#040810');
+      ctx.fillStyle = oceanGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Clip interior features strictly to Earth disc
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r - 0.5, 0, Math.PI * 2);
+      ctx.clip();
+
+      // Graticule meridians & parallels (front hemisphere visibility check)
+      ctx.lineWidth = 0.7;
+      for (let lon = -150; lon <= 180; lon += 30) {
+        ctx.beginPath();
+        let pen = false;
+        for (let lat = -84; lat <= 84; lat += 6) {
+          const p = projectPt(lon, lat, 1, r, cx, cy);
+          if (p.z > 0.02) {
+            if (!pen) { ctx.moveTo(p.sx, p.sy); pen = true; }
+            else ctx.lineTo(p.sx, p.sy);
+          } else {
+            pen = false;
+          }
+        }
+        ctx.strokeStyle = 'rgba(154, 215, 234, 0.14)';
+        ctx.stroke();
+      }
+      for (let lat = -60; lat <= 60; lat += 30) {
+        ctx.beginPath();
+        let pen = false;
+        for (let lon = -180; lon <= 180; lon += 6) {
+          const p = projectPt(lon, lat, 1, r, cx, cy);
+          if (p.z > 0.02) {
+            if (!pen) { ctx.moveTo(p.sx, p.sy); pen = true; }
+            else ctx.lineTo(p.sx, p.sy);
+          } else {
+            pen = false;
+          }
+        }
+        ctx.strokeStyle = lat === 0 ? 'rgba(232, 172, 63, 0.26)' : 'rgba(154, 215, 234, 0.13)';
+        ctx.stroke();
+      }
+
+      // Draw continents cleanly clamped along orthographic horizon rim
+      CONTINENTS.forEach((poly) => {
+        // Subdivide coastline edges smoothly for clean sphere curvature
+        const dense = [];
+        for (let i = 0; i < poly.length; i++) {
+          const a = poly[i];
+          const b = poly[(i + 1) % poly.length];
+          const segs = 3;
+          for (let s = 0; s < segs; s++) {
+            const frac = s / segs;
+            dense.push([a[0] + (b[0] - a[0]) * frac, a[1] + (b[1] - a[1]) * frac]);
+          }
+        }
+
+        let anyFront = false;
+        const pts = dense.map(([lon, lat]) => {
+          const v = toVec(lon, lat);
+          if (v.z > 0.02) anyFront = true;
+          let px = v.x;
+          let py = v.y;
+          if (v.z < 0) {
+            const norm = Math.hypot(px, py) || 1;
+            px /= norm;
+            py /= norm;
+          }
+          return { sx: cx + px * r, sy: cy - py * r, z: v.z };
+        });
+
+        if (!anyFront) return;
+
+        ctx.beginPath();
+        pts.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt.sx, pt.sy);
+          else ctx.lineTo(pt.sx, pt.sy);
+        });
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(24, 52, 74, 0.78)';
+        ctx.fill();
+
+        // Crisp illuminated front coastlines only
+        ctx.beginPath();
+        let drawSeg = false;
+        for (let i = 0; i <= pts.length; i++) {
+          const pt = pts[i % pts.length];
+          if (pt.z > 0.01) {
+            if (!drawSeg) { ctx.moveTo(pt.sx, pt.sy); drawSeg = true; }
+            else ctx.lineTo(pt.sx, pt.sy);
+          } else {
+            drawSeg = false;
+          }
+        }
+        ctx.strokeStyle = 'rgba(154, 215, 234, 0.56)';
+        ctx.lineWidth = 1.15;
+        ctx.stroke();
+      });
+
+      // Terminator / Fresnel specular rim highlight
+      ctx.strokeStyle = 'rgba(154, 215, 234, 0.42)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r - 0.8, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Zurich Headquarters diamond hub
+      const zurich = projectPt(HUB_ZURICH.lon, HUB_ZURICH.lat, 1.01, r, cx, cy);
+      if (zurich.z > 0.05) {
+        ctx.save();
+        ctx.translate(zurich.sx, zurich.sy);
+        ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = '#9AD7EA';
+        ctx.fillRect(-4, -4, 8, 8);
+        ctx.strokeStyle = '#05080F';
+        ctx.lineWidth = 1.4;
+        ctx.strokeRect(-4, -4, 8, 8);
+        ctx.restore();
+      }
+
+      // Orbiting SWIR Satellite track & probe around Earth
+      const orbitTilt = 0.44;
+      const satSteps = 64;
+      ctx.beginPath();
+      let satFront = false;
+      for (let i = 0; i <= satSteps; i++) {
+        const a = (i / satSteps) * Math.PI * 2;
+        const ox = Math.cos(a) * r * 1.24;
+        const oy = Math.sin(a) * r * 0.42 * Math.cos(orbitTilt) - Math.cos(a) * r * 0.24 * Math.sin(orbitTilt);
+        const oz = Math.sin(a);
+        const sx = cx + ox * Math.cos(-0.26) - oy * Math.sin(-0.26);
+        const sy = cy + ox * Math.sin(-0.26) + oy * Math.cos(-0.26);
+        if (oz >= -0.22) {
+          if (!satFront) { ctx.moveTo(sx, sy); satFront = true; }
+          else ctx.lineTo(sx, sy);
+        } else {
+          satFront = false;
+        }
+      }
+      ctx.strokeStyle = 'rgba(232, 172, 63, 0.28)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 5]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Moving satellite dot
+      const satA = t * 0.55;
+      const sox = Math.cos(satA) * r * 1.24;
+      const soy = Math.sin(satA) * r * 0.42 * Math.cos(orbitTilt) - Math.cos(satA) * r * 0.24 * Math.sin(orbitTilt);
+      if (Math.sin(satA) > -0.15) {
+        const ssx = cx + sox * Math.cos(-0.26) - soy * Math.sin(-0.26);
+        const ssy = cy + sox * Math.sin(-0.26) + soy * Math.cos(-0.26);
+        ctx.fillStyle = '#FFD470';
+        ctx.beginPath();
+        ctx.arc(ssx, ssy, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = '600 9px "IBM Plex Mono", monospace';
+        ctx.fillStyle = 'rgba(255, 212, 112, 0.85)';
+        ctx.fillText('SWIR-SAT', ssx + 7, ssy + 3);
+      }
+
+      // 3D Geodesic Elevation Arcs & Concession Beacons
+      state.renderedPins = [];
+      const zVec = toVec(HUB_ZURICH.lon, HUB_ZURICH.lat);
+
+      projects.forEach((proj) => {
+        if (!state.visibleIds.includes(proj.id)) return;
+        const cfg = PROJ_COORDS[proj.id] || PROJ_COORDS.atacama;
+        const active = proj.id === state.selectedId;
+        const pVec = toVec(cfg.lon, cfg.lat);
+
+        // Draw 3D great-circle arc linking Zurich HQ to this basin
+        const arcSegs = 28;
+        ctx.beginPath();
+        let arcPen = false;
+        for (let s = 0; s <= arcSegs; s++) {
+          const frac = s / arcSegs;
+          let mx = zVec.x + (pVec.x - zVec.x) * frac;
+          let my = zVec.y + (pVec.y - zVec.y) * frac;
+          let mz = zVec.z + (pVec.z - zVec.z) * frac;
+          const mLen = Math.hypot(mx, my, mz) || 1;
+          const lift = 1.01 + Math.sin(frac * Math.PI) * (active ? 0.24 : 0.14);
+          mx = (mx / mLen) * lift;
+          my = (my / mLen) * lift;
+          mz = (mz / mLen) * lift;
+          const sx = cx + mx * r;
+          const sy = cy - my * r;
+          if (mz > -0.04) {
+            if (!arcPen) { ctx.moveTo(sx, sy); arcPen = true; }
+            else ctx.lineTo(sx, sy);
+          } else {
+            arcPen = false;
+          }
+        }
+        ctx.strokeStyle = active ? hexToRgba(cfg.accent, 0.88) : 'rgba(154, 215, 234, 0.22)';
+        ctx.lineWidth = active ? 1.85 : 0.9;
+        ctx.stroke();
+
+        // Moving photon pulse along active arc
+        if (active) {
+          const pFrac = (t * 0.65) % 1;
+          let mx = zVec.x + (pVec.x - zVec.x) * pFrac;
+          let my = zVec.y + (pVec.y - zVec.y) * pFrac;
+          let mz = zVec.z + (pVec.z - zVec.z) * pFrac;
+          const mLen = Math.hypot(mx, my, mz) || 1;
+          const lift = 1.01 + Math.sin(pFrac * Math.PI) * 0.24;
+          if (mz / mLen > -0.02) {
+            const psx = cx + (mx / mLen) * lift * r;
+            const psy = cy - (my / mLen) * lift * r;
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(psx, psy, 3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Concession Pin & Target Label when visible on front hemisphere
+        if (pVec.z > 0.04) {
+          const sx = cx + pVec.x * r * 1.015;
+          const sy = cy - pVec.y * r * 1.015;
+          state.renderedPins.push({ id: proj.id, sx, sy });
+
+          if (active) {
+            const wave = (t * 0.9) % 1;
+            ctx.beginPath();
+            ctx.arc(sx, sy, 6 + wave * 18, 0, Math.PI * 2);
+            ctx.strokeStyle = hexToRgba(cfg.accent, (1 - wave) * 0.85);
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            // Corner crosshair reticle
+            ctx.strokeStyle = cfg.accent;
+            ctx.lineWidth = 1.25;
+            const b = 12;
+            ctx.beginPath();
+            ctx.moveTo(sx - b, sy - 5); ctx.lineTo(sx - b, sy - b); ctx.lineTo(sx - 5, sy - b);
+            ctx.moveTo(sx + 5, sy - b); ctx.lineTo(sx + b, sy - b); ctx.lineTo(sx + b, sy - 5);
+            ctx.moveTo(sx + b, sy + 5); ctx.lineTo(sx + b, sy + b); ctx.lineTo(sx + 5, sy + b);
+            ctx.moveTo(sx - 5, sy + b); ctx.lineTo(sx - b, sy + b); ctx.lineTo(sx - b, sy + 5);
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = active ? cfg.accent : '#CFDCE9';
+          ctx.beginPath();
+          ctx.arc(sx, sy, active ? 5.2 : 3.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#05080F';
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+
+          ctx.font = `${active ? '700 10.5px' : '500 9.5px'} "IBM Plex Mono", monospace`;
+          const label = proj.region.toUpperCase();
+          const tw = ctx.measureText(label).width;
+          ctx.fillStyle = 'rgba(5, 8, 15, 0.84)';
+          ctx.fillRect(sx + 9, sy - 8, tw + 10, 15);
+          if (active) {
+            ctx.strokeStyle = hexToRgba(cfg.accent, 0.65);
+            ctx.lineWidth = 1;
+            ctx.strokeRect(sx + 9, sy - 8, tw + 10, 15);
+          }
+          ctx.fillStyle = active ? cfg.accent : '#B4C4D4';
+          ctx.fillText(label, sx + 14, sy + 3);
+        }
+      });
+    });
+
+    return {
+      focusProject: (id) => {
+        setFocusFromId(id, false);
+        if (controller) controller.redraw();
+      },
+      setFilter: (ids) => {
+        state.visibleIds = Array.isArray(ids) ? ids : projects.map((p) => p.id);
+        if (controller) controller.redraw();
+      }
+    };
+  }
+
   global.TerraMine3D = {
     initSubterraneanHero3D,
     initCrystalPolyhedron3D,
+    initSubsurfaceVoxel3D,
+    initExplorationAtlasGlobe3D,
     initTopoLidarCanvas,
     initVoidChasmCanvas,
     initBoreholeLaserCanvas,

@@ -1533,6 +1533,9 @@ main {
   color: #050609;
   border-color: var(--accent-gold);
 }
+[data-theme="light"] .tm-faq-item[data-open="true"] .tm-faq-icon {
+  color: #FFFFFF;
+}
 .tm-faq-panel {
   max-height: 0;
   overflow: hidden;

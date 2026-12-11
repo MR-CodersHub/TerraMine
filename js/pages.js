@@ -917,18 +917,94 @@
      4. EXPLORATION PAGE (TOPO LIDAR HERO, SVG PROJECT MAP & TECH TABS)
      ------------------------------------------------------------------------ */
   function initExplorationPage() {
-    const topoCanvas = document.getElementById('explore-topo-canvas');
-    if (topoCanvas && global.TerraMine3D) {
-      global.TerraMine3D.initTopoLidarCanvas(topoCanvas);
+    const voxelCanvas = document.getElementById('explore-voxel-canvas') || document.getElementById('explore-topo-canvas');
+    const voxelCtrl = voxelCanvas && global.TerraMine3D && global.TerraMine3D.initSubsurfaceVoxel3D
+      ? global.TerraMine3D.initSubsurfaceVoxel3D(voxelCanvas)
+      : (voxelCanvas && global.TerraMine3D ? global.TerraMine3D.initTopoLidarCanvas(voxelCanvas) : null);
+
+    const voxelTabs = Array.from(document.querySelectorAll('[data-voxel-tab]'));
+    const voxelReadout = document.querySelector('[data-voxel-readout]');
+    const vTitle = document.querySelector('[data-voxel-title]');
+    const vDepth = document.querySelector('[data-voxel-depth]');
+    const vRes = document.querySelector('[data-voxel-res]');
+    const vDesc = document.querySelector('[data-voxel-desc]');
+
+    if (voxelTabs.length) {
+      voxelTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const modeIdx = parseInt(btn.dataset.voxelTab, 10);
+          voxelTabs.forEach((t) => {
+            const active = t === btn;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          if (voxelCtrl && !Number.isNaN(modeIdx) && typeof voxelCtrl.setMode === 'function') {
+            voxelCtrl.setMode(modeIdx);
+          }
+          if (vTitle) vTitle.textContent = btn.dataset.vTitle || '';
+          if (vDepth) vDepth.textContent = btn.dataset.vDepth || '';
+          if (vRes) vRes.textContent = btn.dataset.vRes || '';
+          if (vDesc) vDesc.textContent = btn.dataset.vDesc || '';
+          if (voxelReadout) triggerSwitch(voxelReadout);
+        });
+      });
     }
 
+    // Core Lithology Depth Interval Scanner (Sec 4)
+    const coreBtns = Array.from(document.querySelectorAll('[data-core-interval]'));
+    const cImg = document.querySelector('[data-core-img]');
+    const cZoom = document.querySelector('[data-core-zoom]');
+    const cTag = document.querySelector('[data-core-tag]');
+    const cLitho = document.querySelector('[data-core-litho]');
+    const cTenor = document.querySelector('[data-core-tenor]');
+    const cRqd = document.querySelector('[data-core-rqd]');
+    const cNotes = document.querySelector('[data-core-notes]');
+
+    if (coreBtns.length) {
+      coreBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          coreBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          if (cImg && btn.dataset.cImg) {
+            cImg.src = btn.dataset.cImg;
+            cImg.alt = btn.dataset.cAlt || btn.dataset.cLitho || '';
+          }
+          if (cZoom && btn.dataset.cImg) {
+            cZoom.dataset.zoomSrc = btn.dataset.cImg;
+            cZoom.dataset.zoomCaption = btn.dataset.cLitho || '';
+          }
+          if (cTag) cTag.textContent = btn.dataset.cTag || '';
+          if (cLitho) cLitho.textContent = btn.dataset.cLitho || '';
+          if (cTenor) cTenor.textContent = btn.dataset.cTenor || '';
+          if (cRqd) cRqd.textContent = btn.dataset.cRqd || '';
+          if (cNotes) cNotes.textContent = btn.dataset.cNotes || '';
+          const scannerBox = document.querySelector('.tm-core-rack');
+          if (scannerBox) triggerSwitch(scannerBox);
+        });
+      });
+    }
+
+    // 3D Planetary Basin Atlas Globe + Concession Filter Sync
     const projects = Data.EXPLORATION_PROJECTS || [];
-    const pinGroup = document.getElementById('explore-map-pins');
+    const globeCanvas = document.getElementById('explore-atlas-globe');
     const projectList = document.getElementById('explore-project-list');
-    const dossierCard = document.querySelector('#project-map aside.tm-card');
-    if (pinGroup && projects.length) {
+    const dossierCard = document.querySelector('#project-map .tm-atlas-dossier');
+
+    if (globeCanvas && projects.length) {
       let activeFilter = 'all';
       let selectedId = projects[0].id;
+      let atlasGlobeCtrl = null;
+
+      const DEPTH_BAR_MAP = {
+        atacama: '74%',
+        pilbara: '52%',
+        sudbury: '94%',
+        nordic: '62%',
+        katanga: '68%'
+      };
 
       const updateDossier = (proj, animate = false) => {
         const set = (sel, val) => {
@@ -939,40 +1015,30 @@
         set('[data-proj-region]', proj.region);
         set('[data-proj-coords]', proj.coords);
         set('[data-proj-status]', proj.statusLabel);
+        set('[data-proj-method]', proj.method || 'Multi-Physics Stack');
+        set('[data-proj-rigs]', proj.rigs || 'Autonomous Fleet');
         set('[data-proj-target]', proj.target);
+        set('[data-proj-tonnage]', proj.resourceEst || 'Core Verified');
         set('[data-proj-depth]', proj.depth);
         set('[data-proj-grade]', proj.grade);
+        set('[data-proj-watershed]', proj.watershed || 'Closed Loop');
+        set('[data-proj-milestone]', proj.milestone || '');
+        const depthBar = document.querySelector('[data-proj-depth-bar]');
+        if (depthBar) depthBar.style.width = DEPTH_BAR_MAP[proj.id] || '70%';
         set('[data-proj-summary]', proj.summary);
         if (animate && dossierCard) triggerSwitch(dossierCard);
       };
 
-      const renderPins = (animate = false) => {
+      const renderAtlas = (animate = false, lockGlobe = true) => {
         const visibleProjects = projects.filter((p) => activeFilter === 'all' || p.status === activeFilter);
         if (!visibleProjects.some((p) => p.id === selectedId) && visibleProjects[0]) {
           selectedId = visibleProjects[0].id;
         }
 
-        // Geodesic telemetry arcs linking Zurich Hub (455, 108) to visible basins
-        const arcsHtml = visibleProjects.map((p) => `
-          <path d="M455,108 Q${Math.round((455 + p.cx) / 2)},${Math.max(25, Math.min(p.cy, 108) - 42)} ${p.cx},${p.cy}"
-                fill="none"
-                stroke="${p.id === selectedId ? '#E8AC3F' : 'rgba(154,215,234,0.22)'}"
-                stroke-width="${p.id === selectedId ? '1.6' : '0.9'}"
-                stroke-dasharray="4 4" />
-        `).join('');
-
-        const pinsHtml = visibleProjects.map((p) => {
-          const active = p.id === selectedId;
-          return `
-            <g class="tm-map-pin ${active ? 'is-active' : ''}" data-pin-id="${p.id}" tabindex="0" role="button" aria-label="Select ${p.name}">
-              ${active ? `<circle class="tm-map-pin-pulse" cx="${p.cx}" cy="${p.cy}" r="18" fill="none" stroke="#E8AC3F" stroke-width="1.5" />` : ''}
-              <circle cx="${p.cx}" cy="${p.cy}" r="${active ? 15 : 11}" fill="rgba(232,172,63,0.24)" />
-              <circle cx="${p.cx}" cy="${p.cy}" r="5.5" fill="${active ? '#FFD470' : '#CF7248'}" stroke="#050609" stroke-width="1.5" />
-              <text x="${p.cx + 12}" y="${p.cy + 4}" fill="currentColor" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600">${p.region}</text>
-            </g>`;
-        }).join('');
-
-        pinGroup.innerHTML = arcsHtml + pinsHtml;
+        if (atlasGlobeCtrl) {
+          atlasGlobeCtrl.setFilter(visibleProjects.map((p) => p.id));
+          if (lockGlobe && selectedId) atlasGlobeCtrl.focusProject(selectedId);
+        }
 
         if (projectList) {
           projectList.innerHTML = visibleProjects.map((p) => `
@@ -986,22 +1052,24 @@
         if (current) updateDossier(current, animate);
       };
 
-      renderPins(false);
+      if (global.TerraMine3D && global.TerraMine3D.initExplorationAtlasGlobe3D) {
+        atlasGlobeCtrl = global.TerraMine3D.initExplorationAtlasGlobe3D(globeCanvas, projects, {
+          onSelect: (id) => {
+            selectedId = id;
+            renderAtlas(true, false);
+          }
+        });
+      }
+
+      renderAtlas(false, false);
 
       const handleSelect = (e) => {
         const target = e.target.closest('[data-pin-id]');
         if (!target) return;
         selectedId = target.dataset.pinId;
-        renderPins(true);
+        renderAtlas(true, true);
       };
 
-      pinGroup.addEventListener('click', handleSelect);
-      pinGroup.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          handleSelect(e);
-        }
-      });
       if (projectList) projectList.addEventListener('click', handleSelect);
 
       document.querySelectorAll('[data-proj-filter]').forEach((btn) => {
@@ -1009,7 +1077,7 @@
           document.querySelectorAll('[data-proj-filter]').forEach((b) => b.classList.remove('is-active'));
           btn.classList.add('is-active');
           activeFilter = btn.dataset.projFilter;
-          renderPins(true);
+          renderAtlas(true, true);
         });
       });
     }

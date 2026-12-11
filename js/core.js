@@ -346,6 +346,17 @@
   function initAccordions() {
     document.querySelectorAll('[data-faq-group]').forEach((group) => {
       const items = group.querySelectorAll('.tm-faq-item');
+      const col = group.closest('.tm-assess-faq-col');
+      const fadePanel = col ? col.querySelector('[data-faq-fade]') : null;
+
+      const syncColumnState = () => {
+        if (!col) return;
+        const anyOpen = Array.from(items).some((it) => it.getAttribute('data-open') === 'true');
+        col.setAttribute('data-has-open', anyOpen ? 'true' : 'false');
+        if (fadePanel) fadePanel.setAttribute('aria-hidden', anyOpen ? 'true' : 'false');
+      };
+
+      syncColumnState();
       items.forEach((item) => {
         const trigger = item.querySelector('.tm-faq-trigger');
         const panel = item.querySelector('.tm-faq-panel');
@@ -363,8 +374,9 @@
           if (!isOpen) {
             item.setAttribute('data-open', 'true');
             trigger.setAttribute('aria-expanded', 'true');
-            panel.style.maxHeight = panel.scrollHeight + 'px';
+            panel.style.maxHeight = (panel.scrollHeight + 48) + 'px';
           }
+          syncColumnState();
         });
       });
     });
