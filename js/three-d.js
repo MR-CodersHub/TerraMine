@@ -174,7 +174,7 @@
         else ctx.lineTo(px * scale, py * scale);
       });
       ctx.closePath();
-      ctx.fillStyle = isLightMode() ? 'rgba(220,226,232,0.48)' : 'rgba(12,14,18,0.72)';
+      ctx.fillStyle = 'rgba(12,14,18,0.72)';
       ctx.globalAlpha = 0.9;
       ctx.fill();
       ctx.strokeStyle = lineCol;
@@ -246,14 +246,13 @@
 
     const controller = attachVisibleLoop(canvas, (ctx, w, h, ts) => {
       const t = ts * 0.001;
-      const light = isLightMode();
       pointer.x += (pointer.tx - pointer.x) * 0.06;
       pointer.y += (pointer.ty - pointer.y) * 0.06;
       if (pulseProgress > 0) pulseProgress = Math.max(0, pulseProgress - 0.018);
 
-      const lineBase = light ? 'rgba(16, 24, 34, 0.85)' : 'rgba(235, 240, 246, 0.88)';
-      const lineSub = light ? 'rgba(16, 24, 34, 0.45)' : 'rgba(195, 206, 218, 0.46)';
-      const accentRgba = hexToRgba(activeAccent, light ? 0.55 : 0.65);
+      const lineBase = 'rgba(235, 240, 246, 0.88)';
+      const lineSub = 'rgba(195, 206, 218, 0.46)';
+      const accentRgba = hexToRgba(activeAccent, 0.65);
 
       ctx.clearRect(0, 0, w, h);
 

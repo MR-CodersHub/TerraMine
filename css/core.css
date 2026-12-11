@@ -78,8 +78,8 @@
   --bg-basalt: #FFFFFF;
   --bg-basalt-elevated: #E3E9EE;
   --bg-basalt-soft: #D6DFE6;
-  --bg-glass: rgba(255, 255, 255, 0.86);
-  --bg-glass-strong: rgba(244, 247, 250, 0.95);
+  --bg-glass: rgba(255, 255, 255, 0.94);
+  --bg-glass-strong: rgba(248, 250, 252, 0.98);
 
   --text-primary: #0B1016;
   --text-secondary: #34414F;

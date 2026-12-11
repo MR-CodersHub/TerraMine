@@ -23,20 +23,104 @@
       ? global.TerraMine3D.initSubterraneanHero3D(heroCanvas)
       : null;
 
-    // Featured Hero Mineral Specimen Selector & Ruler HUD
+    // Featured Hero Mineral Specimen Selector, Expand-Then-Type & Auto-Slider
     const specimenBtns = Array.from(document.querySelectorAll('[data-hero-specimen]'));
     const gpsEl = document.querySelector('[data-hero-gps]');
     const calloutBox = document.querySelector('[data-hero-callout]');
     const titleEl = document.querySelector('[data-hero-callout-title]');
     const subEl = document.querySelector('[data-hero-callout-sub]');
+    const descWrap = document.querySelector('[data-hero-desc-wrap]');
+    const descEl = document.querySelector('[data-hero-callout-desc]');
+    const cursorEl = document.querySelector('[data-hero-cursor]');
     const imgEl = document.querySelector('[data-hero-specimen-img]');
     const rulerCursor = document.querySelector('[data-hero-ruler-cursor]');
     const cycleTrigger = document.querySelector('[data-specimen-cycle]');
+    const discoverBar = document.querySelector('.tm-hero-discover');
+    const heroSection = document.getElementById('hero');
 
+    const reducedMotion = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let activeIndex = specimenBtns.findIndex((b) => b.classList.contains('is-active'));
     if (activeIndex < 0) activeIndex = 1;
 
-    const selectHeroSpecimen = (idx, animate = true) => {
+    let expandTimer = null;
+    let typeTimer = null;
+    let cursorDoneTimer = null;
+    let autoSlideTimer = null;
+    let isHovered = false;
+    let isHeroVisible = true;
+
+    const clearTypingTimers = () => {
+      if (expandTimer) clearTimeout(expandTimer);
+      if (typeTimer) clearInterval(typeTimer);
+      if (cursorDoneTimer) clearTimeout(cursorDoneTimer);
+      expandTimer = null;
+      typeTimer = null;
+      cursorDoneTimer = null;
+    };
+
+    const measureDescHeight = (text) => {
+      if (!descWrap || !descEl) return 0;
+      const prevText = descEl.textContent;
+      const prevDisplay = cursorEl ? cursorEl.style.display : '';
+      if (cursorEl) cursorEl.style.display = 'none';
+      descEl.textContent = text;
+      const measured = descWrap.scrollHeight;
+      descEl.textContent = prevText;
+      if (cursorEl) cursorEl.style.display = prevDisplay;
+      return measured;
+    };
+
+    const animateDescription = (text, isInitial = false) => {
+      if (!descWrap || !descEl) return;
+      clearTypingTimers();
+
+      if (reducedMotion) {
+        descEl.textContent = text;
+        descWrap.classList.add('is-expanded');
+        descWrap.style.height = 'auto';
+        if (cursorEl) cursorEl.classList.add('is-done');
+        return;
+      }
+
+      descEl.textContent = '';
+      if (cursorEl) cursorEl.classList.remove('is-done');
+
+      const startExpand = () => {
+        const targetH = measureDescHeight(text);
+        descWrap.classList.add('is-expanded');
+        descWrap.style.height = `${targetH}px`;
+
+        const typeDelay = isInitial ? 460 : 280;
+        expandTimer = setTimeout(() => {
+          let i = 0;
+          typeTimer = setInterval(() => {
+            i += 1;
+            descEl.textContent = text.slice(0, i);
+            if (i >= text.length) {
+              clearInterval(typeTimer);
+              typeTimer = null;
+              descWrap.style.height = 'auto';
+              if (cursorEl) {
+                cursorDoneTimer = setTimeout(() => {
+                  cursorEl.classList.add('is-done');
+                }, 1000);
+              }
+            }
+          }, 21);
+        }, typeDelay);
+      };
+
+      if (isInitial) {
+        descWrap.classList.remove('is-expanded');
+        descWrap.style.height = '0px';
+        expandTimer = setTimeout(startExpand, 450);
+      } else {
+        descWrap.style.height = `${descWrap.getBoundingClientRect().height}px`;
+        requestAnimationFrame(startExpand);
+      }
+    };
+
+    const selectHeroSpecimen = (idx, { animate = true, isInitial = false } = {}) => {
       const btn = specimenBtns[idx];
       if (!btn) return;
       activeIndex = idx;
@@ -56,12 +140,11 @@
       }
       if (titleEl && btn.dataset.title) {
         titleEl.textContent = btn.dataset.title;
+        if (animate) triggerSwitch(titleEl);
       }
       if (subEl && btn.dataset.sub) {
         subEl.textContent = btn.dataset.sub;
-      }
-      if (animate && calloutBox) {
-        triggerSwitch(calloutBox);
+        if (animate) triggerSwitch(subEl);
       }
       if (imgEl && btn.dataset.img) {
         imgEl.src = btn.dataset.img;
@@ -71,16 +154,46 @@
       if (hero3D) {
         hero3D.setSpecimen({ accent: btn.dataset.accent || '#E8AC3F' });
       }
+      if (btn.dataset.desc) {
+        animateDescription(btn.dataset.desc, isInitial);
+      }
     };
 
+    const stopAutoSlide = () => {
+      if (autoSlideTimer) {
+        clearInterval(autoSlideTimer);
+        autoSlideTimer = null;
+      }
+    };
+
+    const startAutoSlide = () => {
+      stopAutoSlide();
+      if (reducedMotion || specimenBtns.length < 2) return;
+      autoSlideTimer = setInterval(() => {
+        if (!isHovered && isHeroVisible) {
+          const nextIdx = (activeIndex + 1) % specimenBtns.length;
+          selectHeroSpecimen(nextIdx, { animate: true, isInitial: false });
+        }
+      }, 6500);
+    };
+
+    if (specimenBtns.length) {
+      selectHeroSpecimen(activeIndex, { animate: false, isInitial: true });
+      startAutoSlide();
+    }
+
     specimenBtns.forEach((btn, idx) => {
-      btn.addEventListener('click', () => selectHeroSpecimen(idx, true));
+      btn.addEventListener('click', () => {
+        selectHeroSpecimen(idx, { animate: true, isInitial: false });
+        startAutoSlide();
+      });
     });
 
     if (cycleTrigger && specimenBtns.length) {
       const advanceSpecimen = () => {
         const nextIdx = (activeIndex + 1) % specimenBtns.length;
-        selectHeroSpecimen(nextIdx, true);
+        selectHeroSpecimen(nextIdx, { animate: true, isInitial: false });
+        startAutoSlide();
       };
       cycleTrigger.addEventListener('click', advanceSpecimen);
       cycleTrigger.addEventListener('keydown', (e) => {
@@ -89,6 +202,19 @@
           advanceSpecimen();
         }
       });
+    }
+
+    [calloutBox, cycleTrigger, discoverBar].forEach((el) => {
+      if (!el) return;
+      el.addEventListener('pointerenter', () => { isHovered = true; });
+      el.addEventListener('pointerleave', () => { isHovered = false; });
+    });
+
+    if (heroSection && 'IntersectionObserver' in global) {
+      const heroIo = new IntersectionObserver((entries) => {
+        isHeroVisible = entries[0] ? entries[0].isIntersecting : true;
+      }, { threshold: 0.15 });
+      heroIo.observe(heroSection);
     }
 
     // Home Sec 4: Interactive Geological Cross-Section

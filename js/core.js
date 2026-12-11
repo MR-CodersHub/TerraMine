@@ -60,7 +60,9 @@
     const updateScrollMetrics = () => {
       ticking = false;
       const y = global.scrollY || document.documentElement.scrollTop;
-      if (header) header.classList.toggle('is-scrolled', y > 24);
+      if (header) {
+        header.classList.toggle('is-scrolled', y > 24);
+      }
 
       const docH = Math.max(document.documentElement.scrollHeight - global.innerHeight, 1);
       const pct = Math.min(100, Math.max(0, (y / docH) * 100));
