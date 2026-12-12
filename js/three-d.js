@@ -3399,6 +3399,218 @@
     };
   }
 
+  /* ------------------------------------------------------------------------
+     12. CONTACT 3D CONTINENTAL DISPATCH & SIGNAL RELAY GLOBE
+     ------------------------------------------------------------------------ */
+  function initContactDispatch3D(canvas) {
+    if (!canvas) return null;
+
+    const hubs = [
+      { name: 'Zurich HQ', lat: 47.37, lon: 8.54, accent: '#E8AC3F', tag: 'ZURICH // 47.37°N 8.54°E' },
+      { name: 'Perth Basin', lat: -31.95, lon: 115.86, accent: '#9AD7EA', tag: 'PERTH // 31.95°S 115.86°E' },
+      { name: 'Santiago Hub', lat: -33.45, lon: -70.66, accent: '#E38457', tag: 'SANTIAGO // 33.45°S 70.66°W' },
+      { name: 'Sudbury Rift', lat: 46.52, lon: -81.0, accent: '#67E29B', tag: 'SUDBURY // 46.52°N 81.00°W' }
+    ];
+
+    const state = {
+      yaw: -0.35,
+      pitch: 0.28,
+      targetYaw: -0.35,
+      targetPitch: 0.28,
+      hub: 0,
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      manualUntil: 0
+    };
+
+    const llToXYZ = (latDeg, lonDeg, r) => {
+      const lat = (latDeg * Math.PI) / 180;
+      const lon = (lonDeg * Math.PI) / 180;
+      return [
+        r * Math.cos(lat) * Math.sin(lon),
+        -r * Math.sin(lat),
+        r * Math.cos(lat) * Math.cos(lon)
+      ];
+    };
+
+    const projPt = (x, y, z, scale, cx, cy) => {
+      const cosY = Math.cos(state.yaw);
+      const sinY = Math.sin(state.yaw);
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+      const cosP = Math.cos(state.pitch);
+      const sinP = Math.sin(state.pitch);
+      const y2 = y * cosP - z1 * sinP;
+      const z2 = y * sinP + z1 * cosP;
+      const p = 4.2 / (4.2 + z2);
+      return { x: cx + x1 * scale * p, y: cy + y2 * scale * p, z: z2, p };
+    };
+
+    canvas.addEventListener('pointerdown', (e) => {
+      state.dragging = true;
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+      state.manualUntil = performance.now() + 4500;
+      if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!state.dragging) return;
+      const dx = e.clientX - state.lastX;
+      const dy = e.clientY - state.lastY;
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+      state.targetYaw += dx * 0.011;
+      state.targetPitch = Math.max(-0.55, Math.min(0.65, state.targetPitch + dy * 0.009));
+      state.manualUntil = performance.now() + 4500;
+    });
+
+    const endDrag = () => { state.dragging = false; };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+
+    const controller = attachVisibleLoop(canvas, (ctx, w, h, ts) => {
+      const t = ts * 0.001;
+      const activeHub = hubs[state.hub] || hubs[0];
+      ctx.clearRect(0, 0, w, h);
+
+      if (!state.dragging && performance.now() > state.manualUntil) {
+        state.targetYaw += 0.0038;
+      }
+      state.yaw += (state.targetYaw - state.yaw) * 0.08;
+      state.pitch += (state.targetPitch - state.pitch) * 0.08;
+
+      const cx = w * 0.48;
+      const cy = h * 0.52;
+      const scale = Math.min(w * 0.27, h * 0.45);
+      const R = 0.88;
+      const proj = (x, y, z) => projPt(x, y, z, scale, cx, cy);
+
+      const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, scale * 1.65);
+      glow.addColorStop(0, hexToRgba(activeHub.accent, 0.22));
+      glow.addColorStop(0.6, 'rgba(154, 215, 234, 0.06)');
+      glow.addColorStop(1, 'transparent');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, w, h);
+
+      // Wireframe latitude rings
+      [-45, 0, 45].forEach((latDeg) => {
+        ctx.beginPath();
+        for (let i = 0; i <= 36; i++) {
+          const lon = -180 + i * 10;
+          const [x, y, z] = llToXYZ(latDeg, lon, R);
+          const pt = proj(x, y, z);
+          if (i === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.strokeStyle = latDeg === 0 ? 'rgba(232, 172, 63, 0.30)' : 'rgba(154, 215, 234, 0.14)';
+        ctx.lineWidth = latDeg === 0 ? 1.2 : 0.9;
+        ctx.stroke();
+      });
+
+      // Wireframe longitude meridians
+      for (let lon = 0; lon < 180; lon += 30) {
+        ctx.beginPath();
+        for (let s = 0; s <= 32; s++) {
+          const a = (s / 32) * Math.PI * 2;
+          const lr = (lon * Math.PI) / 180;
+          const x = R * Math.cos(a) * Math.sin(lr);
+          const y = R * Math.sin(a);
+          const z = R * Math.cos(a) * Math.cos(lr);
+          const pt = proj(x, y, z);
+          if (s === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.strokeStyle = 'rgba(154, 215, 234, 0.12)';
+        ctx.lineWidth = 0.85;
+        ctx.stroke();
+      }
+
+      // Outer orbital relay halo
+      ctx.beginPath();
+      for (let i = 0; i <= 48; i++) {
+        const a = (i / 48) * Math.PI * 2;
+        const pt = proj(Math.cos(a) * 1.12, Math.sin(a) * 0.22, Math.sin(a) * 1.12);
+        if (i === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.strokeStyle = hexToRgba(activeHub.accent, 0.36);
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+
+      // Signal relay links from active hub to peers
+      const [ax, ay, az] = llToXYZ(activeHub.lat, activeHub.lon, R);
+      const aPt = proj(ax, ay, az);
+
+      hubs.forEach((hb, idx) => {
+        const [hx, hy, hz] = llToXYZ(hb.lat, hb.lon, R);
+        const hPt = proj(hx, hy, hz);
+        const front = hPt.z < 0.35;
+
+        if (idx !== state.hub) {
+          const midPt = proj((ax + hx) * 0.65, (ay + hy) * 0.65 - 0.18, (az + hz) * 0.65);
+          ctx.beginPath();
+          ctx.moveTo(aPt.x, aPt.y);
+          ctx.quadraticCurveTo(midPt.x, midPt.y, hPt.x, hPt.y);
+          ctx.strokeStyle = hexToRgba(hb.accent, front ? 0.56 : 0.22);
+          ctx.lineWidth = 1.25;
+          ctx.stroke();
+
+          // Traveling signal packet along quadratic arc
+          const u = ((t * 0.55 + idx * 0.27) % 1);
+          const iu = 1 - u;
+          const px = iu * iu * aPt.x + 2 * iu * u * midPt.x + u * u * hPt.x;
+          const py = iu * iu * aPt.y + 2 * iu * u * midPt.y + u * u * hPt.y;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Hub node marker
+        const pulseR = idx === state.hub ? 5.5 + Math.sin(t * 4) * 1.8 : 3.2;
+        ctx.beginPath();
+        ctx.arc(hPt.x, hPt.y, pulseR * hPt.p, 0, Math.PI * 2);
+        ctx.strokeStyle = hexToRgba(hb.accent, front ? 0.85 : 0.32);
+        ctx.lineWidth = 1.3;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(hPt.x, hPt.y, (idx === state.hub ? 3.8 : 2.3) * hPt.p, 0, Math.PI * 2);
+        ctx.fillStyle = front ? hb.accent : hexToRgba(hb.accent, 0.4);
+        ctx.fill();
+      });
+
+      // HUD telemetry tag inside viewport
+      const badgePt = proj(0.95, -0.58, 0);
+      ctx.font = '700 9.5px "IBM Plex Mono", monospace';
+      const labelTxt = activeHub.tag;
+      const tw = ctx.measureText(labelTxt).width;
+      const bx = Math.min(w - tw - 16, Math.max(10, badgePt.x - tw * 0.45));
+      const by = Math.max(30, Math.min(h - 14, badgePt.y));
+      ctx.fillStyle = 'rgba(5, 8, 15, 0.86)';
+      ctx.fillRect(bx - 5, by - 10, tw + 10, 15);
+      ctx.strokeStyle = hexToRgba(activeHub.accent, 0.78);
+      ctx.lineWidth = 1;
+      ctx.strokeRect(bx - 5, by - 10, tw + 10, 15);
+      ctx.fillStyle = activeHub.accent;
+      ctx.fillText(labelTxt, bx, by + 1);
+    });
+
+    return {
+      setHub: (idx) => {
+        const hIdx = Math.max(0, Math.min(hubs.length - 1, idx | 0));
+        state.hub = hIdx;
+        const target = hubs[hIdx];
+        state.targetYaw = (-target.lon * Math.PI) / 180;
+        state.targetPitch = Math.max(-0.4, Math.min(0.55, (target.lat * Math.PI) / 180 * 0.6));
+        state.manualUntil = performance.now() + 3400;
+        if (controller) controller.redraw();
+      }
+    };
+  }
+
   global.TerraMine3D = {
     initSubterraneanHero3D,
     initCrystalPolyhedron3D,
@@ -3407,6 +3619,7 @@
     initOpsHoistCircuit3D,
     initEquipmentFleet3D,
     initSafetyBiosphere3D,
+    initContactDispatch3D,
     initTopoLidarCanvas,
     initVoidChasmCanvas,
     initBoreholeLaserCanvas,

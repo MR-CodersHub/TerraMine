@@ -1645,6 +1645,35 @@
      8. CONTACT US (LIVE SITE CLOCKS, ENQUIRY ROUTER & VALIDATED FORM)
      ------------------------------------------------------------------------ */
   function initContactPage() {
+    const ctCanvas = document.getElementById('ct-dispatch-canvas');
+    const ctCtrl = ctCanvas && global.TerraMine3D && global.TerraMine3D.initContactDispatch3D
+      ? global.TerraMine3D.initContactDispatch3D(ctCanvas)
+      : null;
+
+    const ctHubBtns = Array.from(document.querySelectorAll('[data-ct-hub]'));
+    const ctReadout = document.querySelector('[data-ct-hero-readout]');
+    const ctTitle = document.querySelector('[data-ct-hub-title]');
+    const ctCoords = document.querySelector('[data-ct-hub-coords]');
+    const ctDesk = document.querySelector('[data-ct-hub-desk]');
+
+    ctHubBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.ctHub, 10);
+        ctHubBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        if (ctCtrl && !Number.isNaN(idx) && typeof ctCtrl.setHub === 'function') {
+          ctCtrl.setHub(idx);
+        }
+        if (ctTitle) ctTitle.textContent = btn.dataset.hubTitle || '';
+        if (ctCoords) ctCoords.textContent = btn.dataset.hubCoords || '';
+        if (ctDesk) ctDesk.textContent = btn.dataset.hubDesk || '';
+        if (ctReadout) triggerSwitch(ctReadout);
+      });
+    });
+
     const clocks = document.querySelectorAll('[data-tz]');
     const updateClocks = () => {
       const now = new Date();
@@ -1667,19 +1696,81 @@
       setInterval(updateClocks, 1000);
     }
 
-    const deskCards = document.querySelectorAll('[data-enquiry-desk]');
+    const deskCards = Array.from(document.querySelectorAll('[data-enquiry-desk]'));
     const topicSelect = document.getElementById('contact-topic');
+    const selectedTopicBadge = document.querySelector('[data-selected-topic-badge]');
+    const syncScopeBadge = (val) => {
+      if (selectedTopicBadge) {
+        selectedTopicBadge.textContent = val || 'General Operations Intake';
+      }
+    };
     deskCards.forEach((card) => {
       card.addEventListener('click', () => {
         deskCards.forEach((c) => c.classList.remove('is-active'));
         card.classList.add('is-active');
         if (topicSelect && card.dataset.enquiryDesk) {
           topicSelect.value = card.dataset.enquiryDesk;
+          syncScopeBadge(card.dataset.enquiryDesk);
         }
         const form = document.getElementById('contact-form');
         if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
+    if (topicSelect) {
+      topicSelect.addEventListener('change', () => syncScopeBadge(topicSelect.value));
+    }
+
+    // Sec 5: Interactive Office Google Map Switcher
+    const gmapTabs = Array.from(document.querySelectorAll('[data-gmap-hub]'));
+    const gmapFrame = document.querySelector('[data-gmap-frame]');
+    const gmapLabel = document.querySelector('[data-gmap-active-label]');
+    const gmapCoords = document.querySelector('[data-gmap-active-coords]');
+    const gmapAddr = document.querySelector('[data-gmap-active-addr]');
+    const gmapExt = document.querySelector('[data-gmap-ext-link]');
+
+    const activateMapHub = (btn) => {
+      gmapTabs.forEach((t) => {
+        const active = t === btn;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      if (gmapFrame && btn.dataset.mSrc) {
+        gmapFrame.src = btn.dataset.mSrc;
+      }
+      if (gmapLabel) gmapLabel.textContent = btn.dataset.mLabel || '';
+      if (gmapCoords) gmapCoords.textContent = btn.dataset.mCoords || '';
+      if (gmapAddr) gmapAddr.textContent = btn.dataset.mAddr || '';
+      if (gmapExt && btn.dataset.mExt) gmapExt.href = btn.dataset.mExt;
+    };
+
+    gmapTabs.forEach((btn) => {
+      btn.addEventListener('click', () => activateMapHub(btn));
+    });
+
+    document.querySelectorAll('[data-focus-gmap]').forEach((jumpBtn) => {
+      jumpBtn.addEventListener('click', () => {
+        const targetId = jumpBtn.dataset.focusGmap;
+        const match = gmapTabs.find((b) => b.dataset.gmapHub === targetId);
+        if (match) activateMapHub(match);
+        const mapSec = document.getElementById('office-map');
+        if (mapSec) mapSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Sec 6: Tender & Dispatch FAQ Standby Fade Sync
+    const ctFaqSection = document.getElementById('operational-presence');
+    const ctStandby = document.querySelector('[data-ct-standby]');
+    if (ctFaqSection && ctStandby) {
+      const ctFaqItems = Array.from(ctFaqSection.querySelectorAll('.tm-faq-item'));
+      const syncCtStandby = () => {
+        const anyOpen = ctFaqItems.some((item) => item.getAttribute('data-open') === 'true');
+        ctStandby.classList.toggle('is-dimmed', anyOpen);
+      };
+      ctFaqSection.querySelectorAll('.tm-faq-trigger').forEach((trig) => {
+        trig.addEventListener('click', syncCtStandby);
+      });
+      syncCtStandby();
+    }
 
     const form = document.getElementById('contact-form');
     if (form) {
