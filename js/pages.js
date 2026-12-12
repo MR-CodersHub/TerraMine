@@ -1197,73 +1197,246 @@
      6. EQUIPMENT PAGE (CATEGORY SWITCHER, TELE-REMOTE CONSOLE & SPEC TABLE)
      ------------------------------------------------------------------------ */
   function initEquipmentPage() {
-    const eqBtns = document.querySelectorAll('[data-eq-filter]');
-    const eqCards = document.querySelectorAll('[data-eq-cat]');
+    const eqCanvas = document.getElementById('eq-fleet-canvas');
+    const eqCtrl = eqCanvas && global.TerraMine3D && global.TerraMine3D.initEquipmentFleet3D
+      ? global.TerraMine3D.initEquipmentFleet3D(eqCanvas)
+      : null;
+
+    const eqHeroTabs = Array.from(document.querySelectorAll('[data-eq-hero-tab]'));
+    const eqReadout = document.querySelector('[data-eq-hero-readout]');
+    const eTitle = document.querySelector('[data-eq-hero-title]');
+    const eCode = document.querySelector('[data-eq-hero-code]');
+    const eSpec = document.querySelector('[data-eq-hero-spec]');
+    const eDesc = document.querySelector('[data-eq-hero-desc]');
+
+    if (eqHeroTabs.length) {
+      eqHeroTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const u = parseInt(btn.dataset.eqHeroTab, 10);
+          eqHeroTabs.forEach((t) => {
+            const active = t === btn;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          if (eqCtrl && !Number.isNaN(u) && typeof eqCtrl.setUnit === 'function') {
+            eqCtrl.setUnit(u);
+          }
+          if (eTitle) eTitle.textContent = btn.dataset.eTitle || '';
+          if (eCode) eCode.textContent = btn.dataset.eCode || '';
+          if (eSpec) eSpec.textContent = btn.dataset.eSpec || '';
+          if (eDesc) eDesc.textContent = btn.dataset.eDesc || '';
+          if (eqReadout) triggerSwitch(eqReadout);
+        });
+      });
+    }
+
+    // Sec 2: Fleet Category Filtering & Live Unit Counter
+    const eqBtns = Array.from(document.querySelectorAll('[data-eq-filter]'));
+    const eqCards = Array.from(document.querySelectorAll('[data-eq-cat]'));
+    const eqCountEl = document.querySelector('[data-eq-fleet-count]');
     eqBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        eqBtns.forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
+        eqBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
         const cat = btn.dataset.eqFilter;
+        let visibleCount = 0;
         eqCards.forEach((c) => {
           const match = cat === 'all' || c.dataset.eqCat === cat;
           c.style.display = match ? '' : 'none';
-          if (match) triggerSwitch(c);
+          if (match) {
+            visibleCount += 1;
+            triggerSwitch(c);
+          }
         });
+        if (eqCountEl) {
+          const padded = String(visibleCount).padStart(2, '0');
+          eqCountEl.textContent = `${padded} ACTIVE ${visibleCount === 1 ? 'UNIT' : 'UNITS'}`;
+        }
       });
     });
 
-    // Tele-Remote Console simulation
-    const feedBtns = document.querySelectorAll('[data-feed-unit]');
+    // Sec 3: Interactive Comminution Circuit Switcher
+    const crushTabs = Array.from(document.querySelectorAll('[data-crush-stage]'));
+    const crushReadout = document.querySelector('[data-crush-readout]');
+    const millRotor = document.querySelector('[data-mill-rotor]');
+    const cCode = document.querySelector('[data-crush-code]');
+    const cTitle = document.querySelector('[data-crush-title]');
+    const cDesc = document.querySelector('[data-crush-desc]');
+    const cS1 = document.querySelector('[data-crush-spec-1]');
+    const cS2 = document.querySelector('[data-crush-spec-2]');
+    const cS3 = document.querySelector('[data-crush-spec-3]');
+    const cS4 = document.querySelector('[data-crush-spec-4]');
+    const cRpm = document.querySelector('[data-crush-rpm]');
+    const cSave = document.querySelector('[data-crush-save-val]');
+    const cBar = document.querySelector('[data-crush-bar]');
+    const stageSpeeds = { jaw: '6s', sag: '14s', hpgr: '9s' };
+
+    crushTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        crushTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        if (cCode) cCode.textContent = tab.dataset.cCode || '';
+        if (cTitle) cTitle.textContent = tab.dataset.cTitle || '';
+        if (cDesc) cDesc.textContent = tab.dataset.cDesc || '';
+        if (cS1) cS1.textContent = tab.dataset.cS1 || '';
+        if (cS2) cS2.textContent = tab.dataset.cS2 || '';
+        if (cS3) cS3.textContent = tab.dataset.cS3 || '';
+        if (cS4) cS4.textContent = tab.dataset.cS4 || '';
+        if (cRpm) cRpm.textContent = tab.dataset.cRpm || '';
+        if (cSave) cSave.textContent = tab.dataset.cSave || '';
+        if (cBar && tab.dataset.cPct) {
+          cBar.style.setProperty('--fill-w', `${tab.dataset.cPct}%`);
+          cBar.style.animation = 'none';
+          void cBar.offsetWidth;
+          cBar.style.animation = '';
+        }
+        if (millRotor) {
+          millRotor.style.animationDuration = stageSpeeds[tab.dataset.crushStage] || '14s';
+        }
+        if (crushReadout) triggerSwitch(crushReadout);
+      });
+    });
+
+    // Sec 4: Synchronous High-Tonnage Transfer Rail Switcher
+    const transferNodes = Array.from(document.querySelectorAll('[data-transfer-node]'));
+    const tStage = document.querySelector('[data-transfer-stage]');
+    const tImg = document.querySelector('[data-transfer-img]');
+    const tZoom = document.querySelector('[data-transfer-zoom]');
+    const tBadge = document.querySelector('[data-transfer-badge]');
+    const tTitle = document.querySelector('[data-transfer-title]');
+    const tS1 = document.querySelector('[data-transfer-spec-1]');
+    const tS2 = document.querySelector('[data-transfer-spec-2]');
+    const tS3 = document.querySelector('[data-transfer-spec-3]');
+
+    transferNodes.forEach((node) => {
+      node.addEventListener('click', () => {
+        transferNodes.forEach((n) => {
+          const active = n === node;
+          n.classList.toggle('is-active', active);
+          n.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        if (tImg && node.dataset.tImg) {
+          tImg.src = node.dataset.tImg;
+          tImg.alt = node.dataset.tCap || node.dataset.tTitle || 'Mining transfer equipment';
+          triggerSwitch(tImg);
+        }
+        if (tZoom && node.dataset.tImg) {
+          tZoom.setAttribute('data-zoom-src', node.dataset.tImg);
+          tZoom.setAttribute('data-zoom-caption', node.dataset.tTitle || '');
+        }
+        if (tBadge) tBadge.textContent = node.dataset.tBadge || '';
+        if (tTitle) tTitle.textContent = node.dataset.tTitle || '';
+        if (tS1) tS1.textContent = node.dataset.tS1 || '';
+        if (tS2) tS2.textContent = node.dataset.tS2 || '';
+        if (tS3) tS3.textContent = node.dataset.tS3 || '';
+        if (tStage) triggerSwitch(tStage);
+      });
+    });
+
+    // Sec 5: Tele-Remote Console simulation
+    const feedBtns = Array.from(document.querySelectorAll('[data-feed-unit]'));
     const feedImg = document.querySelector('[data-console-img]');
+    const feedZoom = document.querySelector('[data-console-zoom]');
+    const feedDepth = document.querySelector('[data-console-depth]');
     const feedUnit = document.querySelector('[data-console-unit]');
     const feedMode = document.querySelector('[data-console-mode]');
     const feedLoad = document.querySelector('[data-console-load]');
     const feedTemp = document.querySelector('[data-console-temp]');
-    const consoleHud = document.querySelector('.tm-console-hud');
+    const feedPrec = document.querySelector('[data-console-prec]');
+    const consoleHud = document.querySelector('.tm-tele-hud');
 
     feedBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        feedBtns.forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
+        feedBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
         if (feedImg && btn.dataset.img) {
           feedImg.src = btn.dataset.img;
           triggerSwitch(feedImg);
         }
+        if (feedZoom && btn.dataset.img) {
+          feedZoom.setAttribute('data-zoom-src', btn.dataset.img);
+          feedZoom.setAttribute('data-zoom-caption', btn.dataset.unitName || 'Tele-Remote Telemetry Feed');
+        }
+        if (feedDepth) feedDepth.textContent = btn.dataset.depthTag || 'LIVE TELEMETRY STREAM';
         if (feedUnit) feedUnit.textContent = btn.dataset.unitName || 'TM-JUMBO-X9';
         if (feedMode) feedMode.textContent = btn.dataset.mode || 'AUTONOMOUS LASER LOCK';
         if (feedLoad) feedLoad.textContent = btn.dataset.load || '94.2 kW Draw';
         if (feedTemp) feedTemp.textContent = btn.dataset.temp || '38.4 °C Core';
+        if (feedPrec) feedPrec.textContent = btn.dataset.prec || '±8 mm SLAM Lock';
         if (consoleHud) triggerSwitch(consoleHud);
       });
     });
 
-    // Technical Specifications Table
+    // Sec 6: Technical Specifications Matrix Table (Category Chips + Live Search)
     const specs = Data.EQUIPMENT_SPECS || [];
     const tbody = document.querySelector('[data-spec-tbody]');
     const searchEl = document.getElementById('spec-search');
+    const specCatBtns = Array.from(document.querySelectorAll('[data-spec-cat]'));
+    const specCountEl = document.querySelector('[data-spec-count]');
+    let activeSpecCat = 'all';
+
     if (tbody && specs.length) {
-      const renderSpecs = (q = '') => {
-        const norm = q.trim().toLowerCase();
-        const rows = specs.filter((s) =>
-          !norm ||
-          s.name.toLowerCase().includes(norm) ||
-          s.code.toLowerCase().includes(norm) ||
-          s.category.toLowerCase().includes(norm)
-        );
+      const renderSpecs = () => {
+        const norm = (searchEl ? searchEl.value : '').trim().toLowerCase();
+        const rows = specs.filter((s) => {
+          const catMatch = activeSpecCat === 'all' || s.category === activeSpecCat;
+          const queryMatch = !norm ||
+            s.name.toLowerCase().includes(norm) ||
+            s.code.toLowerCase().includes(norm) ||
+            s.category.toLowerCase().includes(norm) ||
+            s.power.toLowerCase().includes(norm) ||
+            s.capacity.toLowerCase().includes(norm) ||
+            (s.depth && s.depth.toLowerCase().includes(norm));
+          return catMatch && queryMatch;
+        });
+
+        if (specCountEl) {
+          const matchedPad = String(rows.length).padStart(2, '0');
+          const totalPad = String(specs.length).padStart(2, '0');
+          specCountEl.textContent = `${matchedPad} / ${totalPad} SYSTEMS`;
+        }
+
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="7" class="tm-eq-spec-empty">No matching heavy machinery units found — clear filters to view full ledger.</td></tr>';
+          return;
+        }
+
         tbody.innerHTML = rows.map((r) => `
           <tr>
-            <td class="tm-mono" style="color:var(--accent-gold); font-weight:600;">${r.code}</td>
+            <td class="tm-mono" style="color:var(--accent-gold); font-weight:600; white-space:nowrap;">${r.code}</td>
             <td><strong>${r.name}</strong></td>
             <td><span class="tm-tag">${r.category}</span></td>
             <td>${r.power}</td>
             <td>${r.capacity}</td>
-            <td class="tm-mono" style="font-size:0.84rem;">${r.autonomy}</td>
+            <td class="tm-mono" style="font-size:0.82rem; white-space:nowrap;">${r.depth || 'Site Wide'}</td>
+            <td class="tm-mono" style="font-size:0.82rem; color:var(--accent-quartz);">${r.autonomy}</td>
           </tr>
         `).join('');
       };
+
       renderSpecs();
+      specCatBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeSpecCat = btn.dataset.specCat || 'all';
+          specCatBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          renderSpecs();
+        });
+      });
       if (searchEl) {
-        searchEl.addEventListener('input', (e) => renderSpecs(e.target.value));
+        searchEl.addEventListener('input', renderSpecs);
       }
     }
   }

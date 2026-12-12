@@ -2873,12 +2873,308 @@
     };
   }
 
+  /* ------------------------------------------------------------------------
+     10. EQUIPMENT 3D AUTONOMOUS MACHINE & GEARLESS RING MILL KINEMATICS
+     ------------------------------------------------------------------------ */
+  function initEquipmentFleet3D(canvas) {
+    if (!canvas) return null;
+
+    const state = {
+      yaw: 0.56,
+      pitch: 0.36,
+      targetYaw: 0.56,
+      targetPitch: 0.36,
+      unit: 3, // 0: Jumbo Drill, 1: Battery LHD, 2: Haul 350, 3: 24-MW Ring Mill
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      manualUntil: 0
+    };
+
+    const unitCfg = [
+      { accent: '#9AD7EA', tag: 'TM-JUMBO-X9 // TWIN BOOM' },
+      { accent: '#E8AC3F', tag: 'TM-LHD-E18 // BATTERY SLAM' },
+      { accent: '#E38457', tag: 'TM-HAUL-350 // TROLLEY' },
+      { accent: '#FFD470', tag: 'VULCAN-12 // 24-MW MILL' }
+    ];
+
+    function project3D(x, y, z, yaw, pitch, scale, cx, cy) {
+      const cosY = Math.cos(yaw);
+      const sinY = Math.sin(yaw);
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+
+      const cosP = Math.cos(pitch);
+      const sinP = Math.sin(pitch);
+      const y2 = y * cosP - z1 * sinP;
+      const z2 = y * sinP + z1 * cosP;
+
+      const camDist = 4.35;
+      const p = camDist / (camDist + z2);
+      return { x: cx + x1 * scale * p, y: cy + y2 * scale * p, z: z2, p };
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      state.dragging = true;
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+      state.manualUntil = performance.now() + 4500;
+      if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!state.dragging) return;
+      const dx = e.clientX - state.lastX;
+      const dy = e.clientY - state.lastY;
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+      state.targetYaw += dx * 0.011;
+      state.targetPitch = Math.max(-0.18, Math.min(0.75, state.targetPitch + dy * 0.009));
+      state.manualUntil = performance.now() + 4500;
+    });
+
+    const endDrag = () => { state.dragging = false; };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+
+    const drawBox = (ctx, proj, cx3, cy3, cz3, hw, hh, hd, stroke, fill, lw) => {
+      const v = [
+        [cx3 - hw, cy3 - hh, cz3 - hd], [cx3 + hw, cy3 - hh, cz3 - hd],
+        [cx3 + hw, cy3 + hh, cz3 - hd], [cx3 - hw, cy3 + hh, cz3 - hd],
+        [cx3 - hw, cy3 - hh, cz3 + hd], [cx3 + hw, cy3 - hh, cz3 + hd],
+        [cx3 + hw, cy3 + hh, cz3 + hd], [cx3 - hw, cy3 + hh, cz3 + hd]
+      ].map((p) => proj(p[0], p[1], p[2]));
+      if (fill) {
+        ctx.fillStyle = fill;
+        [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4]].forEach((face) => {
+          ctx.beginPath();
+          face.forEach((idx, k) => (k === 0 ? ctx.moveTo(v[idx].x, v[idx].y) : ctx.lineTo(v[idx].x, v[idx].y)));
+          ctx.closePath();
+          ctx.fill();
+        });
+      }
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = lw;
+      [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([a, b]) => {
+        ctx.beginPath();
+        ctx.moveTo(v[a].x, v[a].y);
+        ctx.lineTo(v[b].x, v[b].y);
+        ctx.stroke();
+      });
+    };
+
+    const drawWheelRing = (ctx, proj, wx, wy, wz, rad, segments, spin, color, lw) => {
+      ctx.beginPath();
+      for (let i = 0; i <= segments; i++) {
+        const a = (i / segments) * Math.PI * 2 + spin;
+        const pt = proj(wx + Math.cos(a) * rad, wy + Math.sin(a) * rad, wz);
+        if (i === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lw;
+      ctx.stroke();
+    };
+
+    const controller = attachVisibleLoop(canvas, (ctx, w, h, ts) => {
+      ctx.clearRect(0, 0, w, h);
+      const t = prefersReducedMotion() ? 0.5 : ts * 0.001;
+      if (!state.dragging && ts > state.manualUntil) {
+        state.targetYaw = 0.52 + Math.sin(t * 0.42) * 0.28;
+      }
+      state.yaw += (state.targetYaw - state.yaw) * 0.08;
+      state.pitch += (state.targetPitch - state.pitch) * 0.08;
+
+      const cx = w * 0.5;
+      const cy = h * 0.53;
+      const scale = Math.min(w * 0.25, h * 0.36);
+      const proj = (x, y, z) => project3D(x, y, z, state.yaw, state.pitch, scale, cx, cy);
+      const cfg = unitCfg[state.unit] || unitCfg[3];
+
+      // Focal aura glow
+      const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, scale * 1.65);
+      glow.addColorStop(0, hexToRgba(cfg.accent, 0.22));
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, w, h);
+
+      // Basalt Drift Ground Grid Plane (y = 0.62)
+      for (let g = -4; g <= 4; g++) {
+        const gx = g * 0.34;
+        const p1 = proj(gx, 0.62, -1.2);
+        const p2 = proj(gx, 0.62, 1.2);
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.strokeStyle = 'rgba(154, 215, 234, 0.14)';
+        ctx.lineWidth = 0.85;
+        ctx.stroke();
+
+        const pz1 = proj(-1.36, 0.62, g * 0.3);
+        const pz2 = proj(1.36, 0.62, g * 0.3);
+        ctx.beginPath();
+        ctx.moveTo(pz1.x, pz1.y);
+        ctx.lineTo(pz2.x, pz2.y);
+        ctx.stroke();
+      }
+
+      // Active LiDAR Sweep Cone on floor
+      const sweepAng = Math.sin(t * 1.55) * 0.55;
+      const lidarOrg = proj(0, 0.12, 0.25);
+      const lidarL = proj(Math.sin(sweepAng - 0.38) * 1.35, 0.6, 1.25);
+      const lidarR = proj(Math.sin(sweepAng + 0.38) * 1.35, 0.6, 1.25);
+      ctx.beginPath();
+      ctx.moveTo(lidarOrg.x, lidarOrg.y);
+      ctx.lineTo(lidarL.x, lidarL.y);
+      ctx.lineTo(lidarR.x, lidarR.y);
+      ctx.closePath();
+      ctx.fillStyle = hexToRgba(cfg.accent, 0.09);
+      ctx.fill();
+      ctx.strokeStyle = hexToRgba(cfg.accent, 0.32);
+      ctx.lineWidth = 0.9;
+      ctx.stroke();
+
+      if (state.unit === 0) {
+        // 0: Twin-Boom Autonomous Jumbo Drill Rig
+        drawBox(ctx, proj, 0, 0.28, -0.2, 0.44, 0.2, 0.52, '#9AD7EA', 'rgba(154, 215, 234, 0.14)', 1.4);
+        drawBox(ctx, proj, 0, 0.50, -0.2, 0.48, 0.08, 0.56, '#E8AC3F', 'rgba(232, 172, 63, 0.12)', 1.2);
+        [-0.24, 0.24].forEach((bx, idx) => {
+          const osc = Math.sin(t * 2.4 + idx * 1.2) * 0.06;
+          const base = proj(bx, 0.2, 0.22);
+          const tip = proj(bx * 1.15, 0.04 + osc, 1.18);
+          ctx.beginPath();
+          ctx.moveTo(base.x, base.y);
+          ctx.lineTo(tip.x, tip.y);
+          ctx.strokeStyle = '#FFD470';
+          ctx.lineWidth = 2.6;
+          ctx.stroke();
+
+          // Spinning tungsten drill bit rings
+          drawWheelRing(ctx, proj, bx * 1.15, 0.04 + osc, 1.18, 0.11, 6, t * 5.2, '#9AD7EA', 1.4);
+        });
+      } else if (state.unit === 1) {
+        // 1: Articulated Zero-Entry Battery LHD Loader
+        drawBox(ctx, proj, 0, 0.28, -0.42, 0.42, 0.22, 0.34, '#E8AC3F', 'rgba(232, 172, 63, 0.18)', 1.4);
+        drawBox(ctx, proj, 0, 0.32, 0.18, 0.40, 0.18, 0.32, '#9AD7EA', 'rgba(154, 215, 234, 0.14)', 1.3);
+        const lift = Math.sin(t * 1.4) * 0.12;
+        drawBox(ctx, proj, 0, 0.30 + lift, 0.78, 0.46, 0.14, 0.22, '#FFD470', 'rgba(255, 212, 112, 0.24)', 1.5);
+        [[-0.44, -0.42], [0.44, -0.42], [-0.42, 0.22], [0.42, 0.22]].forEach(([wx, wz]) => {
+          const pt = proj(wx, 0.46, wz);
+          ctx.beginPath();
+          ctx.ellipse(pt.x, pt.y, 10 * pt.p, 14 * pt.p, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = '#E8AC3F';
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+        });
+      } else if (state.unit === 2) {
+        // 2: Titan-E 350 Hydrogen & Overhead Trolley Haul Truck
+        drawBox(ctx, proj, 0, 0.22, 0, 0.56, 0.24, 0.68, '#E38457', 'rgba(227, 132, 87, 0.20)', 1.45);
+        drawBox(ctx, proj, 0, 0.04, 0.44, 0.36, 0.14, 0.20, '#9AD7EA', 'rgba(154, 215, 234, 0.16)', 1.2);
+        // Overhead pantograph arm & glowing 1.5kV DC rail
+        const pArm0 = proj(0, -0.08, 0.44);
+        const pArm1 = proj(0, -0.56, 0.28);
+        const railL = proj(-1.25, -0.56, 0.28);
+        const railR = proj(1.25, -0.56, 0.28);
+        ctx.beginPath();
+        ctx.moveTo(railL.x, railL.y);
+        ctx.lineTo(railR.x, railR.y);
+        ctx.strokeStyle = 'rgba(255, 212, 112, 0.65)';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(pArm0.x, pArm0.y);
+        ctx.lineTo(pArm1.x, pArm1.y);
+        ctx.strokeStyle = '#FFD470';
+        ctx.lineWidth = 2.0;
+        ctx.stroke();
+        [[-0.58, -0.46], [0.58, -0.46], [-0.58, 0.46], [0.58, 0.46]].forEach(([wx, wz]) => {
+          const pt = proj(wx, 0.46, wz);
+          ctx.beginPath();
+          ctx.ellipse(pt.x, pt.y, 12 * pt.p, 16 * pt.p, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = '#FFD470';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        });
+      } else {
+        // 3: Vulcan-12 24-MW Gearless Synchronous Ring Mill (Default)
+        const millSlices = [-0.46, -0.23, 0, 0.23, 0.46];
+        millSlices.forEach((mz, idx) => {
+          const isMid = idx === 2;
+          drawWheelRing(
+            ctx,
+            proj,
+            0,
+            -0.02,
+            mz,
+            isMid ? 0.78 : 0.62,
+            isMid ? 16 : 12,
+            t * (isMid ? -0.9 : 1.35),
+            isMid ? '#FFD470' : '#9AD7EA',
+            isMid ? 2.1 : 1.35
+          );
+        });
+        // Connecting drum ribs
+        for (let r = 0; r < 8; r++) {
+          const ang = (r / 8) * Math.PI * 2 + t * 1.35;
+          const x = Math.cos(ang) * 0.62;
+          const y = -0.02 + Math.sin(ang) * 0.62;
+          const a = proj(x, y, -0.46);
+          const b = proj(x, y, 0.46);
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = 'rgba(232, 172, 63, 0.55)';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        }
+        // Tumbling ore luminous balls inside mill core
+        for (let o = 0; o < 10; o++) {
+          const oa = o * 0.65 + t * 2.4;
+          const orad = 0.22 + (o % 3) * 0.1;
+          const oz = ((o % 5) - 2) * 0.16;
+          const opt = proj(Math.cos(oa) * orad, -0.02 + Math.sin(oa) * orad, oz);
+          ctx.fillStyle = o % 2 === 0 ? '#FFD470' : '#E38457';
+          ctx.beginPath();
+          ctx.arc(opt.x, opt.y, 2.6 * opt.p, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // HUD telemetry tag inside viewport
+      const badgePt = proj(0.92, -0.58, 0);
+      ctx.font = '700 9.5px "IBM Plex Mono", monospace';
+      const labelTxt = cfg.tag;
+      const tw = ctx.measureText(labelTxt).width;
+      const bx = Math.min(w - tw - 16, Math.max(10, badgePt.x - tw * 0.45));
+      const by = Math.max(30, Math.min(h - 14, badgePt.y));
+      ctx.fillStyle = 'rgba(5, 8, 15, 0.86)';
+      ctx.fillRect(bx - 5, by - 10, tw + 10, 15);
+      ctx.strokeStyle = hexToRgba(cfg.accent, 0.78);
+      ctx.lineWidth = 1;
+      ctx.strokeRect(bx - 5, by - 10, tw + 10, 15);
+      ctx.fillStyle = cfg.accent;
+      ctx.fillText(labelTxt, bx, by + 1);
+    });
+
+    return {
+      setUnit: (nextUnit) => {
+        const u = Math.max(0, Math.min(unitCfg.length - 1, nextUnit | 0));
+        state.unit = u;
+        state.targetYaw = 0.44 + (u - 1.5) * 0.26;
+        state.targetPitch = 0.26 + u * 0.06;
+        state.manualUntil = performance.now() + 2600;
+        if (controller) controller.redraw();
+      }
+    };
+  }
+
   global.TerraMine3D = {
     initSubterraneanHero3D,
     initCrystalPolyhedron3D,
     initSubsurfaceVoxel3D,
     initExplorationAtlasGlobe3D,
     initOpsHoistCircuit3D,
+    initEquipmentFleet3D,
     initTopoLidarCanvas,
     initVoidChasmCanvas,
     initBoreholeLaserCanvas,

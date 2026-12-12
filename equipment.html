@@ -172,31 +172,125 @@
   <main id="main-content">
 
     <!-- SECTION 1: ADVANCED MINING MACHINERY SHOWCASE HERO -->
-    <section class="tm-section tm-section--hero" id="equip-hero">
+    <section class="tm-section tm-section--hero tm-eq-hero" id="equip-hero">
       <div class="tm-hero-backdrop" aria-hidden="true">
-        <img src="https://images.pexels.com/photos/5125104/pexels-photo-5125104.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="" />
-        <div class="tm-hero-scrim"></div>
+        <img src="https://images.pexels.com/photos/5125104/pexels-photo-5125104.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Heavy autonomous surface haulage truck and mining machinery operating on terraced basalt benches" />
+        <div class="tm-eq-scrim"></div>
       </div>
+      <div class="tm-lidar-sweep" aria-hidden="true"></div>
       <canvas class="tm-hero-canvas tm-ambient-canvas" aria-hidden="true"></canvas>
 
       <div class="tm-container">
-        <div style="max-width:860px;">
-          <div class="tm-eyebrow tm-hero-animate">01 // HEAVY AUTONOMOUS ENGINEERING</div>
-          <h1 class="tm-h1 tm-hero-animate tm-hero-animate-1">
-            Electric Titans Built for <span class="tm-text-molten">Extreme Basalt</span>
-          </h1>
-          <p class="tm-lead tm-hero-animate tm-hero-animate-2" style="margin-top:20px;">
-            TerraMine operates an electrified fleet of autonomous jumbo drill rigs, 340-ton hydrogen-hybrid haul trucks, and 24-MW gearless crushing mills engineered for zero-emission reliability.
-          </p>
-          <div class="tm-btn-row tm-hero-animate tm-hero-animate-3" style="margin-top:28px;">
-            <a class="tm-btn tm-btn--primary" href="#heavy-fleet" data-magnetic>Explore Machinery Fleet &darr;</a>
-            <a class="tm-btn tm-btn--outline" href="#tele-console">Launch Tele-Remote Console</a>
+        <div class="tm-eq-hero-grid">
+          <div class="tm-eq-editorial">
+            <div>
+              <div class="tm-eyebrow tm-hero-animate">HEAVY AUTONOMOUS ENGINEERING</div>
+              <h1 class="tm-eq-h1 tm-hero-animate tm-hero-animate-1">
+                Electric Titans Built for <span class="tm-text-molten">Extreme Basalt</span>
+              </h1>
+              <p class="tm-eq-lead tm-hero-animate tm-hero-animate-2">
+                TerraMine operates an electrified fleet of autonomous jumbo drill rigs, 340-ton hydrogen-hybrid haul trucks, and 24-MW gearless crushing mills engineered for zero-emission reliability.
+              </p>
+              <div class="tm-btn-row tm-hero-animate tm-hero-animate-3" style="margin-top:20px;">
+                <a class="tm-btn tm-btn--primary tm-btn--octa" href="#heavy-fleet" data-magnetic>Explore Machinery Fleet &darr;</a>
+                <a class="tm-btn tm-btn--outline" href="#tele-console">Launch Tele-Remote Console</a>
+              </div>
+            </div>
+
+            <div class="tm-eq-stat-grid tm-hero-animate tm-hero-animate-4">
+              <div class="tm-eq-stat-card" style="--stat-accent:#E8AC3F; --bar-pct:100%;">
+                <div class="tm-eq-stat-head">
+                  <span class="tm-eq-stat-num">100<small>%</small></span>
+                  <div class="tm-eq-stat-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13,2 4,14 12,14 11,22 20,10 12,10"/></svg>
+                  </div>
+                </div>
+                <div class="tm-eq-stat-label">Battery-Electric Drift Fleet</div>
+                <div class="tm-eq-stat-bar"><div class="tm-eq-stat-fill"></div></div>
+              </div>
+
+              <div class="tm-eq-stat-card" style="--stat-accent:#9AD7EA; --bar-pct:96%;">
+                <div class="tm-eq-stat-head">
+                  <span class="tm-eq-stat-num">L4<small>SLAM</small></span>
+                  <div class="tm-eq-stat-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><line x1="12" y1="3" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  </div>
+                </div>
+                <div class="tm-eq-stat-label">Tele-Remote LiDAR Autonomy</div>
+                <div class="tm-eq-stat-bar"><div class="tm-eq-stat-fill"></div></div>
+              </div>
+
+              <div class="tm-eq-stat-card" style="--stat-accent:#E38457; --bar-pct:92%;">
+                <div class="tm-eq-stat-head">
+                  <span class="tm-eq-stat-num">24<small>MW</small></span>
+                  <div class="tm-eq-stat-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7"/><circle cx="12" cy="12" r="3.2"/></svg>
+                  </div>
+                </div>
+                <div class="tm-eq-stat-label">Gearless Ring Mill Drive</div>
+                <div class="tm-eq-stat-bar"><div class="tm-eq-stat-fill"></div></div>
+              </div>
+            </div>
           </div>
-          <div class="tm-hero-hud-strip tm-hero-animate tm-hero-animate-4">
-            <span>DRIFT FLEET: <strong>100% BATTERY-ELECTRIC</strong></span>
-            <span>AUTONOMY LEVEL: <strong>L4 TELE-REMOTE LIDAR</strong></span>
-            <span>RING MILL DRIVE: <strong>24 MW GEARLESS</strong></span>
-          </div>
+
+          <aside class="tm-eq-rig-deck tm-strata-plate tm-hero-animate tm-hero-animate-2" aria-label="Interactive 3D Autonomous Mining Fleet &amp; Drive Kinematics Console">
+            <span class="tm-strata-seam" aria-hidden="true"></span>
+            <div class="tm-eq-deck-header">
+              <div>
+                <div class="tm-eq-deck-title">AUTONOMOUS MACHINE KINEMATICS</div>
+                <div class="tm-eq-deck-sub">Interactive 3D Powertrain &amp; LiDAR Rig</div>
+              </div>
+              <span class="tm-voxel-live">
+                <span class="tm-diamond-dot" aria-hidden="true"></span>
+                <span>L4 TELE-REMOTE LIVE</span>
+              </span>
+            </div>
+
+            <div class="tm-eq-viewport">
+              <div class="tm-eq-scan-bar" aria-hidden="true"></div>
+              <canvas id="eq-fleet-canvas" class="tm-eq-canvas" aria-label="Interactive 3D autonomous drill rig, electric loader, haul truck, and ring mill model"></canvas>
+              <span class="tm-mono tm-voxel-hud-tl">DRAG TO ORBIT MACHINE</span>
+              <span class="tm-mono tm-voxel-hud-tr" data-eq-hero-code>24 MW SYNCHRONOUS</span>
+            </div>
+
+            <div class="tm-eq-readout" data-eq-hero-readout>
+              <div class="tm-eq-readout-top">
+                <strong data-eq-hero-title>Vulcan-12 Gearless SAG Ring Mill</strong>
+                <span class="tm-mono tm-eq-spec-pill" data-eq-hero-spec>4,200 T/HR TORQUE</span>
+              </div>
+              <p class="tm-eq-desc" data-eq-hero-desc>Direct synchronous stator ring drives crush hard basalt continuously with dynamic torque inversion and zero mechanical gearbox wear.</p>
+              <div class="tm-eq-torque-strip">
+                <div class="tm-eq-torque-bars" aria-hidden="true">
+                  <span class="tm-torque-bar"></span><span class="tm-torque-bar"></span><span class="tm-torque-bar"></span><span class="tm-torque-bar"></span><span class="tm-torque-bar"></span>
+                  <span class="tm-torque-bar"></span><span class="tm-torque-bar"></span><span class="tm-torque-bar"></span><span class="tm-torque-bar"></span><span class="tm-torque-bar"></span>
+                </div>
+                <span class="tm-mono tm-eq-torque-note">0.0 G/KM EMISSIONS // 98.2% DRIVE UP</span>
+              </div>
+            </div>
+
+            <div class="tm-eq-tabs" role="tablist" aria-label="Inspect Autonomous Fleet Units">
+              <button type="button" role="tab" aria-selected="false" class="tm-eq-tab" data-eq-hero-tab="0"
+                data-e-title="TM-Jumbo-X9 Autonomous Drift Drill"
+                data-e-code="TWIN ELECTRIC BOOM"
+                data-e-spec="±8MM LASER LOCK"
+                data-e-desc="Dual-boom electro-hydraulic rock drill plotting autonomous pattern rounds directly from 3D muon fracture models.">01 JUMBO X9</button>
+              <button type="button" role="tab" aria-selected="false" class="tm-eq-tab" data-eq-hero-tab="1"
+                data-e-title="TM-LHD-E18 Articulated Battery Loader"
+                data-e-code="450 KWH SWAPPABLE"
+                data-e-spec="18.5 TON PAYLOAD"
+                data-e-desc="Zero-entry underground scooptram executing LiDAR SLAM stope mucking with rapid cartridge battery swaps and zero heat exhaust.">02 LHD E18</button>
+              <button type="button" role="tab" aria-selected="false" class="tm-eq-tab" data-eq-hero-tab="2"
+                data-e-title="Titan-E 350 Overhead Trolley Haul Truck"
+                data-e-code="1.5KV OVERHEAD RAIL"
+                data-e-spec="340 TON BODY"
+                data-e-desc="Hydrogen-electric ramp hauler clipping smoothly onto overhead copper pantograph lines with downhill regenerative power feed.">03 HAUL 350</button>
+              <button type="button" role="tab" aria-selected="true" class="tm-eq-tab is-active" data-eq-hero-tab="3"
+                data-e-title="Vulcan-12 Gearless SAG Ring Mill"
+                data-e-code="24 MW SYNCHRONOUS"
+                data-e-spec="4,200 T/HR TORQUE"
+                data-e-desc="Direct synchronous stator ring drives crush hard basalt continuously with dynamic torque inversion and zero mechanical gearbox wear.">04 MILL 24MW</button>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -204,62 +298,179 @@
     <!-- SECTION 2: EXCAVATORS, DRILLING RIGS & LOADERS -->
     <section class="tm-section tm-section--alt" id="heavy-fleet">
       <div class="tm-container">
-        <div class="tm-section-head">
+        <div class="tm-eq-head tm-reveal">
           <div>
-            <div class="tm-eyebrow">02 // EXTRACTION &amp; EXCAVATION FLEET</div>
-            <h2 class="tm-h2">Excavators, Drilling Rigs &amp; Underground Loaders</h2>
+            <div class="tm-eyebrow">EXTRACTION &amp; EXCAVATION FLEET</div>
+            <h2 class="tm-h2">Autonomous Drills, Electric Shovels &amp; Underground Loaders</h2>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button type="button" class="tm-btn tm-btn--ghost is-active" data-eq-filter="all">All Fleet</button>
-            <button type="button" class="tm-btn tm-btn--ghost" data-eq-filter="excavator">Excavators</button>
-            <button type="button" class="tm-btn tm-btn--ghost" data-eq-filter="loader">Loaders</button>
-            <button type="button" class="tm-btn tm-btn--ghost" data-eq-filter="haul">Haulage</button>
+          <div class="tm-eq-head-aside">
+            <div class="tm-head-index">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M3 17h11l4-7 3 2" />
+                <circle cx="6.5" cy="18.5" r="2.5" />
+                <circle cx="15.5" cy="18.5" r="2.5" />
+                <line x1="12" y1="7" x2="17" y2="3" />
+              </svg>
+              <span>ZERO-DIESEL ELECTRIC EXTRACTION UNITS</span>
+            </div>
+            <p class="tm-head-sub">
+              Every machine across our deep drifts and terraced basalt benches runs on high-voltage battery exchange cassettes, trailing grid feeds, or overhead trolley regeneration.
+            </p>
           </div>
         </div>
 
-        <div class="tm-grid-3">
-          <article class="tm-card tm-reveal" data-eq-cat="excavator" data-tilt-card>
-            <div class="tm-mineral-thumb">
-              <img src="https://images.pexels.com/photos/15071423/pexels-photo-15071423/free-photo-of-excavator-in-mine.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Heavy hydraulic excavator benching fractured basalt ore" loading="lazy" />
+        <div class="tm-eq-toolbar tm-reveal" role="region" aria-label="Filter mining fleet units">
+          <div class="tm-eq-filter-pills" role="tablist" aria-label="Fleet Category Filters">
+            <button type="button" class="tm-btn tm-btn--ghost is-active" data-eq-filter="all" role="tab" aria-selected="true">All Fleet</button>
+            <button type="button" class="tm-btn tm-btn--ghost" data-eq-filter="drill" role="tab" aria-selected="false">Drilling Rigs</button>
+            <button type="button" class="tm-btn tm-btn--ghost" data-eq-filter="excavator" role="tab" aria-selected="false">Excavators</button>
+            <button type="button" class="tm-btn tm-btn--ghost" data-eq-filter="loader" role="tab" aria-selected="false">Loaders</button>
+            <button type="button" class="tm-btn tm-btn--ghost" data-eq-filter="haul" role="tab" aria-selected="false">Haulage</button>
+          </div>
+          <div class="tm-eq-count-badge tm-mono">
+            <span class="tm-signal-dot" aria-hidden="true"></span>
+            <span data-eq-fleet-count>04 ACTIVE UNITS</span>
+          </div>
+        </div>
+
+        <div class="tm-fleet-grid">
+          <article class="tm-fleet-card tm-strata-plate tm-reveal" style="--fleet-accent:#E8AC3F;" data-eq-cat="drill">
+            <span class="tm-strata-seam" aria-hidden="true"></span>
+            <div class="tm-fleet-topbar">
+              <span class="tm-tag tm-tag--gold">TM-JUMBO-X9 · DRILL RIG</span>
+              <span class="tm-fleet-status tm-mono"><i class="tm-dot" aria-hidden="true"></i>L4 LASER AUTONOMY</span>
+            </div>
+            <div class="tm-fleet-media">
+              <img src="https://images.unsplash.com/photo-1736664031618-26133b0f8eaf?auto=format&fit=crop&w=1200&q=85" alt="Subterranean gallery tunnel drift prepared for autonomous jumbo blast hole drilling" loading="lazy" />
               <div class="tm-media-overlay"></div>
-              <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.pexels.com/photos/15071423/pexels-photo-15071423/free-photo-of-excavator-in-mine.jpeg?auto=compress&cs=tinysrgb&w=1000" data-zoom-caption="Obsidian-800 High-Reach Hydraulic Excavator" aria-label="Zoom excavator photo">
+              <div class="tm-fleet-scan" aria-hidden="true"></div>
+              <span class="tm-recon-badge tm-mono">DRIFT DEPTH // -2,450M</span>
+              <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.unsplash.com/photo-1736664031618-26133b0f8eaf?auto=format&fit=crop&w=1200&q=85" data-zoom-caption="TM-JUMBO-X9 Twin-Boom Autonomous Drift Drill (-2,450m)" aria-label="Zoom Aurelia X9 drill photo">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
               </button>
             </div>
-            <div class="tm-mineral-body">
-              <span class="tm-tag tm-tag--gold">TM-EX-800 // EXCAVATOR</span>
-              <h3 class="tm-h3">Electric Bench Excavator</h3>
-              <p class="tm-body">46 m³ abrasion-resistant dipper bucket equipped with real-time XRF ore grade bucket sensors.</p>
+            <div class="tm-fleet-body">
+              <div>
+                <h3 class="tm-fleet-title">Aurelia X9 Twin-Boom Drift Jumbo</h3>
+                <p class="tm-fleet-desc">Dual-boom electro-hydraulic rock drill plotting autonomous face rounds directly from 3D muon fracture models at ±8mm collar accuracy.</p>
+              </div>
+              <div class="tm-fleet-kpis">
+                <div class="tm-fleet-kpi"><span class="tm-mono">POWERTRAIN</span><strong>420 kWh Solid LFP</strong></div>
+                <div class="tm-fleet-kpi"><span class="tm-mono">DRIFT FACE</span><strong>4.8 × 4.8 Meters</strong></div>
+                <div class="tm-fleet-kpi"><span class="tm-mono">PRECISION</span><strong>0.02° Laser Lock</strong></div>
+              </div>
+              <div class="tm-fleet-meter">
+                <div class="tm-fleet-meter-head tm-mono">
+                  <span>ACTIVE AVAILABILITY INDEX</span>
+                  <strong>98.6% DUTY</strong>
+                </div>
+                <div class="tm-eq-bar-track"><span class="tm-eq-bar-fill" style="--fill-w:98.6%;"></span></div>
+              </div>
             </div>
           </article>
 
-          <article class="tm-card tm-reveal tm-reveal-delay-1" data-eq-cat="loader" data-tilt-card>
-            <div class="tm-mineral-thumb">
-              <img src="https://images.unsplash.com/photo-1523848309072-c199db53f137?auto=format&fit=crop&w=1000&q=80" alt="Heavy earthmoving loader equipment operating across quarry terrace" loading="lazy" />
+          <article class="tm-fleet-card tm-strata-plate tm-reveal tm-reveal-delay-1" style="--fleet-accent:#9AD7EA;" data-eq-cat="excavator">
+            <span class="tm-strata-seam" aria-hidden="true"></span>
+            <div class="tm-fleet-topbar">
+              <span class="tm-tag tm-tag--quartz">TM-EX-800 · EXCAVATOR</span>
+              <span class="tm-fleet-status tm-mono"><i class="tm-dot" aria-hidden="true"></i>XRF DIPPER SENSOR</span>
+            </div>
+            <div class="tm-fleet-media">
+              <img src="https://images.unsplash.com/photo-1629132497808-1c55ac45c4da?auto=format&fit=crop&w=1200&q=85" alt="Heavy hydraulic excavator benching fractured rock slopes cleanly" loading="lazy" />
               <div class="tm-media-overlay"></div>
-              <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.unsplash.com/photo-1523848309072-c199db53f137?auto=format&fit=crop&w=1000&q=80" data-zoom-caption="BasaltRunner E18 Electric Loader Unit" aria-label="Zoom loader photo">
+              <div class="tm-fleet-scan" aria-hidden="true"></div>
+              <span class="tm-recon-badge tm-mono">BENCH GRADE // +180M TERRACE</span>
+              <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.unsplash.com/photo-1629132497808-1c55ac45c4da?auto=format&fit=crop&w=1200&q=85" data-zoom-caption="TM-EX-800 Obsidian-800 Electric Bench Excavator" aria-label="Zoom Obsidian-800 excavator photo">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
               </button>
             </div>
-            <div class="tm-mineral-body">
-              <span class="tm-tag tm-tag--quartz">TM-LHD-E18 // LOADER</span>
-              <h3 class="tm-h3">Battery LHD Underground Loader</h3>
-              <p class="tm-body">Low-profile articulated underground scooptram with swappable 450 kWh battery cassette and zero exhaust.</p>
+            <div class="tm-fleet-body">
+              <div>
+                <h3 class="tm-fleet-title">Obsidian-800 Electric Bench Shovel</h3>
+                <p class="tm-fleet-desc">46 m³ abrasion-resistant dipper shovel wired with real-time dipper-tooth XRF assay sensors to divert waste basalt before truck loading.</p>
+              </div>
+              <div class="tm-fleet-kpis">
+                <div class="tm-fleet-kpi"><span class="tm-mono">POWERTRAIN</span><strong>11 kV Trailing Grid</strong></div>
+                <div class="tm-fleet-kpi"><span class="tm-mono">DIPPER VOLUME</span><strong>46 m³ Cast Alloy</strong></div>
+                <div class="tm-fleet-kpi"><span class="tm-mono">CYCLE SPEED</span><strong>28 Sec Dig Pass</strong></div>
+              </div>
+              <div class="tm-fleet-meter">
+                <div class="tm-fleet-meter-head tm-mono">
+                  <span>ACTIVE AVAILABILITY INDEX</span>
+                  <strong>97.4% DUTY</strong>
+                </div>
+                <div class="tm-eq-bar-track"><span class="tm-eq-bar-fill" style="--fill-w:97.4%;"></span></div>
+              </div>
             </div>
           </article>
 
-          <article class="tm-card tm-reveal tm-reveal-delay-2" data-eq-cat="haul" data-tilt-card>
-            <div class="tm-mineral-thumb">
-              <img src="https://images.unsplash.com/photo-1786209273552-3b57dec47c94?auto=format&fit=crop&w=1000&q=80" alt="Massive rigid frame mining haul truck climbing haul ramp" loading="lazy" />
+          <article class="tm-fleet-card tm-strata-plate tm-reveal" style="--fleet-accent:#67E29B;" data-eq-cat="loader">
+            <span class="tm-strata-seam" aria-hidden="true"></span>
+            <div class="tm-fleet-topbar">
+              <span class="tm-tag tm-tag--quartz">TM-LHD-E18 · LOADER</span>
+              <span class="tm-fleet-status tm-mono"><i class="tm-dot" aria-hidden="true"></i>ZERO-ENTRY SLAM</span>
+            </div>
+            <div class="tm-fleet-media">
+              <img src="https://images.unsplash.com/photo-1711618732595-0c517e08d40c?auto=format&fit=crop&w=1200&q=85" alt="Heavy rock loader clearing fractured stone rubble on site" loading="lazy" />
               <div class="tm-media-overlay"></div>
-              <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.unsplash.com/photo-1786209273552-3b57dec47c94?auto=format&fit=crop&w=1000&q=80" data-zoom-caption="Titan-E 350 Autonomous Haulage Unit" aria-label="Zoom haul truck photo">
+              <div class="tm-fleet-scan" aria-hidden="true"></div>
+              <span class="tm-recon-badge tm-mono">SUBSURFACE // -2,180M LEVEL</span>
+              <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.unsplash.com/photo-1711618732595-0c517e08d40c?auto=format&fit=crop&w=1200&q=85" data-zoom-caption="TM-LHD-E18 BasaltRunner Electric Underground Loader" aria-label="Zoom BasaltRunner loader photo">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
               </button>
             </div>
-            <div class="tm-mineral-body">
-              <span class="tm-tag tm-tag--copper">TM-HAUL-350 // HAULAGE</span>
-              <h3 class="tm-h3">Titan-E Hydrogen Haul Truck</h3>
-              <p class="tm-body">340-ton electric drive dump body powered by overhead pantograph trolley lines on steep ramp climbs.</p>
+            <div class="tm-fleet-body">
+              <div>
+                <h3 class="tm-fleet-title">BasaltRunner E18 Underground LHD</h3>
+                <p class="tm-fleet-desc">Low-profile articulated underground scooptram powered by 6-minute hot-swappable battery cassettes and dual-LiDAR wall collision lock.</p>
+              </div>
+              <div class="tm-fleet-kpis">
+                <div class="tm-fleet-kpi"><span class="tm-mono">POWERTRAIN</span><strong>450 kWh Swap Pack</strong></div>
+                <div class="tm-fleet-kpi"><span class="tm-mono">BUCKET PAYLOAD</span><strong>18.5 Metric Tons</strong></div>
+                <div class="tm-fleet-kpi"><span class="tm-mono">VENT SAVING</span><strong>-44% Airflow</strong></div>
+              </div>
+              <div class="tm-fleet-meter">
+                <div class="tm-fleet-meter-head tm-mono">
+                  <span>ACTIVE AVAILABILITY INDEX</span>
+                  <strong>99.1% DUTY</strong>
+                </div>
+                <div class="tm-eq-bar-track"><span class="tm-eq-bar-fill" style="--fill-w:99.1%;"></span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="tm-fleet-card tm-strata-plate tm-reveal tm-reveal-delay-1" style="--fleet-accent:#E38457;" data-eq-cat="haul">
+            <span class="tm-strata-seam" aria-hidden="true"></span>
+            <div class="tm-fleet-topbar">
+              <span class="tm-tag tm-tag--copper">TM-HAUL-350 · HAULAGE</span>
+              <span class="tm-fleet-status tm-mono"><i class="tm-dot" aria-hidden="true"></i>V2X PLATOON</span>
+            </div>
+            <div class="tm-fleet-media">
+              <img src="https://images.unsplash.com/photo-1709735133497-bbead76953a9?auto=format&fit=crop&w=1200&q=85" alt="Heavy mining dump truck hauling mineral payload along rock ramp" loading="lazy" />
+              <div class="tm-media-overlay"></div>
+              <div class="tm-fleet-scan" aria-hidden="true"></div>
+              <span class="tm-recon-badge tm-mono">TROLLEY RAMP // +12% GRADE</span>
+              <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.unsplash.com/photo-1709735133497-bbead76953a9?auto=format&fit=crop&w=1200&q=85" data-zoom-caption="TM-HAUL-350 Titan-E Autonomous Haulage Unit" aria-label="Zoom Titan-E haul truck photo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              </button>
+            </div>
+            <div class="tm-fleet-body">
+              <div>
+                <h3 class="tm-fleet-title">Titan-E 350 Autonomous Haul Truck</h3>
+                <p class="tm-fleet-desc">340-ton rigid electric dump truck tapping overhead pantograph catenary lines on steep haul inclines while regenerating energy downhill.</p>
+              </div>
+              <div class="tm-fleet-kpis">
+                <div class="tm-fleet-kpi"><span class="tm-mono">POWERTRAIN</span><strong>3.2 MW H₂ + Trolley</strong></div>
+                <div class="tm-fleet-kpi"><span class="tm-mono">DUMP PAYLOAD</span><strong>340 Metric Tons</strong></div>
+                <div class="tm-fleet-kpi"><span class="tm-mono">CLIMB SPEED</span><strong>28 km/h Full Load</strong></div>
+              </div>
+              <div class="tm-fleet-meter">
+                <div class="tm-fleet-meter-head tm-mono">
+                  <span>ACTIVE AVAILABILITY INDEX</span>
+                  <strong>96.8% DUTY</strong>
+                </div>
+                <div class="tm-eq-bar-track"><span class="tm-eq-bar-fill" style="--fill-w:96.8%;"></span></div>
+              </div>
             </div>
           </article>
         </div>
@@ -269,37 +480,141 @@
     <!-- SECTION 3: CRUSHING AND PROCESSING MACHINERY -->
     <section class="tm-section" id="crushing">
       <div class="tm-container">
-        <div class="tm-home-hero-grid">
-          <div class="tm-media-frame tm-reveal" style="aspect-ratio:16 / 10;">
-            <img src="https://images.pexels.com/photos/6726394/pexels-photo-6726394.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Heavy structural steel crushing and ore processing framework" loading="lazy" />
-            <div class="tm-media-overlay"></div>
-            <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.pexels.com/photos/6726394/pexels-photo-6726394.jpeg?auto=compress&cs=tinysrgb&w=1200" data-zoom-caption="Vulcan-12 Gearless SAG &amp; HPGR Comminution Circuit" aria-label="Zoom crushing plant photo">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-            </button>
-          </div>
-
-          <div class="tm-reveal tm-reveal-delay-1">
-            <div class="tm-eyebrow">03 // COMMINUTION SYSTEMS</div>
+        <div class="tm-eq-head tm-reveal">
+          <div>
+            <div class="tm-eyebrow">COMMINUTION SYSTEMS</div>
             <h2 class="tm-h2">Gearless SAG Mills &amp; Primary Gyratory Crushers</h2>
-            <p class="tm-body" style="margin-top:14px;">
-              Built with forged manganese wear liners and variable-frequency synchronous ring motors, our crushing stations adapt torque dynamically to basalt hardness.
+          </div>
+          <div class="tm-eq-head-aside">
+            <div class="tm-head-index">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" />
+                <circle cx="12" cy="12" r="3" />
+                <line x1="12" y1="1" x2="12" y2="4" />
+                <line x1="12" y1="20" x2="12" y2="23" />
+                <line x1="1" y1="12" x2="4" y2="12" />
+                <line x1="20" y1="12" x2="23" y2="12" />
+              </svg>
+              <span>ACOUSTIC VARIABLE-TORQUE LIBERATION</span>
+            </div>
+            <p class="tm-head-sub">
+              Forged manganese liners and gearless synchronous wrap-around ring motors dynamically match rotational torque to host basalt hardness.
             </p>
-            <div class="tm-inspector-specs">
-              <div class="tm-spec-cell">
-                <div class="tm-mono" style="font-size:0.76rem; color:var(--text-muted);">FEED OPENING</div>
-                <strong style="display:block; margin-top:4px;">1,520 mm × 2,260 mm</strong>
+          </div>
+        </div>
+
+        <div class="tm-crush-shell tm-strata-plate tm-reveal">
+          <span class="tm-strata-seam" aria-hidden="true"></span>
+          <div class="tm-crush-grid">
+            <div class="tm-crush-visual">
+              <div class="tm-crush-media">
+                <img src="https://images.unsplash.com/photo-1651673206446-4fe392ac52b7?auto=format&fit=crop&w=1200&q=85" alt="Heavy mineral processing crusher towers and enclosed conveyor feed housing" loading="lazy" />
+                <div class="tm-media-overlay"></div>
+                <div class="tm-ops-stage-scan" aria-hidden="true"></div>
+                <span class="tm-recon-badge tm-mono">CIRCUIT // VULCAN-12 MILLING</span>
+                <button type="button" class="tm-zoom-trigger" data-zoom-src="https://images.unsplash.com/photo-1651673206446-4fe392ac52b7?auto=format&fit=crop&w=1200&q=85" data-zoom-caption="Vulcan-12 Gearless SAG &amp; HPGR Comminution Complex" aria-label="Zoom comminution plant photo">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                </button>
               </div>
-              <div class="tm-spec-cell">
-                <div class="tm-mono" style="font-size:0.76rem; color:var(--text-muted);">DRIVE MOTOR</div>
-                <strong style="display:block; margin-top:4px;">24 MW Gearless Ring</strong>
+
+              <div class="tm-mill-diagram">
+                <div class="tm-mill-svg-wrap" aria-hidden="true">
+                  <svg class="tm-mill-rotor" data-mill-rotor viewBox="0 0 110 110" fill="none">
+                    <circle cx="55" cy="55" r="46" stroke="rgba(232, 172, 63, 0.34)" stroke-width="2" stroke-dasharray="10 6" />
+                    <circle cx="55" cy="55" r="34" stroke="#E8AC3F" stroke-width="2.5" />
+                    <circle cx="55" cy="55" r="14" stroke="#9AD7EA" stroke-width="1.8" />
+                    <line x1="55" y1="15" x2="55" y2="95" stroke="rgba(154, 215, 234, 0.45)" stroke-width="1.2" />
+                    <line x1="15" y1="55" x2="95" y2="55" stroke="rgba(154, 215, 234, 0.45)" stroke-width="1.2" />
+                    <circle cx="55" cy="55" r="4.5" fill="#FFD470" />
+                  </svg>
+                </div>
+                <div class="tm-mill-acoustic">
+                  <div class="tm-mill-acoustic-head tm-mono">
+                    <span>RING STATOR HARMONICS</span>
+                    <strong data-crush-rpm>9.8 RPM SYNC</strong>
+                  </div>
+                  <canvas class="tm-seismic-canvas" aria-label="Real-time SAG mill acoustic shell signature"></canvas>
+                </div>
               </div>
-              <div class="tm-spec-cell">
-                <div class="tm-mono" style="font-size:0.76rem; color:var(--text-muted);">OUTPUT P80</div>
-                <strong style="display:block; margin-top:4px;">75 Microns Controlled</strong>
+            </div>
+
+            <div class="tm-crush-deck">
+              <div class="tm-crush-tabs" role="tablist" aria-label="Comminution Circuit Stages">
+                <button type="button" class="tm-crush-tab" data-crush-stage="jaw" role="tab" aria-selected="false"
+                  data-c-code="STAGE 01 · PRIMARY JAW"
+                  data-c-title="Subterranean Gyratory Reduction"
+                  data-c-desc="Heavy-duty underground gyratory jaw station fracturing blasted boulders below 120mm prior to 24-MW vertical skip hoisting."
+                  data-c-s1="1,520 × 2,260 mm"
+                  data-c-s2="4.2 MW Hydraulic Drive"
+                  data-c-s3="&lt; 120 mm Hoist Feed"
+                  data-c-s4="Ultrasonic Liner Map"
+                  data-c-rpm="ECCENTRIC 160 RPM"
+                  data-c-save="REDUCES SKIP SURGE DELAY BY 34%"
+                  data-c-pct="84">
+                  <span>01 · Gyratory</span>
+                </button>
+                <button type="button" class="tm-crush-tab is-active" data-crush-stage="sag" role="tab" aria-selected="true"
+                  data-c-code="STAGE 02 · VULCAN-12 RING MILL"
+                  data-c-title="24-MW Gearless Synchronous SAG Mill"
+                  data-c-desc="Gearless synchronous wrap-around motor eliminates mechanical pinions, automatically tuning mill torque to real-time ore acoustic density."
+                  data-c-s1="1,520 mm × 2,260 mm"
+                  data-c-s2="24 MW Gearless Ring"
+                  data-c-s3="75 Microns P80 Target"
+                  data-c-s4="3D Laser Scan Daily"
+                  data-c-rpm="9.8 RPM SYNC"
+                  data-c-save="19% SPECIFIC POWER GAIN"
+                  data-c-pct="94">
+                  <span>02 · SAG Mill</span>
+                </button>
+                <button type="button" class="tm-crush-tab" data-crush-stage="hpgr" role="tab" aria-selected="false"
+                  data-c-code="STAGE 03 · INTERPARTICLE HPGR"
+                  data-c-title="High-Pressure Twin Roll Liberation"
+                  data-c-desc="Dual forged-carbide rolls apply 180 MPa interparticle bed stress, micro-cracking grain boundaries cleanly while avoiding sliming."
+                  data-c-s1="Dry &lt; 18 mm Pebble Feed"
+                  data-c-s2="8.6 MW Twin Carbide"
+                  data-c-s3="55 Microns Clean Flakes"
+                  data-c-s4="Infrared Roll Telemetry"
+                  data-c-rpm="18.4 RPM COUNTER"
+                  data-c-save="28% KWH SAVED VS BALL MILL"
+                  data-c-pct="98">
+                  <span>03 · HPGR Rolls</span>
+                </button>
               </div>
-              <div class="tm-spec-cell">
-                <div class="tm-mono" style="font-size:0.76rem; color:var(--text-muted);">LINER MONITORING</div>
-                <strong style="display:block; margin-top:4px;">3D Laser Scan Daily</strong>
+
+              <div class="tm-crush-readout" data-crush-readout>
+                <div class="tm-crush-code-row">
+                  <span class="tm-tag tm-tag--gold" data-crush-code>STAGE 02 · VULCAN-12 RING MILL</span>
+                  <span class="tm-mono tm-extract-live">TORQUE ADAPTIVE</span>
+                </div>
+                <h3 class="tm-crush-title" data-crush-title>24-MW Gearless Synchronous SAG Mill</h3>
+                <p class="tm-crush-desc" data-crush-desc>Gearless synchronous wrap-around motor eliminates mechanical pinions, automatically tuning mill torque to real-time ore acoustic density.</p>
+
+                <div class="tm-crush-metrics">
+                  <div class="tm-spec-cell">
+                    <div class="tm-mono tm-spec-k">FEED OPENING</div>
+                    <strong class="tm-spec-v" data-crush-spec-1>1,520 mm × 2,260 mm</strong>
+                  </div>
+                  <div class="tm-spec-cell">
+                    <div class="tm-mono tm-spec-k">DRIVE MOTOR</div>
+                    <strong class="tm-spec-v" data-crush-spec-2>24 MW Gearless Ring</strong>
+                  </div>
+                  <div class="tm-spec-cell">
+                    <div class="tm-mono tm-spec-k">OUTPUT P80</div>
+                    <strong class="tm-spec-v" data-crush-spec-3>75 Microns P80 Target</strong>
+                  </div>
+                  <div class="tm-spec-cell">
+                    <div class="tm-mono tm-spec-k">LINER MONITORING</div>
+                    <strong class="tm-spec-v" data-crush-spec-4>3D Laser Scan Daily</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tm-crush-foot">
+                <div class="tm-fleet-meter-head tm-mono">
+                  <span>ENERGY RECOVERY &amp; LINER WEAR OPTIMIZATION</span>
+                  <strong data-crush-save-val>19% SPECIFIC POWER GAIN</strong>
+                </div>
+                <div class="tm-eq-bar-track"><span class="tm-eq-bar-fill" data-crush-bar style="--fill-w:94%;"></span></div>
               </div>
             </div>
           </div>
@@ -310,28 +625,123 @@
     <!-- SECTION 4: MATERIAL HANDLING EQUIPMENT -->
     <section class="tm-section tm-section--strata" id="material-equipment">
       <div class="tm-container">
-        <div class="tm-home-hero-grid">
-          <div class="tm-reveal">
-            <div class="tm-eyebrow">04 // HIGH-TONNAGE TRANSFER</div>
-            <h2 class="tm-h2">Articulated Haulers, Apron Feeders &amp; Hoist Skips</h2>
-            <p class="tm-body" style="margin-top:14px;">
-              Heavy-duty hydraulic dumpers, armored chain apron feeders, and dual-skip Koepe friction hoists synchronize material flow seamlessly from deep working headings to surface railcars.
+        <div class="tm-eq-head tm-reveal">
+          <div>
+            <div class="tm-eyebrow">HIGH-TONNAGE TRANSFER</div>
+            <h2 class="tm-h2">Koepe Friction Hoists, Apron Feeders &amp; Overland Belts</h2>
+          </div>
+          <div class="tm-eq-head-aside">
+            <div class="tm-head-index">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <line x1="12" y1="2" x2="12" y2="20" />
+                <polygon points="8,14 16,14 14,22 10,22" />
+                <circle cx="12" cy="5" r="3" />
+              </svg>
+              <span>CONTINUOUS SHAFT-TO-RAIL SYNCHRONIZATION</span>
+            </div>
+            <p class="tm-head-sub">
+              Armored manganese feeders, dual 36-ton shaft hoists, and regenerative downhill belts eliminate surge bottlenecks between deep stopes and milling plants.
             </p>
-            <ul style="display:grid; gap:12px; margin-top:20px;">
-              <li class="tm-pillar-card" style="padding:16px 20px; grid-template-columns:36px 1fr;">
+          </div>
+        </div>
+
+        <div class="tm-transfer-layout tm-reveal">
+          <div class="tm-transfer-rail" role="tablist" aria-label="Material Transfer Subsystems">
+            <button type="button" class="tm-transfer-node tm-strata-plate is-active" data-transfer-node role="tab" aria-selected="true"
+              data-t-badge="SUBSYSTEM 01 · SHAFT HOISTING"
+              data-t-title="Dual Friction Koepe Hoists (-2,450m)"
+              data-t-s1="36T Twin Skips"
+              data-t-s2="18.0 m/s Hoist"
+              data-t-s3="2.8 MW Regen"
+              data-t-cap="Twin 36-ton Koepe friction hoist cages ascending 2,450m vertical basalt shafts"
+              data-t-img="https://images.unsplash.com/photo-1474674556023-efef886fa147?auto=format&fit=crop&w=1200&q=85">
+              <span class="tm-strata-seam" aria-hidden="true"></span>
+              <div class="tm-transfer-node-head">
                 <span class="tm-pillar-num">01</span>
-                <span><strong>Dual Friction Koepe Hoists:</strong> Twin 36-ton skips ascending 2,450m shafts at 18 m/s with regenerative power braking.</span>
-              </li>
-              <li class="tm-pillar-card" style="padding:16px 20px; grid-template-columns:36px 1fr;">
+                <span class="tm-mono tm-transfer-tag">SHAFT HOISTING · 18 M/S</span>
+              </div>
+              <h3>Dual Friction Koepe Hoists</h3>
+              <p>Twin 36-ton balanced skips ascend 2,450m shafts on eight locked-coil cables while descending counterweights feed net power back to site microgrids.</p>
+              <div class="tm-eq-bar-track"><span class="tm-eq-bar-fill" style="--fill-w:96%;"></span></div>
+            </button>
+
+            <button type="button" class="tm-transfer-node tm-strata-plate" data-transfer-node role="tab" aria-selected="false"
+              data-t-badge="SUBSYSTEM 02 · PRIMARY POCKET"
+              data-t-title="Armored Manganese Apron Feeders"
+              data-t-s1="4,200 T/Hr Surge"
+              data-t-s2="1,200mm Max Ore"
+              data-t-s3="Zero Belt Tear"
+              data-t-cap="Heavy armored earthmoving rock feed loading primary crusher pocket"
+              data-t-img="https://images.unsplash.com/photo-1675600360075-5564fe1a7e5a?auto=format&fit=crop&w=1200&q=85">
+              <span class="tm-strata-seam" aria-hidden="true"></span>
+              <div class="tm-transfer-node-head">
                 <span class="tm-pillar-num">02</span>
-                <span><strong>Armored Manganese Apron Feeders:</strong> Absorbing 1,200mm primary rock impact loads without belt tearing.</span>
-              </li>
-            </ul>
+                <span class="tm-mono tm-transfer-tag">IMPACT POCKET · 1,200MM ROCK</span>
+              </div>
+              <h3>Armored Manganese Apron Feeders</h3>
+              <p>Cast austenitic-manganese flight pans mounted over bulldozer chain rollers absorb direct 340-ton haul truck rock dumps without elastomeric belt tearing.</p>
+              <div class="tm-eq-bar-track"><span class="tm-eq-bar-fill" style="--fill-w:92%;"></span></div>
+            </button>
+
+            <button type="button" class="tm-transfer-node tm-strata-plate" data-transfer-node role="tab" aria-selected="false"
+              data-t-badge="SUBSYSTEM 03 · OVERLAND FLIGHT"
+              data-t-title="Regenerative Enclosed Tube Conveyors"
+              data-t-s1="6.4 km Closed Span"
+              data-t-s2="Dustless Tube Seal"
+              data-t-s3="+4.6 MW Net Power"
+              data-t-cap="Enclosed high-speed industrial mineral transfer conveyor roller line"
+              data-t-img="https://images.unsplash.com/photo-1693031630157-7ecc8d06de63?auto=format&fit=crop&w=1200&q=85">
+              <span class="tm-strata-seam" aria-hidden="true"></span>
+              <div class="tm-transfer-node-head">
+                <span class="tm-pillar-num">03</span>
+                <span class="tm-mono tm-transfer-tag">OVERLAND TUBE · 6.4 KM REGEN</span>
+              </div>
+              <h3>Regenerative Pipe &amp; Belt Conveyors</h3>
+              <p>Hermetically folded pipe conveyors transport crushed ore across 6.4 km alpine terrain while downhill gravity braking generates 4.6 MW continuous clean electricity.</p>
+              <div class="tm-eq-bar-track"><span class="tm-eq-bar-fill" style="--fill-w:98%;"></span></div>
+            </button>
           </div>
 
-          <div class="tm-media-frame tm-reveal tm-reveal-delay-1" style="aspect-ratio:16 / 10;">
-            <img src="https://images.pexels.com/photos/35177799/pexels-photo-35177799/free-photo-of-construction-site-with-dump-truck-tipping-stones.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Heavy dump truck tipping crushed basalt ore into primary feeder" loading="lazy" />
-            <div class="tm-media-overlay"></div>
+          <div class="tm-transfer-stage tm-strata-plate" data-transfer-stage>
+            <span class="tm-strata-seam" aria-hidden="true"></span>
+            <div class="tm-transfer-media">
+              <img src="https://images.unsplash.com/photo-1474674556023-efef886fa147?auto=format&fit=crop&w=1200&q=85" alt="Twin 36-ton Koepe friction hoist cages ascending 2,450m vertical basalt shafts" data-transfer-img loading="lazy" />
+              <div class="tm-media-overlay"></div>
+              <div class="tm-ops-stage-scan" aria-hidden="true"></div>
+              <span class="tm-recon-badge tm-mono" data-transfer-badge>SUBSYSTEM 01 · SHAFT HOISTING</span>
+              <button type="button" class="tm-zoom-trigger" data-transfer-zoom data-zoom-src="https://images.unsplash.com/photo-1474674556023-efef886fa147?auto=format&fit=crop&w=1200&q=85" data-zoom-caption="Dual Friction Koepe Hoists (-2,450m)" aria-label="Zoom transfer system photo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              </button>
+            </div>
+
+            <div class="tm-transfer-flow-foot">
+              <div class="tm-transfer-flow-head">
+                <div>
+                  <span class="tm-mono tm-transfer-sub">SYNCHRONOUS KINETIC PATH</span>
+                  <h4 data-transfer-title>Dual Friction Koepe Hoists (-2,450m)</h4>
+                </div>
+                <span class="tm-voxel-live"><span class="tm-diamond-dot" aria-hidden="true"></span>REGEN ACTIVE</span>
+              </div>
+
+              <svg class="tm-transfer-svg" viewBox="0 0 520 58" fill="none" aria-label="Material transfer kinetic schematic">
+                <rect x="6" y="18" width="46" height="24" rx="3" stroke="#E8AC3F" stroke-width="1.5" />
+                <text x="29" y="34" text-anchor="middle" fill="#E8AC3F" font-family="IBM Plex Mono, monospace" font-size="9">STOPE</text>
+                <line x1="56" y1="30" x2="210" y2="30" stroke="rgba(154, 215, 234, 0.25)" stroke-width="2" />
+                <line class="tm-flow-dash" x1="56" y1="30" x2="210" y2="30" stroke="#9AD7EA" stroke-width="2" />
+                <polygon points="214,16 250,16 258,44 206,44" stroke="#E38457" stroke-width="1.5" fill="rgba(227, 132, 87, 0.08)" />
+                <text x="232" y="33" text-anchor="middle" fill="#E38457" font-family="IBM Plex Mono, monospace" font-size="8.5">SKIP</text>
+                <line x1="262" y1="30" x2="454" y2="16" stroke="rgba(232, 172, 63, 0.25)" stroke-width="2" />
+                <line class="tm-flow-dash" x1="262" y1="30" x2="454" y2="16" stroke="#E8AC3F" stroke-width="2" />
+                <rect x="458" y="6" width="56" height="24" rx="3" stroke="#67E29B" stroke-width="1.5" />
+                <text x="486" y="21" text-anchor="middle" fill="#67E29B" font-family="IBM Plex Mono, monospace" font-size="9">PLANT</text>
+              </svg>
+
+              <div class="tm-transfer-kpis">
+                <div class="tm-fleet-kpi"><span class="tm-mono">UNIT PAYLOAD</span><strong data-transfer-spec-1>36T Twin Skips</strong></div>
+                <div class="tm-fleet-kpi"><span class="tm-mono">LINE VELOCITY</span><strong data-transfer-spec-2>18.0 m/s Hoist</strong></div>
+                <div class="tm-fleet-kpi"><span class="tm-mono">GRID RETURN</span><strong data-transfer-spec-3>2.8 MW Regen</strong></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -340,60 +750,117 @@
     <!-- SECTION 5: MINING TECHNOLOGY & AUTOMATION CONSOLE -->
     <section class="tm-section tm-section--alt" id="tele-console">
       <div class="tm-container">
-        <div class="tm-section-head">
+        <div class="tm-eq-head tm-reveal">
           <div>
-            <div class="tm-eyebrow">05 // TELE-REMOTE COMMAND SIMULATION</div>
+            <div class="tm-eyebrow">TELE-REMOTE COMMAND SIMULATION</div>
             <h2 class="tm-h2">Subterranean Autonomy &amp; LiDAR Fleet Console</h2>
           </div>
-          <p class="tm-body">Switch active machinery telemetry feeds below to inspect live operational modes, power draw, and rock-heading temperatures.</p>
+          <div class="tm-eq-head-aside">
+            <div class="tm-head-index">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="13" rx="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+                <path d="M7 10.5L10 9L13 12L17 8.5" />
+              </svg>
+              <span>ZURICH &amp; PERTH TELE-OPERATION MESH</span>
+            </div>
+            <p class="tm-head-sub">
+              Switch live optical feeds below to audit autonomous control modes, synchronous electrical power draw, rock face temperatures, and SLAM positional accuracy.
+            </p>
+          </div>
         </div>
 
-        <div class="tm-console-shell tm-reveal">
-          <div class="tm-console-bar">
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button type="button" class="tm-btn tm-btn--ghost is-active" data-feed-unit data-unit-name="TM-JUMBO-X9 (Drift -1,840m)" data-mode="AUTONOMOUS LASER COLLAR" data-load="148.5 kW Electric" data-temp="38.2 °C Face" data-img="https://images.pexels.com/photos/11951215/pexels-photo-11951215.jpeg?auto=compress&cs=tinysrgb&w=1200">
+        <div class="tm-tele-deck tm-strata-plate tm-reveal">
+          <span class="tm-strata-seam" aria-hidden="true"></span>
+          <div class="tm-tele-topbar">
+            <div class="tm-tele-tabs" role="tablist" aria-label="Active Tele-Remote Machinery Feeds">
+              <button type="button" class="tm-tele-tab is-active" data-feed-unit role="tab" aria-selected="true"
+                data-unit-name="TM-JUMBO-X9 · Aurelia Drift Drill"
+                data-depth-tag="LIVE FEED // -1,840M DRIFT"
+                data-mode="AUTONOMOUS LASER COLLAR"
+                data-load="148.5 kW Electric"
+                data-temp="38.2 °C Rock Face"
+                data-prec="±8 mm SLAM Lock"
+                data-img="https://images.unsplash.com/photo-1716191299980-a6e8827ba10b?auto=format&fit=crop&w=1200&q=85">
                 Unit 01 · Aurelia Jumbo
               </button>
-              <button type="button" class="tm-btn tm-btn--ghost" data-feed-unit data-unit-name="TM-LASER-XRT (Ore Sorter)" data-mode="SPECTRAL VEIN LOCK" data-load="64.0 kW Optical" data-temp="24.8 °C Clean Room" data-img="https://images.pexels.com/photos/7254410/pexels-photo-7254410.jpeg?auto=compress&cs=tinysrgb&w=1200">
+              <button type="button" class="tm-tele-tab" data-feed-unit role="tab" aria-selected="false"
+                data-unit-name="TM-LASER-XRT · Optical Ore Sorter"
+                data-depth-tag="LIVE FEED // SURFACE MILL DECK"
+                data-mode="SPECTRAL VEIN LOCK"
+                data-load="64.0 kW Optical Array"
+                data-temp="24.8 °C Clean Optics"
+                data-prec="0.4 ms Rejection Gate"
+                data-img="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=85">
                 Unit 02 · XRT Laser Sorter
               </button>
+              <button type="button" class="tm-tele-tab" data-feed-unit role="tab" aria-selected="false"
+                data-unit-name="TM-LHD-E18 · BasaltRunner Scoop"
+                data-depth-tag="LIVE FEED // -2,180M HAUL LOOP"
+                data-mode="LIDAR CORRIDOR MUCKING"
+                data-load="212.0 kW Regen Drive"
+                data-temp="34.1 °C Battery Bay"
+                data-prec="±2.0 cm Wall Clearance"
+                data-img="https://images.unsplash.com/photo-1639392656743-fe03f1d8bd89?auto=format&fit=crop&w=1200&q=85">
+                Unit 03 · BasaltRunner LHD
+              </button>
             </div>
-            <span class="tm-tag tm-tag--gold">MESH LATENCY: 4.2ms</span>
+            <span class="tm-tele-mesh-pill tm-mono"><i class="tm-signal-dot" aria-hidden="true"></i>MESH LATENCY // 4.2 MS</span>
           </div>
 
-          <div class="tm-console-grid">
-            <div class="tm-console-feed">
-              <img src="https://images.pexels.com/photos/11951215/pexels-photo-11951215.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Autonomous industrial robotic arm telemetry stream" data-console-img />
+          <div class="tm-tele-grid">
+            <div class="tm-tele-viewport">
+              <img src="https://images.unsplash.com/photo-1716191299980-a6e8827ba10b?auto=format&fit=crop&w=1200&q=85" alt="Autonomous industrial robotic manipulator live optical telemetry stream" data-console-img loading="lazy" />
               <div class="tm-media-overlay"></div>
+              <div class="tm-ops-stage-scan" aria-hidden="true"></div>
+              <svg class="tm-tele-reticle" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <polyline points="4,12 4,4 12,4" fill="none" stroke="#9AD7EA" stroke-width="0.9" vector-effect="non-scaling-stroke" />
+                <polyline points="88,4 96,4 96,12" fill="none" stroke="#9AD7EA" stroke-width="0.9" vector-effect="non-scaling-stroke" />
+                <polyline points="4,88 4,96 12,96" fill="none" stroke="#9AD7EA" stroke-width="0.9" vector-effect="non-scaling-stroke" />
+                <polyline points="88,96 96,96 96,88" fill="none" stroke="#9AD7EA" stroke-width="0.9" vector-effect="non-scaling-stroke" />
+              </svg>
               <div class="tm-console-depth-gauge" aria-hidden="true"></div>
-              <span class="tm-tag tm-tag--quartz" style="position:absolute; left:16px; top:16px; z-index:4;">LIVE TELEMETRY STREAM</span>
+              <span class="tm-recon-badge tm-mono" data-console-depth>LIVE FEED // -1,840M DRIFT</span>
+              <button type="button" class="tm-zoom-trigger" data-console-zoom data-zoom-src="https://images.unsplash.com/photo-1716191299980-a6e8827ba10b?auto=format&fit=crop&w=1200&q=85" data-zoom-caption="TM-JUMBO-X9 Optical Telemetry Stream" aria-label="Zoom active telemetry camera feed">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              </button>
             </div>
 
-            <div class="tm-console-hud">
-              <div>
-                <div class="tm-mono" style="font-size:0.76rem; color:var(--text-muted);">ACTIVE UNIT DESIGNATION</div>
-                <h3 class="tm-h3" style="margin-top:6px; color:var(--accent-gold);" data-console-unit>TM-JUMBO-X9 (Drift -1,840m)</h3>
+            <div class="tm-tele-hud">
+              <div class="tm-tele-hud-head">
+                <div class="tm-mono tm-spec-k">ACTIVE UNIT DESIGNATION</div>
+                <h3 class="tm-tele-unit-title" data-console-unit>TM-JUMBO-X9 · Aurelia Drift Drill</h3>
               </div>
-              <div class="tm-telemetry-row">
-                <span class="tm-telemetry-label">Control Mode</span>
-                <span class="tm-telemetry-val" data-console-mode>AUTONOMOUS LASER COLLAR</span>
-              </div>
-              <div class="tm-telemetry-row">
-                <span class="tm-telemetry-label">Active Power</span>
-                <span class="tm-telemetry-val tm-text-quartz" data-console-load>148.5 kW Electric</span>
-              </div>
-              <div class="tm-telemetry-row">
-                <span class="tm-telemetry-label">Thermal Sensor</span>
-                <span class="tm-telemetry-val" data-console-temp>38.2 °C Face</span>
-              </div>
-              <div class="tm-seismic-scope">
-                <div class="tm-seismic-head">
-                  <span>EDGE LIDAR SIGNAL LOCK</span>
-                  <span>LATENCY // 4.2MS</span>
+
+              <div class="tm-tele-stats">
+                <div class="tm-spec-cell">
+                  <div class="tm-mono tm-spec-k">CONTROL MODE</div>
+                  <strong class="tm-spec-v" data-console-mode>AUTONOMOUS LASER COLLAR</strong>
                 </div>
-                <canvas class="tm-seismic-canvas" aria-hidden="true"></canvas>
+                <div class="tm-spec-cell">
+                  <div class="tm-mono tm-spec-k">ACTIVE POWER</div>
+                  <strong class="tm-spec-v tm-text-quartz" data-console-load>148.5 kW Electric</strong>
+                </div>
+                <div class="tm-spec-cell">
+                  <div class="tm-mono tm-spec-k">THERMAL SENSOR</div>
+                  <strong class="tm-spec-v" data-console-temp>38.2 °C Rock Face</strong>
+                </div>
+                <div class="tm-spec-cell">
+                  <div class="tm-mono tm-spec-k">SLAM LOCK</div>
+                  <strong class="tm-spec-v" data-console-prec>±8 mm SLAM Lock</strong>
+                </div>
               </div>
-              <a class="tm-btn tm-btn--outline" href="safety.html">View Zero-Entry Safety Protocols &rarr;</a>
+
+              <div class="tm-tele-scope">
+                <div class="tm-tele-scope-head tm-mono">
+                  <span>EDGE LIDAR SIGNAL LOCK</span>
+                  <span>FIBER RING // ENCRYPTED</span>
+                </div>
+                <canvas class="tm-seismic-canvas" aria-label="Live tele-remote LiDAR signal telemetry waveform"></canvas>
+              </div>
+
+              <a class="tm-btn tm-btn--outline tm-tele-cta" href="safety.html">View Zero-Entry Safety Protocols &rarr;</a>
             </div>
           </div>
         </div>
@@ -403,42 +870,127 @@
     <!-- SECTION 6: EQUIPMENT CAPABILITIES & TECHNICAL SPECIFICATIONS -->
     <section class="tm-section" id="tech-specs">
       <div class="tm-container">
-        <div class="tm-section-head">
+        <div class="tm-eq-head tm-reveal">
           <div>
-            <div class="tm-eyebrow">06 // FLEET SPECIFICATION MATRIX</div>
+            <div class="tm-eyebrow">FLEET SPECIFICATION MATRIX</div>
             <h2 class="tm-h2">Technical Capabilities Reference</h2>
           </div>
-          <label class="tm-search-box" aria-label="Filter equipment specifications">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent-gold);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input id="spec-search" type="search" placeholder="Filter by unit code, loader, haul..." />
-          </label>
-        </div>
-
-        <div class="tm-table-wrap tm-reveal">
-          <table class="tm-spec-table">
-            <thead>
-              <tr>
-                <th>Unit Code</th>
-                <th>Machinery Designation</th>
-                <th>Category</th>
-                <th>Powertrain</th>
-                <th>Payload / Throughput</th>
-                <th>Autonomy Level</th>
-              </tr>
-            </thead>
-            <tbody data-spec-tbody></tbody>
-          </table>
-        </div>
-
-        <div class="tm-portal-cta tm-reveal" style="margin-top:36px;">
-          <div class="tm-portal-cta-bg">
-            <img src="https://images.pexels.com/photos/15866139/pexels-photo-15866139.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Heavy industrial fleet engineering plant structure" loading="lazy" />
+          <div class="tm-eq-head-aside">
+            <div class="tm-head-index">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+                <line x1="9" y1="4" x2="9" y2="20" />
+              </svg>
+              <span>ISO-17757 AUDITED ENGINEERING LEDGER</span>
+            </div>
+            <p class="tm-head-sub">
+              Search by unit identifier, machine class, powertrain architecture, or autonomous operating depth across TerraMine's heavy fleet portfolio.
+            </p>
           </div>
-          <div class="tm-portal-cta-inner">
-            <h3 class="tm-h2">Deploy Autonomous Fleet Engineering</h3>
-            <p class="tm-body" style="margin-top:10px;">Request engineering specifications or contract mining deployment schedules.</p>
-            <div class="tm-btn-row" style="margin-top:20px;">
-              <a class="tm-btn tm-btn--primary" href="contact.html" data-magnetic>Contact Engineering Desk &rarr;</a>
+        </div>
+
+        <div class="tm-spec-toolbar tm-strata-plate tm-reveal">
+          <span class="tm-strata-seam" aria-hidden="true"></span>
+          <div class="tm-spec-pills" role="tablist" aria-label="Filter specification matrix by equipment class">
+            <button type="button" class="tm-filter-chip is-active" data-spec-cat="all" role="tab" aria-selected="true">All Systems</button>
+            <button type="button" class="tm-filter-chip" data-spec-cat="Drilling Rig" role="tab" aria-selected="false">Drilling</button>
+            <button type="button" class="tm-filter-chip" data-spec-cat="Excavator" role="tab" aria-selected="false">Excavator</button>
+            <button type="button" class="tm-filter-chip" data-spec-cat="Underground LHD" role="tab" aria-selected="false">Loader</button>
+            <button type="button" class="tm-filter-chip" data-spec-cat="Material Haulage" role="tab" aria-selected="false">Haulage</button>
+            <button type="button" class="tm-filter-chip" data-spec-cat="Comminution Plant" role="tab" aria-selected="false">Comminution</button>
+          </div>
+          <div class="tm-spec-tools-right">
+            <label class="tm-search-box tm-spec-search" aria-label="Filter equipment specifications">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent-gold);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="spec-search" type="search" placeholder="Search unit, powertrain, payload..." />
+            </label>
+            <span class="tm-mono tm-spec-counter" data-spec-count>05 / 05 SYSTEMS</span>
+          </div>
+        </div>
+
+        <div class="tm-spec-shell tm-strata-plate tm-reveal">
+          <span class="tm-strata-seam" aria-hidden="true"></span>
+          <div class="tm-spec-scroll">
+            <table class="tm-eq-spec-table">
+              <thead>
+                <tr>
+                  <th>Unit Code</th>
+                  <th>Machinery Designation</th>
+                  <th>Category</th>
+                  <th>Powertrain</th>
+                  <th>Payload / Throughput</th>
+                  <th>Depth Zone</th>
+                  <th>Autonomy Level</th>
+                </tr>
+              </thead>
+              <tbody data-spec-tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tm-portal-cta tm-eq-deploy-cta tm-reveal">
+          <div class="tm-portal-cta-bg">
+            <img src="https://images.unsplash.com/photo-1699384515102-098e4940e898?auto=format&fit=crop&w=1400&q=85" alt="Industrial mineral extraction and autonomous fleet engineering facility at dusk" loading="lazy" />
+          </div>
+
+          <div class="tm-portal-grid">
+            <div>
+              <div class="tm-eyebrow">FLEET COMMISSIONING</div>
+              <h2 class="tm-h2">Deploy Autonomous Fleet Engineering</h2>
+              <p class="tm-eq-cta-lead">
+                Request site-specific fleet simulation studies, high-voltage trolley infrastructure engineering, or turnkey zero-emission extraction deployment schedules.
+              </p>
+              <div class="tm-btn-row tm-eq-cta-actions">
+                <a class="tm-btn tm-btn--primary tm-btn--octa" href="contact.html" data-magnetic>Contact Engineering Desk &rarr;</a>
+                <a class="tm-btn tm-btn--outline" href="#equip-hero">Return to 3D Fleet Stage &uarr;</a>
+              </div>
+            </div>
+
+            <div class="tm-portal-schematic">
+              <div class="tm-portal-svg-frame">
+                <svg viewBox="0 0 380 84" width="100%" height="84" fill="none" aria-label="Autonomous electric trolley haulage and fleet dispatch diagram">
+                  <line x1="20" y1="20" x2="360" y2="20" stroke="#9AD7EA" stroke-width="1.5" stroke-dasharray="6 4" />
+                  <line x1="20" y1="70" x2="360" y2="70" stroke="rgba(255, 255, 255, 0.28)" stroke-width="1.4" />
+                  <polygon points="48,66 56,42 126,42 138,52 138,66" stroke="#FFD470" stroke-width="1.8" fill="rgba(232, 172, 63, 0.14)" />
+                  <line x1="92" y1="42" x2="102" y2="20" stroke="#FFD470" stroke-width="1.8" />
+                  <circle cx="68" cy="68" r="5" fill="#0B0E14" stroke="#FFD470" stroke-width="1.6" />
+                  <circle cx="118" cy="68" r="5" fill="#0B0E14" stroke="#FFD470" stroke-width="1.6" />
+                  <line class="tm-flow-dash" x1="148" y1="48" x2="348" y2="48" stroke="#9AD7EA" stroke-width="1.6" />
+                  <text x="164" y="38" fill="#F3F6FA" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600">TROLLEY PANTOGRAPH // 3.2 MW SYNC</text>
+                  <text x="164" y="61" fill="#FFD470" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600">ZURICH &amp; PERTH TELE-DISPATCH READY</text>
+                </svg>
+              </div>
+
+              <div class="tm-alliance-list">
+                <div class="tm-alliance-row">
+                  <div class="tm-tool-badge" style="width:36px; height:36px;" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13,2 4,14 12,14 11,22 20,10 12,10"/></svg>
+                  </div>
+                  <div>
+                    <strong>100% Zero-Diesel Drift Fleet</strong>
+                    <span>Zero underground exhaust across -2,450m shafts</span>
+                  </div>
+                </div>
+                <div class="tm-alliance-row">
+                  <div class="tm-tool-badge tm-tool-badge--quartz" style="width:36px; height:36px;" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+                  </div>
+                  <div>
+                    <strong>24-MW Gearless Ring Integration</strong>
+                    <span>4,200 T/Hr variable acoustic crushing plants</span>
+                  </div>
+                </div>
+                <div class="tm-alliance-row">
+                  <div class="tm-tool-badge tm-tool-badge--copper" style="width:36px; height:36px;" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="7,12 10,9 13,14 17,10"/></svg>
+                  </div>
+                  <div>
+                    <strong>ISO-17757 Fleet Autonomy</strong>
+                    <span>4.2 ms latency redundant multi-site dispatch</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
