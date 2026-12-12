@@ -3278,9 +3278,9 @@
       state.yaw += (state.targetYaw - state.yaw) * 0.08;
       state.pitch += (state.targetPitch - state.pitch) * 0.08;
 
-      const cx = w * 0.48;
-      const cy = h * 0.54;
-      const scale = Math.min(w * 0.27, h * 0.48);
+      const cx = w * 0.49;
+      const cy = h * 0.53;
+      const scale = Math.min(w * 0.21, h * 0.37);
       const proj = (x, y, z) => projPt(x, y, z, scale, cx, cy);
 
       const bgGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, scale * 1.6);
@@ -3481,9 +3481,9 @@
       state.yaw += (state.targetYaw - state.yaw) * 0.08;
       state.pitch += (state.targetPitch - state.pitch) * 0.08;
 
-      const cx = w * 0.48;
-      const cy = h * 0.52;
-      const scale = Math.min(w * 0.27, h * 0.45);
+      const cx = w * 0.49;
+      const cy = h * 0.51;
+      const scale = Math.min(w * 0.21, h * 0.36);
       const R = 0.88;
       const proj = (x, y, z) => projPt(x, y, z, scale, cx, cy);
 
