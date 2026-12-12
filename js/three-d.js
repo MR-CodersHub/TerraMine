@@ -3168,6 +3168,237 @@
     };
   }
 
+  /* ------------------------------------------------------------------------
+     11. SAFETY & BIOSPHERE 3D CONTAINMENT SHIELD STAGE
+     ------------------------------------------------------------------------ */
+  function initSafetyBiosphere3D(canvas) {
+    if (!canvas) return null;
+
+    const state = {
+      yaw: 0.48,
+      pitch: 0.34,
+      targetYaw: 0.48,
+      targetPitch: 0.34,
+      mode: 3, // 0: UWB Proximity, 1: Refuge Vault, 2: Aquifer Shield, 3: Zero-Entry Dome (default)
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      manualUntil: 0
+    };
+
+    const modeCfg = [
+      { accent: '#E8AC3F', tag: 'UWB RADAR // 18M INTERLOCK' },
+      { accent: '#67E29B', tag: 'REFUGE // 72-HR SCRUBBED O2' },
+      { accent: '#9AD7EA', tag: 'DRY-STACK // 94.6% AQUIFER SEAL' },
+      { accent: '#FFD470', tag: 'ZERO-ENTRY // 0.00 LTIFR LOCK' }
+    ];
+
+    const projPt = (x, y, z, scale, cx, cy) => {
+      const cosY = Math.cos(state.yaw);
+      const sinY = Math.sin(state.yaw);
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+      const cosP = Math.cos(state.pitch);
+      const sinP = Math.sin(state.pitch);
+      const y2 = y * cosP - z1 * sinP;
+      const z2 = y * sinP + z1 * cosP;
+      const p = 4.3 / (4.3 + z2);
+      return { x: cx + x1 * scale * p, y: cy + y2 * scale * p, z: z2, p };
+    };
+
+    canvas.addEventListener('pointerdown', (e) => {
+      state.dragging = true;
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+      state.manualUntil = performance.now() + 4500;
+      if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!state.dragging) return;
+      const dx = e.clientX - state.lastX;
+      const dy = e.clientY - state.lastY;
+      state.lastX = e.clientX;
+      state.lastY = e.clientY;
+      state.targetYaw += dx * 0.011;
+      state.targetPitch = Math.max(-0.15, Math.min(0.75, state.targetPitch + dy * 0.009));
+      state.manualUntil = performance.now() + 4500;
+    });
+
+    const endDrag = () => { state.dragging = false; };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+
+    const drawRing3D = (ctx, proj, cy3, radius, segs, rot, color, lw) => {
+      ctx.beginPath();
+      for (let i = 0; i <= segs; i++) {
+        const a = (i / segs) * Math.PI * 2 + rot;
+        const pt = proj(Math.cos(a) * radius, cy3, Math.sin(a) * radius);
+        if (i === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lw;
+      ctx.stroke();
+    };
+
+    const drawCuboid = (ctx, proj, cx3, cy3, cz3, hw, hh, hd, stroke, fill, lw) => {
+      const c = [
+        [cx3 - hw, cy3 - hh, cz3 - hd], [cx3 + hw, cy3 - hh, cz3 - hd],
+        [cx3 + hw, cy3 + hh, cz3 - hd], [cx3 - hw, cy3 + hh, cz3 - hd],
+        [cx3 - hw, cy3 - hh, cz3 + hd], [cx3 + hw, cy3 - hh, cz3 + hd],
+        [cx3 + hw, cy3 + hh, cz3 + hd], [cx3 - hw, cy3 + hh, cz3 + hd]
+      ].map(([x, y, z]) => proj(x, y, z));
+      const faces = [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [2, 3, 7, 6]];
+      ctx.fillStyle = fill;
+      faces.forEach((f) => {
+        ctx.beginPath();
+        f.forEach((vi, i) => (i === 0 ? ctx.moveTo(c[vi].x, c[vi].y) : ctx.lineTo(c[vi].x, c[vi].y)));
+        ctx.closePath();
+        ctx.fill();
+      });
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = lw;
+      [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(([a, b]) => {
+        ctx.beginPath();
+        ctx.moveTo(c[a].x, c[a].y);
+        ctx.lineTo(c[b].x, c[b].y);
+        ctx.stroke();
+      });
+    };
+
+    const controller = attachVisibleLoop(canvas, (ctx, w, h, ts) => {
+      const t = ts * 0.001;
+      const cfg = modeCfg[state.mode] || modeCfg[3];
+      ctx.clearRect(0, 0, w, h);
+
+      if (!state.dragging && performance.now() > state.manualUntil) {
+        state.targetYaw += 0.0046;
+      }
+      state.yaw += (state.targetYaw - state.yaw) * 0.08;
+      state.pitch += (state.targetPitch - state.pitch) * 0.08;
+
+      const cx = w * 0.48;
+      const cy = h * 0.54;
+      const scale = Math.min(w * 0.27, h * 0.48);
+      const proj = (x, y, z) => projPt(x, y, z, scale, cx, cy);
+
+      const bgGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, scale * 1.6);
+      bgGrad.addColorStop(0, hexToRgba(cfg.accent, 0.22));
+      bgGrad.addColorStop(0.65, 'rgba(154, 215, 234, 0.05)');
+      bgGrad.addColorStop(1, 'transparent');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Base containment datum grid
+      for (let g = -3; g <= 3; g++) {
+        const z = g * 0.44;
+        const l = proj(-1.32, 0.48, z);
+        const r = proj(1.32, 0.48, z);
+        ctx.beginPath();
+        ctx.moveTo(l.x, l.y);
+        ctx.lineTo(r.x, r.y);
+        ctx.strokeStyle = 'rgba(154, 215, 234, 0.14)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      if (state.mode === 0) {
+        // 0: UWB Proximity Interlock Dome & Transponder Nodes
+        [0.42, 0.72, 1.04].forEach((rad, i) => {
+          const pulse = ((t * 0.65 + i * 0.33) % 1);
+          drawRing3D(ctx, proj, 0.44, rad + pulse * 0.16, 28, t * 0.4, hexToRgba('#E8AC3F', 0.85 - pulse * 0.5), 1.6);
+        });
+        drawCuboid(ctx, proj, 0, 0.28, 0, 0.28, 0.18, 0.38, '#FFD470', 'rgba(232, 172, 63, 0.22)', 1.5);
+        for (let n = 0; n < 6; n++) {
+          const ang = (n / 6) * Math.PI * 2 + t * 0.7;
+          const pt = proj(Math.cos(ang) * 0.88, 0.22 - Math.sin(t * 2 + n) * 0.08, Math.sin(ang) * 0.88);
+          ctx.fillStyle = '#67E29B';
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 4 * pt.p, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (state.mode === 1) {
+        // 1: 72-Hour Blast-Rated Refuge Chamber
+        drawCuboid(ctx, proj, 0, 0.14, 0, 0.68, 0.32, 0.42, '#67E29B', 'rgba(103, 226, 155, 0.18)', 1.6);
+        drawCuboid(ctx, proj, -0.78, 0.2, 0, 0.12, 0.24, 0.3, '#9AD7EA', 'rgba(154, 215, 234, 0.22)', 1.3);
+        drawRing3D(ctx, proj, -0.26, 0.52, 24, t * 1.4, '#67E29B', 1.4);
+        drawRing3D(ctx, proj, 0.44, 0.64, 24, -t * 0.9, 'rgba(154, 215, 234, 0.55)', 1.2);
+      } else if (state.mode === 2) {
+        // 2: Closed-Loop Dry-Stack & Aquifer Membrane Seal
+        drawCuboid(ctx, proj, 0, 0.32, 0, 0.92, 0.09, 0.72, '#9AD7EA', 'rgba(154, 215, 234, 0.22)', 1.6);
+        drawCuboid(ctx, proj, 0, 0.08, 0, 0.72, 0.14, 0.56, '#E8AC3F', 'rgba(232, 172, 63, 0.14)', 1.3);
+        for (let k = 0; k < 12; k++) {
+          const phase = ((t * 0.7 + k * 0.11) % 1);
+          const wx = (k % 4 - 1.5) * 0.42;
+          const wz = (Math.floor(k / 4) - 1) * 0.38;
+          const pt = proj(wx, 0.24 - phase * 0.62, wz);
+          ctx.fillStyle = '#9AD7EA';
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 2.8 * pt.p, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else {
+        // 3: Zero-Entry Geodesic Safety Dome (Default)
+        const domeRings = [-0.46, -0.18, 0.12, 0.44];
+        domeRings.forEach((yr, idx) => {
+          const rad = Math.sqrt(Math.max(0.12, 1.0 - yr * yr)) * 0.86;
+          drawRing3D(
+            ctx,
+            proj,
+            yr,
+            rad,
+            26,
+            t * (idx % 2 === 0 ? 0.55 : -0.45),
+            idx === 2 ? '#FFD470' : '#9AD7EA',
+            idx === 2 ? 2.0 : 1.3
+          );
+        });
+        // Vertical protective ribs
+        for (let m = 0; m < 6; m++) {
+          const ang = (m / 6) * Math.PI * 2 + t * 0.35;
+          ctx.beginPath();
+          for (let s = 0; s <= 12; s++) {
+            const phi = -0.5 + (s / 12) * 0.98;
+            const rr = Math.sqrt(Math.max(0.08, 1.0 - phi * phi)) * 0.86;
+            const pt = proj(Math.cos(ang) * rr, phi, Math.sin(ang) * rr);
+            if (s === 0) ctx.moveTo(pt.x, pt.y);
+            else ctx.lineTo(pt.x, pt.y);
+          }
+          ctx.strokeStyle = 'rgba(103, 226, 155, 0.52)';
+          ctx.lineWidth = 1.15;
+          ctx.stroke();
+        }
+      }
+
+      // HUD telemetry tag inside viewport
+      const badgePt = proj(0.92, -0.56, 0);
+      ctx.font = '700 9.5px "IBM Plex Mono", monospace';
+      const labelTxt = cfg.tag;
+      const tw = ctx.measureText(labelTxt).width;
+      const bx = Math.min(w - tw - 16, Math.max(10, badgePt.x - tw * 0.45));
+      const by = Math.max(30, Math.min(h - 14, badgePt.y));
+      ctx.fillStyle = 'rgba(5, 8, 15, 0.86)';
+      ctx.fillRect(bx - 5, by - 10, tw + 10, 15);
+      ctx.strokeStyle = hexToRgba(cfg.accent, 0.78);
+      ctx.lineWidth = 1;
+      ctx.strokeRect(bx - 5, by - 10, tw + 10, 15);
+      ctx.fillStyle = cfg.accent;
+      ctx.fillText(labelTxt, bx, by + 1);
+    });
+
+    return {
+      setMode: (nextMode) => {
+        const m = Math.max(0, Math.min(modeCfg.length - 1, nextMode | 0));
+        state.mode = m;
+        state.targetYaw = 0.48 + (m - 1.5) * 0.25;
+        state.targetPitch = 0.28 + m * 0.05;
+        state.manualUntil = performance.now() + 2600;
+        if (controller) controller.redraw();
+      }
+    };
+  }
+
   global.TerraMine3D = {
     initSubterraneanHero3D,
     initCrystalPolyhedron3D,
@@ -3175,6 +3406,7 @@
     initExplorationAtlasGlobe3D,
     initOpsHoistCircuit3D,
     initEquipmentFleet3D,
+    initSafetyBiosphere3D,
     initTopoLidarCanvas,
     initVoidChasmCanvas,
     initBoreholeLaserCanvas,

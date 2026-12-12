@@ -1442,26 +1442,201 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. SAFETY & SUSTAINABILITY (BEFORE / AFTER REHAB DRAG SLIDER)
+     7. SAFETY & SUSTAINABILITY (3D SHIELD, SWITCHERS, PASSPORT & SLIDER)
      ------------------------------------------------------------------------ */
   function initSafetyPage() {
+    // Sec 1 Hero: 3D Biosphere Containment Shield & Tabs
+    const safCanvas = document.getElementById('saf-shield-canvas');
+    const safCtrl = safCanvas && global.TerraMine3D && global.TerraMine3D.initSafetyBiosphere3D
+      ? global.TerraMine3D.initSafetyBiosphere3D(safCanvas)
+      : null;
+
+    const safHeroTabs = Array.from(document.querySelectorAll('[data-saf-hero-tab]'));
+    const safReadout = document.querySelector('[data-saf-hero-readout]');
+    const sTitle = document.querySelector('[data-saf-hero-title]');
+    const sCode = document.querySelector('[data-saf-hero-code]');
+    const sSpec = document.querySelector('[data-saf-hero-spec]');
+    const sDesc = document.querySelector('[data-saf-hero-desc]');
+
+    safHeroTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const modeIdx = parseInt(btn.dataset.safHeroTab, 10);
+        safHeroTabs.forEach((t) => {
+          const active = t === btn;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        if (safCtrl && !Number.isNaN(modeIdx) && typeof safCtrl.setMode === 'function') {
+          safCtrl.setMode(modeIdx);
+        }
+        if (sTitle) sTitle.textContent = btn.dataset.sTitle || '';
+        if (sCode) sCode.textContent = btn.dataset.sCode || '';
+        if (sSpec) sSpec.textContent = btn.dataset.sSpec || '';
+        if (sDesc) sDesc.textContent = btn.dataset.sDesc || '';
+        if (safReadout) triggerSwitch(safReadout);
+      });
+    });
+
+    // Sec 2: Subterranean Hazard Isolation Rail Switcher
+    const hazardNodes = Array.from(document.querySelectorAll('[data-hazard-node]'));
+    const hStage = document.querySelector('[data-hazard-stage]');
+    const hImg = document.querySelector('[data-hazard-img]');
+    const hZoom = document.querySelector('[data-hazard-zoom]');
+    const hBadge = document.querySelector('[data-hazard-badge]');
+    const hTitle = document.querySelector('[data-hazard-title]');
+    const hDesc = document.querySelector('[data-hazard-desc]');
+    const hK1 = document.querySelector('[data-hazard-k1]');
+    const hK2 = document.querySelector('[data-hazard-k2]');
+    const hK3 = document.querySelector('[data-hazard-k3]');
+    const hBarTxt = document.querySelector('[data-hazard-bar-label]');
+    const hBar = document.querySelector('[data-hazard-bar]');
+
+    hazardNodes.forEach((node) => {
+      node.addEventListener('click', () => {
+        hazardNodes.forEach((n) => {
+          const active = n === node;
+          n.classList.toggle('is-active', active);
+          n.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        if (hImg && node.dataset.hImg) {
+          hImg.src = node.dataset.hImg;
+          hImg.alt = node.dataset.hCap || node.dataset.hTitle || 'Subterranean safety layer';
+          triggerSwitch(hImg);
+        }
+        if (hZoom && node.dataset.hImg) {
+          hZoom.setAttribute('data-zoom-src', node.dataset.hImg);
+          hZoom.setAttribute('data-zoom-caption', node.dataset.hTitle || '');
+        }
+        if (hBadge) hBadge.textContent = node.dataset.hBadge || '';
+        if (hTitle) hTitle.textContent = node.dataset.hTitle || '';
+        if (hDesc) hDesc.textContent = node.dataset.hDesc || '';
+        if (hK1) hK1.textContent = node.dataset.hK1 || '';
+        if (hK2) hK2.textContent = node.dataset.hK2 || '';
+        if (hK3) hK3.textContent = node.dataset.hK3 || '';
+        if (hBarTxt) hBarTxt.textContent = node.dataset.hBtxt || '';
+        if (hBar && node.dataset.hPct) {
+          hBar.style.setProperty('--fill-w', `${node.dataset.hPct}%`);
+          hBar.style.animation = 'none';
+          void hBar.offsetWidth;
+          hBar.style.animation = '';
+        }
+        if (hStage) triggerSwitch(hStage);
+      });
+    });
+
+    // Sec 3: Aquifer & Watershed Shield Switcher
+    const aqTabs = Array.from(document.querySelectorAll('[data-aquifer-tab]'));
+    const aqReadout = document.querySelector('[data-aquifer-readout]');
+    const aCode = document.querySelector('[data-aquifer-code]');
+    const aTitle = document.querySelector('[data-aquifer-title]');
+    const aDesc = document.querySelector('[data-aquifer-desc]');
+    const aS1 = document.querySelector('[data-aquifer-s1]');
+    const aS2 = document.querySelector('[data-aquifer-s2]');
+    const aS3 = document.querySelector('[data-aquifer-s3]');
+    const aS4 = document.querySelector('[data-aquifer-s4]');
+    const aBar = document.querySelector('[data-aquifer-bar]');
+    const aImg = document.querySelector('[data-aquifer-img]');
+    const aBadge = document.querySelector('[data-aquifer-badge]');
+    const aZoom = document.querySelector('[data-aquifer-zoom]');
+
+    aqTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        aqTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        if (aCode) aCode.textContent = tab.dataset.aCode || '';
+        if (aTitle) aTitle.textContent = tab.dataset.aTitle || '';
+        if (aDesc) aDesc.textContent = tab.dataset.aDesc || '';
+        if (aS1) aS1.textContent = tab.dataset.aS1 || '';
+        if (aS2) aS2.textContent = tab.dataset.aS2 || '';
+        if (aS3) aS3.textContent = tab.dataset.aS3 || '';
+        if (aS4) aS4.textContent = tab.dataset.aS4 || '';
+        if (aBadge) aBadge.textContent = tab.dataset.aBadge || '';
+        if (aImg && tab.dataset.aImg) {
+          aImg.src = tab.dataset.aImg;
+          triggerSwitch(aImg);
+        }
+        if (aZoom && tab.dataset.aImg) {
+          aZoom.setAttribute('data-zoom-src', tab.dataset.aImg);
+          aZoom.setAttribute('data-zoom-caption', tab.dataset.aTitle || 'Watershed Shield');
+        }
+        if (aBar && tab.dataset.aPct) {
+          aBar.style.setProperty('--fill-w', `${tab.dataset.aPct}%`);
+          aBar.style.animation = 'none';
+          void aBar.offsetWidth;
+          aBar.style.animation = '';
+        }
+        if (aqReadout) triggerSwitch(aqReadout);
+      });
+    });
+
+    // Sec 4: Battery Passport Stepper & Governance Standby Toggle
+    const pSteps = Array.from(document.querySelectorAll('[data-passport-step]'));
+    const pReadout = document.querySelector('[data-passport-readout]');
+    const pId = document.querySelector('[data-passport-id]');
+    const pTitle = document.querySelector('[data-passport-title]');
+    const pK1 = document.querySelector('[data-passport-k1]');
+    const pK2 = document.querySelector('[data-passport-k2]');
+    const pK3 = document.querySelector('[data-passport-k3]');
+
+    pSteps.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pSteps.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        if (pId) pId.textContent = btn.dataset.pId || '';
+        if (pTitle) pTitle.textContent = btn.dataset.pTitle || '';
+        if (pK1) pK1.textContent = btn.dataset.pK1 || '';
+        if (pK2) pK2.textContent = btn.dataset.pK2 || '';
+        if (pK3) pK3.textContent = btn.dataset.pK3 || '';
+        if (pReadout) triggerSwitch(pReadout);
+      });
+    });
+
+    const govSection = document.getElementById('responsible-extraction');
+    const govStandby = document.querySelector('[data-gov-standby]');
+    if (govSection && govStandby) {
+      const govFaqItems = Array.from(govSection.querySelectorAll('.tm-faq-item'));
+      const syncStandby = () => {
+        const anyOpen = govFaqItems.some((item) => item.getAttribute('data-open') === 'true');
+        govStandby.classList.toggle('is-dimmed', anyOpen);
+      };
+      govSection.querySelectorAll('.tm-faq-trigger').forEach((trig) => {
+        trig.addEventListener('click', syncStandby);
+      });
+      syncStandby();
+    }
+
+    // Sec 5: Rehabilitation Slider & Quick Jump Presets
     const range = document.querySelector('[data-compare-range]');
     const afterLayer = document.querySelector('[data-compare-after]');
     const divider = document.querySelector('[data-compare-divider]');
     const handle = document.querySelector('[data-compare-handle]');
     const readout = document.querySelector('[data-compare-readout]');
+    const presets = Array.from(document.querySelectorAll('[data-compare-preset]'));
 
     if (range && afterLayer && divider && handle) {
       const updateSplit = (val) => {
-        const pct = Math.min(96, Math.max(4, Number(val)));
+        const pct = Math.min(95, Math.max(5, Number(val)));
+        range.value = String(pct);
         afterLayer.style.clipPath = `inset(0 0 0 ${pct}%)`;
         divider.style.left = `${pct}%`;
         handle.style.left = `${pct}%`;
         if (readout) {
           readout.textContent = `AFTER // ${Math.round(100 - pct)}% RESTORED`;
         }
+        presets.forEach((p) => {
+          p.classList.toggle('is-active', Math.abs(Number(p.dataset.comparePreset) - pct) <= 4);
+        });
       };
       range.addEventListener('input', (e) => updateSplit(e.target.value));
+      presets.forEach((p) => {
+        p.addEventListener('click', () => updateSplit(p.dataset.comparePreset || 50));
+      });
       updateSplit(range.value || 50);
     }
   }
